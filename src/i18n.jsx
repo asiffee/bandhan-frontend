@@ -150,6 +150,8 @@ const serverUrdu = {
   'Choose one groom and one bride.': 'ایک دلہا اور ایک دلہن منتخب کریں۔',
   'Photo is too big or not a picture.': 'تصویر بہت بڑی ہے یا درست تصویر نہیں۔',
   'Could not save contact details.': 'رابطے کی تفصیل محفوظ نہیں ہو سکی۔',
+  'Too many tries. Please wait 15 minutes and try again.': 'بہت زیادہ کوششیں ہو گئیں۔ 15 منٹ بعد دوبارہ کوشش کریں۔',
+  'Could not save the photo.': 'تصویر محفوظ نہیں ہو سکی۔',
 };
 
 const LangContext = createContext(null);
