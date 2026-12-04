@@ -147,7 +147,20 @@ body {
   border: 1px solid var(--neon-soft);
   border-radius: 14px;
   padding: 24px;
-  max-width: 400px;
+  max-width: 460px;
+}
+.contact-card a { color: var(--neon); }
+.contact-photo {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.contact-photo-preview {
+  display: block;
+  max-width: 220px;
+  border-radius: 10px;
+  border: 1px solid var(--neon-soft);
 }
 
 /* Urdu: Nastaliq font, bigger letters and right-to-left layout */

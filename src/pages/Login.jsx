@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth, panelPath } from '../AuthContext.jsx';
 import { api } from '../api.js';
 import { useLang } from '../i18n.jsx';
+import PasswordInput from '../components/passwordinput.jsx';
 
 // One login page for Admin, Matchmakers and Members.
 export default function Login() {

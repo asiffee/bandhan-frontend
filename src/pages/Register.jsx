@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import PasswordInput from './components/PasswordInput';
+import PasswordInput from '../components/passwordinput.jsx';
 import { useAuth } from '../AuthContext.jsx';
 import { api } from '../api.js';
 import { useLang } from '../i18n.jsx';

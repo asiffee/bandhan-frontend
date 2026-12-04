@@ -90,4 +90,8 @@ export const api = {
   setUserStatus: (id, status) => send('POST', `/admin/users/${id}/status`, { status }),
   deleteUser: (id) => send('DELETE', `/admin/users/${id}`),
   setProfileStatus: (id, status) => send('POST', `/admin/profiles/${id}/status`, { status }),
+
+  // Contact page details (anyone can read, only Admin can change)
+  getContact: () => get('/settings/contact'),
+  saveContact: (payload) => send('PUT', '/settings/contact', payload),
 };

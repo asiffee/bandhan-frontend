@@ -31,6 +31,7 @@ export default function AdminDashboard() {
         tabs={[
           ['profiles', t('profilesTab')], ['accounts', t('accountsTab')], ['add', t('addProfile')],
           ['suggest', t('suggest')], ['proposals', t('proposalsTab')], ['posts', t('postsTab')],
+          ['contact', t('contactTab')],
         ]}
         active={tab}
         onChange={setTab}
@@ -41,6 +42,7 @@ export default function AdminDashboard() {
       {tab === 'suggest' && <Suggest />}
       {tab === 'proposals' && <ProposalList canDelete />}
       {tab === 'posts' && <Posts />}
+      {tab === 'contact' && <ContactSettings />}
     </div>
   );
 }
@@ -221,6 +223,117 @@ function Posts() {
           </article>
         ))}
       </div>
+    </>
+  );
+}
+
+// Shrinks a chosen picture so it saves quickly (largest side 900px, JPEG).
+function shrinkPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Photo is too big or not a picture.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Photo is too big or not a picture.'));
+      img.onload = () => {
+        const scale = Math.min(1, 900 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Admin changes the name, phone, address and photo shown on the Contact page.
+function ContactSettings() {
+  const { t, tErr } = useLang();
+  const [form, setForm] = useState({ name: '', phone: '', address: '', photo: '' });
+  const [photoChanged, setPhotoChanged] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    api.getContact()
+      .then((c) => setForm({
+        name: c.name || t('consultantName'),
+        phone: c.phone || t('phoneValue'),
+        address: c.address || t('addressValue'),
+        photo: c.photo || '',
+      }))
+      .catch((e) => setError(tErr(e.message)))
+      .finally(() => setLoaded(true));
+  }, []);
+
+  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  async function pickPhoto(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    setError('');
+    try {
+      const photo = await shrinkPhoto(file);
+      setForm((f) => ({ ...f, photo }));
+      setPhotoChanged(true);
+    } catch (err) {
+      setError(tErr(err.message));
+    }
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    setMessage('');
+    setBusy(true);
+    try {
+      const payload = { name: form.name, phone: form.phone, address: form.address };
+      if (photoChanged) payload.photo = form.photo;
+      const saved = await api.saveContact(payload);
+      setForm(saved);
+      setPhotoChanged(false);
+      setMessage(t('saved'));
+    } catch (err) {
+      setError(tErr(err.message));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!loaded) return <p className="muted">{t('loading')}</p>;
+
+  return (
+    <>
+      <h2 className="section-title">{t('contactSettingsTitle')}</h2>
+      <p className="muted">{t('contactSettingsNote')}</p>
+      <form className="card-form" onSubmit={handleSubmit}>
+        <label>{t('photo')}</label>
+        {form.photo && <img className="contact-photo-preview" src={form.photo} alt={form.name} />}
+        <input type="file" accept="image/*" onChange={pickPhoto} />
+        {form.photo && (
+          <button type="button" className="btn-ghost small danger"
+            onClick={() => { setForm((f) => ({ ...f, photo: '' })); setPhotoChanged(true); }}>
+            {t('removePhoto')}
+          </button>
+        )}
+        <label>{t('consultant')}</label>
+        <input value={form.name} onChange={set('name')} />
+        <label>{t('phone')}</label>
+        <input value={form.phone} onChange={set('phone')} dir="ltr" />
+        <label>{t('address')}</label>
+        <textarea value={form.address} onChange={set('address')} rows={3} />
+        {error && <p className="error">{error}</p>}
+        {message && <p className="success">{message}</p>}
+        <button className="btn-primary" type="submit" disabled={busy}>{busy ? t('saving') : t('save')}</button>
+      </form>
     </>
   );
 }
