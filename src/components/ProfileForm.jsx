@@ -1,12 +1,13 @@
 import { useLang } from '../i18n.jsx';
-import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES } from '../options.js';
+import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, hasChildrenQuestion } from '../options.js';
 
 export const emptyProfile = {
-  gender: 'male', full_name: '', father_name: '', age: '', caste: '', religion: '',
+  gender: 'male', full_name: '', father_name: '', mother_name: '', age: '', caste: '', religion: '',
   country: 'Pakistan', state: '', city: '', village: '', address: '', education: '',
   occupation: '', height: '', marital_status: '', sisters_count: '', brothers_count: '',
+  sisters_married: '', sisters_single: '', brothers_married: '', brothers_single: '', sons_count: '', daughters_count: '',
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
-  show_photo: 'no',
+  show_photo: 'no', disability: 'no',
 };
 
 // Turns a saved profile into form values (empty strings instead of null).
@@ -26,6 +27,13 @@ export function toFormData(values, photo, extra = {}) {
   return fd;
 }
 
+// Option label; Urdu words like کنوارا / کنواری and رنڈوا / بیوہ depend on gender.
+export function optLabel(t, value, gender) {
+  const specific = `opt.${value}.${gender}`;
+  const v = t(specific);
+  return v === specific ? t(`opt.${value}`) : v;
+}
+
 // The full rishta form, shared by Members, Matchmakers and the Admin.
 export default function ProfileForm({ values, onChange, onPhoto }) {
   const { t } = useLang();
@@ -34,6 +42,11 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
     // A new country or province means the old province/district may not fit any more.
     if (field === 'country') { next.state = ''; next.city = ''; }
     if (field === 'state' && values.country === 'Pakistan') next.city = '';
+    // Totals are kept for older parts of the site: married + unmarried.
+    const n = (v) => parseInt(v, 10) || 0;
+    if (field.startsWith('sisters_')) next.sisters_count = String(n(next.sisters_married) + n(next.sisters_single));
+    if (field.startsWith('brothers_')) next.brothers_count = String(n(next.brothers_married) + n(next.brothers_single));
+    if (field === 'marital_status' && !hasChildrenQuestion(next.marital_status)) { next.sons_count = ''; next.daughters_count = ''; }
     onChange(next);
   };
   const isPakistan = values.country === 'Pakistan';
@@ -49,7 +62,7 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
       <label>{t(label)}</label>
       <select value={values[field]} onChange={set(field)}>
         <option value="">{t('choose')}</option>
-        {options.map((o) => <option key={o} value={o}>{translate ? t(`opt.${o}`) : o}</option>)}
+        {options.map((o) => <option key={o} value={o}>{translate ? optLabel(t, o, values.gender) : o}</option>)}
       </select>
     </div>
   );
@@ -75,10 +88,18 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
         </div>
         {text('full_name', 'fullName', { required: true })}
         {text('father_name', 'fatherName')}
+        {text('mother_name', 'motherName')}
         {text('age', 'age', { type: 'number', min: 18, max: 80 })}
         {text('caste', 'caste')}
         {select('religion', 'religion', RELIGIONS)}
         {select('marital_status', 'marital', MARITAL)}
+        {hasChildrenQuestion(values.marital_status) && (
+          <>
+            <p className="muted small full-row">{t('childrenNote')}</p>
+            {text('sons_count', 'sons', { type: 'number', min: 0 })}
+            {text('daughters_count', 'daughters', { type: 'number', min: 0 })}
+          </>
+        )}
         {text('education', 'education')}
         {text('occupation', 'occupation')}
         {text('height', 'height')}
@@ -93,11 +114,15 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
         {text('village', 'village')}
         {text('address', 'address')}
         {text('phone', 'phone')}
-        {text('sisters_count', 'sisters', { type: 'number', min: 0 })}
-        {text('brothers_count', 'brothers', { type: 'number', min: 0 })}
+        <p className="muted small full-row">{t('siblingsNote')}</p>
+        {text('sisters_married', 'sistersMarried', { type: 'number', min: 0 })}
+        {text('sisters_single', 'sistersSingle', { type: 'number', min: 0 })}
+        {text('brothers_married', 'brothersMarried', { type: 'number', min: 0 })}
+        {text('brothers_single', 'brothersSingle', { type: 'number', min: 0 })}
         {yesNo('father_alive', 'fatherAlive')}
         {yesNo('mother_alive', 'motherAlive')}
         {text('household_members', 'household', { type: 'number', min: 0 })}
+        {yesNo('disability', 'disability')}
         <div>
           <label>{t('photo')}</label>
           <input type="file" accept="image/*" onChange={(e) => onPhoto(e.target.files[0])} />

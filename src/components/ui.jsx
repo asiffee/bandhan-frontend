@@ -1,3 +1,4 @@
+import { optLabel } from './ProfileForm.jsx';
 import { useLang } from '../i18n.jsx';
 
 export function StatusBadge({ status }) {
@@ -21,24 +22,36 @@ export function Tabs({ tabs, active, onChange }) {
 // One profile shown as a card. Fields that are empty/hidden are skipped.
 export function ProfileCard({ p, children, showStatus }) {
   const { t } = useLang();
-  const opt = (v) => (v ? t(`opt.${v}`) : null);
+  const opt = (v) => (v ? optLabel(t, v, p.gender) : null);
+  const num = (v) => (v === null || v === undefined || v === '' ? null : v);
+  const hasSplit = [p.sisters_married, p.sisters_single, p.brothers_married, p.brothers_single].some((v) => num(v) !== null);
   const place = [p.village, p.city, p.state, p.country].filter(Boolean).join('، ');
   const rows = [
     [t('fatherName'), p.father_name],
+    [t('motherName'), p.mother_name],
     [t('caste'), p.caste],
     [t('religion'), opt(p.religion)],
     [t('marital'), opt(p.marital_status)],
+    [t('sons'), num(p.sons_count)],
+    [t('daughters'), num(p.daughters_count)],
     [t('education'), p.education],
     [t('occupation'), p.occupation],
     [t('height'), p.height],
     [t('location'), place],
     [t('address'), p.address],
     [t('phone'), p.phone],
-    [t('sisters'), p.sisters_count],
-    [t('brothers'), p.brothers_count],
+    ...(hasSplit
+      ? [
+          [t('sistersMarried'), num(p.sisters_married)],
+          [t('sistersSingle'), num(p.sisters_single)],
+          [t('brothersMarried'), num(p.brothers_married)],
+          [t('brothersSingle'), num(p.brothers_single)],
+        ]
+      : [[t('sisters'), p.sisters_count], [t('brothers'), p.brothers_count]]),
     [t('fatherAlive'), p.father_alive ? t(p.father_alive) : null],
     [t('motherAlive'), p.mother_alive ? t(p.mother_alive) : null],
     [t('household'), p.household_members],
+    [t('disability'), p.disability ? t(p.disability) : null],
     [t('about'), p.about],
     [t('partnerPref'), p.partner_pref],
   ].filter(([, v]) => v !== null && v !== undefined && v !== '');

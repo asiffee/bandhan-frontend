@@ -1,6 +1,8 @@
 // Dropdown choices. The stored value is the English word; the label is translated.
 export const RELIGIONS = ['Sunni', 'Shia', 'Ahle Hadith', 'Other'];
-export const MARITAL = ['Never Married', 'Divorced', 'Widowed'];
+// 'Never Married' is shown as "Single" (کنوارا / کنواری); the stored value stays the same.
+export const MARITAL = ['Never Married', 'Divorced', 'Widowed', 'Second Marriage'];
+export const hasChildrenQuestion = (status) => !!status && status !== 'Never Married';
 export const PROPOSAL_STATUSES = ['pending', 'accepted', 'rejected', 'married'];
 
 // Countries most people will pick come first, then all others A–Z.
