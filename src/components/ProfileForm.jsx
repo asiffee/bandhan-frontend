@@ -7,7 +7,7 @@ export const emptyProfile = {
   occupation: '', height: '', marital_status: '', sisters_count: '', brothers_count: '',
   sisters_married: '', sisters_single: '', brothers_married: '', brothers_single: '', sons_count: '', daughters_count: '',
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
-  show_photo: 'no', disability: 'no',
+  show_photo: 'no', disability: 'no', family_system: '',
 };
 
 // Turns a saved profile into form values (empty strings instead of null).
@@ -122,7 +122,14 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
         {text('brothers_single', 'brothersSingle', { type: 'number', min: 0 })}
         {yesNo('father_alive', 'fatherAlive')}
         {yesNo('mother_alive', 'motherAlive')}
-        {text('household_members', 'household', { type: 'number', min: 0 })}
+        <div>
+          <label>{t('familySystem')}</label>
+          <select value={values.family_system} onChange={set('family_system')}>
+            <option value="">{t('choose')}</option>
+            <option value="joint">{t('familyJoint')}</option>
+            <option value="separate">{t('familySeparate')}</option>
+          </select>
+        </div>
         {yesNo('disability', 'disability')}
         <div>
           <label>{t('photo')}</label>

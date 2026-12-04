@@ -50,7 +50,9 @@ export function ProfileCard({ p, children, showStatus }) {
       : [[t('sisters'), p.sisters_count], [t('brothers'), p.brothers_count]]),
     [t('fatherAlive'), p.father_alive ? t(p.father_alive) : null],
     [t('motherAlive'), p.mother_alive ? t(p.mother_alive) : null],
-    [t('household'), p.household_members],
+    p.family_system
+      ? [t('familySystem'), p.family_system === 'joint' ? t('familyJoint') : t('familySeparate')]
+      : [t('household'), p.household_members],
     [t('disability'), p.disability ? t(p.disability) : null],
     [t('about'), p.about],
     [t('partnerPref'), p.partner_pref],
