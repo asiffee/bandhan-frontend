@@ -3,7 +3,7 @@ import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, hasChildrenQuestion } from
 
 export const emptyProfile = {
   gender: 'male', full_name: '', father_name: '', mother_name: '', age: '', caste: '', religion: '',
-  country: 'Pakistan', state: '', city: '', village: '', address: '', education: '',
+  country: 'Pakistan', state: '', city: '', tehsil: '', village: '', address: '', education: '',
   occupation: '', height: '', marital_status: '', sisters_count: '', brothers_count: '',
   sisters_married: '', sisters_single: '', brothers_married: '', brothers_single: '', sons_count: '', daughters_count: '',
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
@@ -111,7 +111,8 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
             {(PK_PROVINCES[values.state] || Object.values(PK_PROVINCES).flat()).map((d) => <option key={d} value={d} />)}
           </datalist>
         )}
-        {text('village', 'village')}
+        {text('tehsil', 'tehsil')}
+        {text('village', 'villageHint')}
         {text('address', 'address')}
         {text('phone', 'phone')}
         <p className="muted small full-row">{t('siblingsNote')}</p>

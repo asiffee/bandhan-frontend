@@ -25,7 +25,7 @@ export function ProfileCard({ p, children, showStatus }) {
   const opt = (v) => (v ? optLabel(t, v, p.gender) : null);
   const num = (v) => (v === null || v === undefined || v === '' ? null : v);
   const hasSplit = [p.sisters_married, p.sisters_single, p.brothers_married, p.brothers_single].some((v) => num(v) !== null);
-  const place = [p.village, p.city, p.state, p.country].filter(Boolean).join('، ');
+  const place = [p.village || (p.from_village ? t('villageWord') : null), p.tehsil, p.city, p.state, p.country].filter(Boolean).join('، ');
   const rows = [
     [t('fatherName'), p.father_name],
     [t('motherName'), p.mother_name],
