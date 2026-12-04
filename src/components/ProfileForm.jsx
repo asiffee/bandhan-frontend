@@ -6,6 +6,7 @@ export const emptyProfile = {
   country: 'Pakistan', state: '', city: '', village: '', address: '', education: '',
   occupation: '', height: '', marital_status: '', sisters_count: '', brothers_count: '',
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
+  show_photo: 'no',
 };
 
 // Turns a saved profile into form values (empty strings instead of null).
@@ -100,6 +101,13 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
         <div>
           <label>{t('photo')}</label>
           <input type="file" accept="image/*" onChange={(e) => onPhoto(e.target.files[0])} />
+        </div>
+        <div>
+          <label>{t('showPhotoQ')}</label>
+          <select value={values.show_photo} onChange={set('show_photo')}>
+            <option value="no">{t('showPhotoNo')}</option>
+            <option value="yes">{t('showPhotoYes')}</option>
+          </select>
         </div>
       </div>
       <label>{t('about')}</label>
