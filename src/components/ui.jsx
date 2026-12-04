@@ -38,6 +38,7 @@ export function ProfileCard({ p, children, showStatus }) {
     [t('occupation'), p.occupation],
     [t('employmentType'), p.employment_type ? t({ government: 'empGovt', private: 'empPrivate', business: 'empBusiness' }[p.employment_type]) : null],
     [t('govtScale'), p.govt_scale],
+    [t('monthlyIncome'), p.monthly_income],
     [t('height'), p.height],
     [t('location'), place],
     [t('address'), p.address],
