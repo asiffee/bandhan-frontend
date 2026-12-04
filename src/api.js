@@ -87,6 +87,7 @@ export const api = {
   // matchmaker's own details (only they and the Admin see them)
   getMyDetails: () => get('/matchmaker/me'),
   saveMyDetails: (formData) => send('PUT', '/matchmaker/me', formData),
+  getMatchmakers: () => get('/matchmaker/all'),
 
   // admin
   getStats: () => get('/admin/stats'),

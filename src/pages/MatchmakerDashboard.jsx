@@ -27,7 +27,7 @@ export default function MatchmakerDashboard() {
       <h1>{t('mmPanel')}</h1>
       <p className="muted">{t('welcome')}, {user?.full_name}.</p>
       <Tabs
-        tabs={[['details', t('myDetails')], ['add', t('addProfile')], ['list', t('allProfiles')], ['suggest', t('suggest')], ['mine', t('mySuggestions')]]}
+        tabs={[['details', t('myDetails')], ['add', t('addProfile')], ['list', t('allProfiles')], ['suggest', t('suggest')], ['mine', t('mySuggestions')], ['mms', t('mmListTab')]]}
         active={tab}
         onChange={setTab}
       />
@@ -36,7 +36,45 @@ export default function MatchmakerDashboard() {
       {tab === 'list' && <ProfileList />}
       {tab === 'suggest' && <Suggest />}
       {tab === 'mine' && <ProposalList canDelete />}
+      {tab === 'mms' && <MatchmakerList />}
     </div>
+  );
+}
+
+// All approved Matchmakers with their details (Members never see this).
+function MatchmakerList() {
+  const { t, tErr } = useLang();
+  const [rows, setRows] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    api.getMatchmakers().then(setRows).catch((e) => setError(tErr(e.message)));
+  }, []);
+  if (error) return <p className="error">{error}</p>;
+  if (!rows) return <p className="muted">{t('loading')}</p>;
+  return (
+    <>
+      <p className="muted">{t('mmListNote')}</p>
+      {rows.length === 0 && <p className="muted">{t('noResults')}</p>}
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead>
+            <tr><th>{t('photo')}</th><th>{t('fullNameShort')}</th><th>{t('mmGender')}</th><th>{t('phone')}</th><th>{t('cityVillage')}</th><th>{t('district')}</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((m) => (
+              <tr key={m.id}>
+                <td>{m.photo_url ? <a href={m.photo_url} target="_blank" rel="noreferrer"><img className="account-thumb" src={m.photo_url} alt="" /></a> : '—'}</td>
+                <td>{m.full_name}</td>
+                <td>{m.gender === 'male' ? t('maleOpt') : m.gender === 'female' ? t('femaleOpt') : '—'}</td>
+                <td dir="ltr">{m.phone ? <a href={`tel:${m.phone.replace(/[^+\d]/g, '')}`}>{m.phone}</a> : '—'}</td>
+                <td>{m.city || '—'}</td>
+                <td>{m.district || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
