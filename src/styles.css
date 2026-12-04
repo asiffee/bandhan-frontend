@@ -153,9 +153,12 @@ body {
 .contact-photo {
   display: block;
   width: 100%;
+  max-width: 280px;
+  height: auto;
   border-radius: 10px;
-  margin-bottom: 16px;
+  margin: 0 auto 16px;
 }
+.account-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; display: block; }
 .contact-photo-preview {
   display: block;
   max-width: 220px;

@@ -167,7 +167,6 @@ function Requests() {
       <h3>{r.other_name} <StatusBadge status={r.status} /></h3>
       <p>{r.other_age ? `${r.other_age} ${t('years')}` : ''} {r.other_city ? `· ${r.other_city}` : ''}</p>
       {r.other_education && <p>{t('education')}: {r.other_education}</p>}
-      {r.kind === 'suggestion' && <p className="muted">{t('byMatchmaker')}</p>}
       {r.note && <p className="muted">{r.note}</p>}
       {canAnswer && r.status === 'pending' && (
         <div className="row-actions">

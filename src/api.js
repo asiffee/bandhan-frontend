@@ -84,6 +84,10 @@ export const api = {
   setProposalStatus: (id, status) => send('POST', `/proposals/${id}/status`, { status }),
   deleteProposal: (id) => send('DELETE', `/proposals/${id}`),
 
+  // matchmaker's own details (only they and the Admin see them)
+  getMyDetails: () => get('/matchmaker/me'),
+  saveMyDetails: (formData) => send('PUT', '/matchmaker/me', formData),
+
   // admin
   getStats: () => get('/admin/stats'),
   getUsers: () => get('/admin/users'),

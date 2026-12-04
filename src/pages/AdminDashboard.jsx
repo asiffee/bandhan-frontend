@@ -133,14 +133,17 @@ function Accounts({ onChange }) {
       <div className="table-wrap">
         <table className="data-table">
           <thead>
-            <tr><th>{t('fullNameShort')}</th><th>{t('username')}</th><th>{t('phone')}</th><th>{t('role')}</th><th>{t('status')}</th><th></th></tr>
+            <tr><th>{t('photo')}</th><th>{t('fullNameShort')}</th><th>{t('username')}</th><th>{t('phone')}</th><th>{t('cityVillage')}</th><th>{t('district')}</th><th>{t('role')}</th><th>{t('status')}</th><th></th></tr>
           </thead>
           <tbody>
             {shown.map((u) => (
               <tr key={u.id}>
+                <td>{u.photo_url ? <a href={u.photo_url} target="_blank" rel="noreferrer"><img className="account-thumb" src={u.photo_url} alt="" /></a> : '—'}</td>
                 <td>{u.full_name}</td>
                 <td>{u.username}</td>
-                <td>{u.phone || '—'}</td>
+                <td dir="ltr">{u.phone || '—'}</td>
+                <td>{u.city || '—'}</td>
+                <td>{u.district || '—'}</td>
                 <td>{t(u.role)}</td>
                 <td><StatusBadge status={u.status} /></td>
                 <td className="row-actions">

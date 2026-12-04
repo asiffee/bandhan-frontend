@@ -6,7 +6,8 @@ import PasswordInput  from '../components/passwordinput.jsx';
 // A new Matchmaker signs up; the Admin must approve before they can log in.
 export default function MatchmakerRegister() {
   const { t, tErr } = useLang();
-  const [form, setForm] = useState({ full_name: '', phone: '', username: '', password: '' });
+  const [form, setForm] = useState({ full_name: '', phone: '', city: '', district: '', username: '', password: '' });
+  const [photo, setPhoto] = useState(null);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
 
@@ -16,7 +17,10 @@ export default function MatchmakerRegister() {
     e.preventDefault();
     setError('');
     try {
-      await api.registerMatchmaker({ ...form, username: form.username.trim() });
+      const fd = new FormData();
+      Object.entries({ ...form, username: form.username.trim() }).forEach(([k, v]) => fd.append(k, v));
+      if (photo) fd.append('photo', photo);
+      await api.registerMatchmaker(fd);
       setDone(true);
     } catch (err) {
       setError(tErr(err.message));
@@ -33,7 +37,13 @@ export default function MatchmakerRegister() {
           <label>{t('fullNameShort')}</label>
           <input value={form.full_name} onChange={update('full_name')} required />
           <label>{t('phone')}</label>
-          <input value={form.phone} onChange={update('phone')} />
+          <input value={form.phone} onChange={update('phone')} dir="ltr" />
+          <label>{t('cityVillage')}</label>
+          <input value={form.city} onChange={update('city')} required />
+          <label>{t('district')}</label>
+          <input value={form.district} onChange={update('district')} required />
+          <label>{t('yourPhoto')}</label>
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setPhoto(e.target.files[0] || null)} required />
           <label>{t('username')}</label>
           <input value={form.username} onChange={update('username')} required />
           <label>{t('passwordHint')}</label>

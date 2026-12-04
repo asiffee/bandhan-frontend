@@ -10,21 +10,93 @@ export default function MatchmakerDashboard() {
   const { user } = useAuth();
   const { t } = useLang();
   const [tab, setTab] = useState('add');
+  const [needsDetails, setNeedsDetails] = useState(false);
+
+  // Matchmakers who have not added their photo, village/city and district yet
+  // are taken straight to "My Details".
+  useEffect(() => {
+    api.getMyDetails()
+      .then((d) => {
+        if (!d.photo_url || !d.city || !d.district) { setNeedsDetails(true); setTab('details'); }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="page">
       <h1>{t('mmPanel')}</h1>
       <p className="muted">{t('welcome')}, {user?.full_name}.</p>
       <Tabs
-        tabs={[['add', t('addProfile')], ['list', t('allProfiles')], ['suggest', t('suggest')], ['mine', t('mySuggestions')]]}
+        tabs={[['details', t('myDetails')], ['add', t('addProfile')], ['list', t('allProfiles')], ['suggest', t('suggest')], ['mine', t('mySuggestions')]]}
         active={tab}
         onChange={setTab}
       />
+      {tab === 'details' && <MyDetails needed={needsDetails} onSaved={() => setNeedsDetails(false)} />}
       {tab === 'add' && <AddProfile onDone={() => setTab('list')} />}
       {tab === 'list' && <ProfileList />}
       {tab === 'suggest' && <Suggest />}
       {tab === 'mine' && <ProposalList canDelete />}
     </div>
+  );
+}
+
+// The Matchmaker's own photo, village/city and district. Only the Admin sees these.
+function MyDetails({ needed, onSaved }) {
+  const { t, tErr } = useLang();
+  const [form, setForm] = useState(null);
+  const [photo, setPhoto] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    api.getMyDetails()
+      .then((d) => setForm({ phone: d.phone || '', city: d.city || '', district: d.district || '', photo_url: d.photo_url || '' }))
+      .catch((e) => setError(tErr(e.message)));
+  }, []);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    setMessage('');
+    setBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append('phone', form.phone);
+      fd.append('city', form.city);
+      fd.append('district', form.district);
+      if (photo) fd.append('photo', photo);
+      const d = await api.saveMyDetails(fd);
+      setForm({ phone: d.phone || '', city: d.city || '', district: d.district || '', photo_url: d.photo_url || '' });
+      setPhoto(null);
+      setMessage(t('detailsSaved'));
+      onSaved?.();
+    } catch (err) {
+      setError(tErr(err.message));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!form) return error ? <p className="error">{error}</p> : <p className="muted">{t('loading')}</p>;
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const photoSrc = form.photo_url && form.photo_url.startsWith('/') ? `${import.meta.env.VITE_API_URL || ''}${form.photo_url}` : form.photo_url;
+  return (
+    <form className="card-form" onSubmit={handleSubmit}>
+      <p className={needed ? 'error' : 'muted'}>{t('detailsNeeded')}</p>
+      <label>{t('yourPhoto')}</label>
+      {photoSrc && <img className="contact-photo-preview" src={photoSrc} alt="" />}
+      <input type="file" accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setPhoto(e.target.files[0] || null)} required={!form.photo_url} />
+      <label>{t('phone')}</label>
+      <input value={form.phone} onChange={set('phone')} dir="ltr" />
+      <label>{t('cityVillage')}</label>
+      <input value={form.city} onChange={set('city')} required />
+      <label>{t('district')}</label>
+      <input value={form.district} onChange={set('district')} required />
+      {error && <p className="error">{error}</p>}
+      {message && <p className="success">{message}</p>}
+      <button className="btn-primary" type="submit" disabled={busy}>{busy ? t('saving') : t('save')}</button>
+    </form>
   );
 }
 
