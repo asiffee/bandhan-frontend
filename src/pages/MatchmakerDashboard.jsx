@@ -17,7 +17,7 @@ export default function MatchmakerDashboard() {
   useEffect(() => {
     api.getMyDetails()
       .then((d) => {
-        if (!d.photo_url || !d.city || !d.district) { setNeedsDetails(true); setTab('details'); }
+        if (!d.photo_url || !d.gender || !d.city || !d.district) { setNeedsDetails(true); setTab('details'); }
       })
       .catch(() => {});
   }, []);
@@ -51,7 +51,7 @@ function MyDetails({ needed, onSaved }) {
 
   useEffect(() => {
     api.getMyDetails()
-      .then((d) => setForm({ phone: d.phone || '', city: d.city || '', district: d.district || '', photo_url: d.photo_url || '' }))
+      .then((d) => setForm({ phone: d.phone || '', gender: d.gender || '', city: d.city || '', district: d.district || '', photo_url: d.photo_url || '' }))
       .catch((e) => setError(tErr(e.message)));
   }, []);
 
@@ -63,11 +63,12 @@ function MyDetails({ needed, onSaved }) {
     try {
       const fd = new FormData();
       fd.append('phone', form.phone);
+      fd.append('gender', form.gender);
       fd.append('city', form.city);
       fd.append('district', form.district);
       if (photo) fd.append('photo', photo);
       const d = await api.saveMyDetails(fd);
-      setForm({ phone: d.phone || '', city: d.city || '', district: d.district || '', photo_url: d.photo_url || '' });
+      setForm({ phone: d.phone || '', gender: d.gender || '', city: d.city || '', district: d.district || '', photo_url: d.photo_url || '' });
       setPhoto(null);
       setMessage(t('detailsSaved'));
       onSaved?.();
@@ -89,6 +90,12 @@ function MyDetails({ needed, onSaved }) {
       <input type="file" accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setPhoto(e.target.files[0] || null)} required={!form.photo_url} />
       <label>{t('phone')}</label>
       <input value={form.phone} onChange={set('phone')} dir="ltr" />
+      <label>{t('mmGender')}</label>
+      <select value={form.gender} onChange={set('gender')} required>
+        <option value="">{t('choose')}</option>
+        <option value="male">{t('maleOpt')}</option>
+        <option value="female">{t('femaleOpt')}</option>
+      </select>
       <label>{t('cityVillage')}</label>
       <input value={form.city} onChange={set('city')} required />
       <label>{t('district')}</label>

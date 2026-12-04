@@ -23,8 +23,8 @@ const text = {
     memberRegTitle: 'Register Your Rishta', memberRegNote: 'Fill in your details. Your profile will be shown to others after the Admin approves it.',
     accountSection: 'Login details', createAccount: 'Create Account',
     mmRegTitle: 'Matchmaker Registration', fullNameShort: 'Full Name',
-    cityVillage: 'Village / City', district: 'District', yourPhoto: 'Your photo', myDetails: 'My Details',
-    detailsNeeded: 'Please add your photo, village or city, and district. Only the Admin sees these.', detailsSaved: 'Your details are saved.',
+    cityVillage: 'Village / City', district: 'District', mmGender: 'Male or Female', maleOpt: 'Male', femaleOpt: 'Female', choose: 'Choose...', yourPhoto: 'Your photo', myDetails: 'My Details',
+    detailsNeeded: 'Please add your photo, male or female, village or city, and district. Only the Admin sees these.', detailsSaved: 'Your details are saved.',
     mmPendingMsg: 'Thank you! Your account will be active after the Admin approves it.',
     // profile fields
     profileFor: 'Profile of', groomOpt: 'Groom (Male)', brideOpt: 'Bride (Female)',
@@ -94,8 +94,8 @@ const text = {
     memberRegTitle: 'اپنا رشتہ رجسٹر کریں', memberRegNote: 'اپنی تفصیل درج کریں۔ ایڈمن کی منظوری کے بعد آپ کی پروفائل دوسروں کو نظر آئے گی۔',
     accountSection: 'لاگ اِن کی تفصیل', createAccount: 'اکاؤنٹ بنائیں',
     mmRegTitle: 'میچ میکر رجسٹریشن', fullNameShort: 'پورا نام',
-    cityVillage: 'گاؤں / شہر', district: 'ضلع', yourPhoto: 'آپ کی تصویر', myDetails: 'میری تفصیل',
-    detailsNeeded: 'براہِ کرم اپنی تصویر، گاؤں یا شہر، اور ضلع درج کریں۔ یہ صرف ایڈمن دیکھ سکتا ہے۔', detailsSaved: 'آپ کی تفصیل محفوظ ہو گئی۔',
+    cityVillage: 'گاؤں / شہر', district: 'ضلع', mmGender: 'مرد یا عورت', maleOpt: 'مرد', femaleOpt: 'عورت', choose: 'منتخب کریں...', yourPhoto: 'آپ کی تصویر', myDetails: 'میری تفصیل',
+    detailsNeeded: 'براہِ کرم اپنی تصویر، مرد یا عورت، گاؤں یا شہر، اور ضلع درج کریں۔ یہ صرف ایڈمن دیکھ سکتا ہے۔', detailsSaved: 'آپ کی تفصیل محفوظ ہو گئی۔',
     mmPendingMsg: 'شکریہ! ایڈمن کی منظوری کے بعد آپ کا اکاؤنٹ چالو ہو جائے گا۔',
     profileFor: 'پروفائل کس کی ہے؟', groomOpt: 'دلہا (لڑکا)', brideOpt: 'دلہن (لڑکی)',
     fullName: 'پورا نام *', fatherName: 'والد کا نام', age: 'عمر', caste: 'ذات',
@@ -156,7 +156,7 @@ const serverUrdu = {
   'Could not save contact details.': 'رابطے کی تفصیل محفوظ نہیں ہو سکی۔',
   'Too many tries. Please wait 15 minutes and try again.': 'بہت زیادہ کوششیں ہو گئیں۔ 15 منٹ بعد دوبارہ کوشش کریں۔',
   'Could not save the photo.': 'تصویر محفوظ نہیں ہو سکی۔',
-  'Photo, village/city and district are required.': 'تصویر، گاؤں / شہر اور ضلع لازمی ہیں۔',
+  'Male/female, photo, village/city and district are required.': 'مرد یا عورت، تصویر، گاؤں / شہر اور ضلع لازمی ہیں۔',
   'Could not save your details.': 'آپ کی تفصیل محفوظ نہیں ہو سکی۔',
 };
 

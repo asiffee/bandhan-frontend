@@ -6,7 +6,7 @@ import PasswordInput  from '../components/passwordinput.jsx';
 // A new Matchmaker signs up; the Admin must approve before they can log in.
 export default function MatchmakerRegister() {
   const { t, tErr } = useLang();
-  const [form, setForm] = useState({ full_name: '', phone: '', city: '', district: '', username: '', password: '' });
+  const [form, setForm] = useState({ full_name: '', phone: '', gender: '', city: '', district: '', username: '', password: '' });
   const [photo, setPhoto] = useState(null);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
@@ -38,6 +38,12 @@ export default function MatchmakerRegister() {
           <input value={form.full_name} onChange={update('full_name')} required />
           <label>{t('phone')}</label>
           <input value={form.phone} onChange={update('phone')} dir="ltr" />
+          <label>{t('mmGender')}</label>
+          <select value={form.gender} onChange={update('gender')} required>
+            <option value="">{t('choose')}</option>
+            <option value="male">{t('maleOpt')}</option>
+            <option value="female">{t('femaleOpt')}</option>
+          </select>
           <label>{t('cityVillage')}</label>
           <input value={form.city} onChange={update('city')} required />
           <label>{t('district')}</label>

@@ -133,7 +133,7 @@ function Accounts({ onChange }) {
       <div className="table-wrap">
         <table className="data-table">
           <thead>
-            <tr><th>{t('photo')}</th><th>{t('fullNameShort')}</th><th>{t('username')}</th><th>{t('phone')}</th><th>{t('cityVillage')}</th><th>{t('district')}</th><th>{t('role')}</th><th>{t('status')}</th><th></th></tr>
+            <tr><th>{t('photo')}</th><th>{t('fullNameShort')}</th><th>{t('username')}</th><th>{t('phone')}</th><th>{t('mmGender')}</th><th>{t('cityVillage')}</th><th>{t('district')}</th><th>{t('role')}</th><th>{t('status')}</th><th></th></tr>
           </thead>
           <tbody>
             {shown.map((u) => (
@@ -142,6 +142,7 @@ function Accounts({ onChange }) {
                 <td>{u.full_name}</td>
                 <td>{u.username}</td>
                 <td dir="ltr">{u.phone || '—'}</td>
+                <td>{u.gender === 'male' ? t('maleOpt') : u.gender === 'female' ? t('femaleOpt') : '—'}</td>
                 <td>{u.city || '—'}</td>
                 <td>{u.district || '—'}</td>
                 <td>{t(u.role)}</td>
