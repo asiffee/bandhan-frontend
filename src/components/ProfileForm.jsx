@@ -1,0 +1,111 @@
+import { useLang } from '../i18n.jsx';
+import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES } from '../options.js';
+
+export const emptyProfile = {
+  gender: 'male', full_name: '', father_name: '', age: '', caste: '', religion: '',
+  country: 'Pakistan', state: '', city: '', village: '', address: '', education: '',
+  occupation: '', height: '', marital_status: '', sisters_count: '', brothers_count: '',
+  father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
+};
+
+// Turns a saved profile into form values (empty strings instead of null).
+export function toForm(p) {
+  const out = { ...emptyProfile };
+  Object.keys(emptyProfile).forEach((k) => {
+    if (p && p[k] !== null && p[k] !== undefined) out[k] = String(p[k]);
+  });
+  return out;
+}
+
+// Builds the data to send, including the photo if one was picked.
+export function toFormData(values, photo, extra = {}) {
+  const fd = new FormData();
+  Object.entries({ ...values, ...extra }).forEach(([k, v]) => fd.append(k, v ?? ''));
+  if (photo) fd.append('photo', photo);
+  return fd;
+}
+
+// The full rishta form, shared by Members, Matchmakers and the Admin.
+export default function ProfileForm({ values, onChange, onPhoto }) {
+  const { t } = useLang();
+  const set = (field) => (e) => {
+    const next = { ...values, [field]: e.target.value };
+    // A new country or province means the old province/district may not fit any more.
+    if (field === 'country') { next.state = ''; next.city = ''; }
+    if (field === 'state' && values.country === 'Pakistan') next.city = '';
+    onChange(next);
+  };
+  const isPakistan = values.country === 'Pakistan';
+
+  const text = (field, label, props = {}) => (
+    <div>
+      <label>{t(label)}</label>
+      <input value={values[field]} onChange={set(field)} {...props} />
+    </div>
+  );
+  const select = (field, label, options, translate = true) => (
+    <div>
+      <label>{t(label)}</label>
+      <select value={values[field]} onChange={set(field)}>
+        <option value="">{t('choose')}</option>
+        {options.map((o) => <option key={o} value={o}>{translate ? t(`opt.${o}`) : o}</option>)}
+      </select>
+    </div>
+  );
+  const yesNo = (field, label) => (
+    <div>
+      <label>{t(label)}</label>
+      <select value={values[field]} onChange={set(field)}>
+        <option value="yes">{t('yes')}</option>
+        <option value="no">{t('no')}</option>
+      </select>
+    </div>
+  );
+
+  return (
+    <>
+      <div className="form-grid">
+        <div>
+          <label>{t('profileFor')}</label>
+          <select value={values.gender} onChange={set('gender')}>
+            <option value="male">{t('groomOpt')}</option>
+            <option value="female">{t('brideOpt')}</option>
+          </select>
+        </div>
+        {text('full_name', 'fullName', { required: true })}
+        {text('father_name', 'fatherName')}
+        {text('age', 'age', { type: 'number', min: 18, max: 80 })}
+        {text('caste', 'caste')}
+        {select('religion', 'religion', RELIGIONS)}
+        {select('marital_status', 'marital', MARITAL)}
+        {text('education', 'education')}
+        {text('occupation', 'occupation')}
+        {text('height', 'height')}
+        {select('country', 'country', COUNTRIES, false)}
+        {isPakistan ? select('state', 'state', Object.keys(PK_PROVINCES), false) : text('state', 'state')}
+        {text('city', 'city', isPakistan ? { list: 'pk-districts' } : {})}
+        {isPakistan && (
+          <datalist id="pk-districts">
+            {(PK_PROVINCES[values.state] || Object.values(PK_PROVINCES).flat()).map((d) => <option key={d} value={d} />)}
+          </datalist>
+        )}
+        {text('village', 'village')}
+        {text('address', 'address')}
+        {text('phone', 'phone')}
+        {text('sisters_count', 'sisters', { type: 'number', min: 0 })}
+        {text('brothers_count', 'brothers', { type: 'number', min: 0 })}
+        {yesNo('father_alive', 'fatherAlive')}
+        {yesNo('mother_alive', 'motherAlive')}
+        {text('household_members', 'household', { type: 'number', min: 0 })}
+        <div>
+          <label>{t('photo')}</label>
+          <input type="file" accept="image/*" onChange={(e) => onPhoto(e.target.files[0])} />
+        </div>
+      </div>
+      <label>{t('about')}</label>
+      <textarea rows={3} value={values.about} onChange={set('about')} />
+      <label>{t('partnerPref')}</label>
+      <textarea rows={3} value={values.partner_pref} onChange={set('partner_pref')} />
+    </>
+  );
+}

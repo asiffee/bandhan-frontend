@@ -1,0 +1,166 @@
+import { createContext, useContext, useEffect, useState } from 'react';
+
+// All website wording in English and Urdu. Change any Urdu text here.
+const text = {
+  en: {
+    brand1: 'Bandhan', brand2: 'Marriage Consultant', switchLang: 'اردو',
+    home: 'Home', contact: 'Contact', login: 'Login', register: 'Register', logout: 'Logout',
+    adminPanel: 'Admin Panel', mmPanel: 'Matchmaker Panel', memberPanel: 'My Panel',
+    heroTitle: 'Find the Right Match, The Trusted Way',
+    heroText: 'Bandhan Marriage Consultant connects families through a trusted network of matchmakers.',
+    heroRegister: 'Register Your Rishta', heroLogin: 'Login',
+    latest: 'Latest Updates', loading: 'Loading...', noPosts: 'No posts yet. Please check back soon.',
+    contactTitle: 'Contact Us', consultant: 'Consultant', phone: 'Phone', address: 'Address',
+    consultantName: 'Asif Javed', phoneValue: 'To be added', addressValue: '5 Chowk, Chakwal',
+    username: 'Username', password: 'Password', passwordHint: 'Password (at least 6 characters)',
+    noAccount: 'Looking for a rishta?', registerHere: 'Register here',
+    areMM: 'Are you a matchmaker?', mmRegisterHere: 'Matchmaker registration',
+    memberRegTitle: 'Register Your Rishta', memberRegNote: 'Fill in your details. Your profile will be shown to others after the Admin approves it.',
+    accountSection: 'Login details', createAccount: 'Create Account',
+    mmRegTitle: 'Matchmaker Registration', fullNameShort: 'Full Name',
+    mmPendingMsg: 'Thank you! Your account will be active after the Admin approves it.',
+    // profile fields
+    profileFor: 'Profile of', groomOpt: 'Groom (Male)', brideOpt: 'Bride (Female)',
+    fullName: 'Full Name *', fatherName: "Father's Name", age: 'Age', caste: 'Caste',
+    religion: 'Sect', country: 'Country', state: 'State / Province', city: 'City / District', location: 'Location', mapTitle: 'Find us on the map', openMap: 'Open in Google Maps',
+    village: 'Village', address: 'Address', education: 'Education', occupation: 'Occupation',
+    height: "Height (e.g. 5'8\")", marital: 'Marital Status',
+    sisters: 'Number of Sisters', brothers: 'Number of Brothers',
+    fatherAlive: 'Father Alive?', motherAlive: 'Mother Alive?', yes: 'Yes', no: 'No',
+    household: 'Household Members', about: 'About', partnerPref: 'Partner Preference', photo: 'Photo',
+    choose: '— Choose —',
+    'opt.Sunni': 'Sunni', 'opt.Shia': 'Shia', 'opt.Ahle Hadith': 'Ahle Hadith', 'opt.Other': 'Other',
+    'opt.Never Married': 'Never Married', 'opt.Divorced': 'Divorced', 'opt.Widowed': 'Widowed',
+    groom: 'Groom', bride: 'Bride', father: 'Father', hidden: 'Hidden', years: 'years',
+    privacyNote: 'Phone, address, village and photos are not shown to members. The Admin shares them privately when appropriate.',
+    // statuses
+    'st.pending': 'Pending', 'st.approved': 'Approved', 'st.rejected': 'Rejected',
+    'st.accepted': 'Accepted', 'st.married': 'Married',
+    approve: 'Approve', reject: 'Reject', del: 'Delete', save: 'Save', cancel: 'Cancel', edit: 'Edit',
+    confirmDel: 'Are you sure you want to delete this?', saved: 'Saved.',
+    // member
+    myProfile: 'My Profile', search: 'Search Rishtas', requests: 'Requests',
+    statusPendingMsg: 'Your profile is waiting for Admin approval. You can search once it is approved.',
+    statusRejectedMsg: 'Your profile was not approved. Please contact us or edit and resubmit.',
+    statusApprovedMsg: 'Your profile is approved and visible to others.',
+    editNote: 'After you edit, your profile goes back to the Admin for approval.',
+    minAge: 'Min age', maxAge: 'Max age', anyCountry: 'All countries', find: 'Search',
+    noResults: 'No profiles found.', sendRequest: 'Send Rishta Request', requestSent: 'Request sent',
+    received: 'Requests Received', sent: 'Requests Sent', noRequests: 'None yet.',
+    accept: 'Accept', decline: 'Decline', byMatchmaker: 'Suggested by matchmaker',
+    // matchmaker
+    welcome: 'Welcome', addProfile: 'Add Profile', allProfiles: 'Profiles', suggest: 'Suggest a Match',
+    mySuggestions: 'My Suggestions', saveProfile: 'Save Profile', profileSaved: 'Profile saved.',
+    pickProfile: 'Choose a profile', bestMatches: 'Best matches', score: 'Match',
+    suggestBtn: 'Suggest', notePh: 'Note (optional)', suggested: 'Suggestion saved.',
+    hiddenNote: 'You can see every profile in full. Only the phone numbers of members who registered themselves are visible to the Admin alone.',
+    // admin
+    adminNote: 'Approve, reject or delete any profile or account, and manage Home page posts.',
+    stats: 'Overview', profilesTab: 'Profiles', accountsTab: 'Accounts', proposalsTab: 'Rishta Requests', postsTab: 'Posts',
+    all: 'All', matchmaker: 'Matchmaker', member: 'Member', role: 'Type', status: 'Status',
+    'stat.matchmakers': 'Matchmakers', 'stat.members': 'Members', 'stat.pendingUsers': 'Accounts waiting',
+    'stat.profiles': 'Profiles', 'stat.pendingProfiles': 'Profiles waiting', 'stat.grooms': 'Grooms',
+    'stat.brides': 'Brides', 'stat.proposals': 'Requests',
+    addedBy: 'Added by', ownByMember: 'Registered by member', details: 'Details', from: 'From', to: 'To',
+    interest: 'Member request', suggestion: 'Matchmaker suggestion',
+    publishTitle: 'Publish a Home Page Post', title: 'Title', content: 'Content',
+    imageOpt: 'Image (optional)', publish: 'Publish', postPublished: 'Post published to Home page.',
+  },
+  ur: {
+    brand1: 'بندھن', brand2: 'میرج کنسلٹنٹ', switchLang: 'English',
+    home: 'ہوم', contact: 'رابطہ', login: 'لاگ اِن', register: 'رجسٹر کریں', logout: 'لاگ آؤٹ',
+    adminPanel: 'ایڈمن پینل', mmPanel: 'میچ میکر پینل', memberPanel: 'میرا پینل',
+    heroTitle: 'صحیح رشتہ، بھروسے کے ساتھ',
+    heroText: 'بندھن میرج کنسلٹنٹ قابلِ اعتماد میچ میکرز کے ذریعے خاندانوں کو آپس میں ملاتا ہے۔',
+    heroRegister: 'اپنا رشتہ رجسٹر کریں', heroLogin: 'لاگ اِن',
+    latest: 'تازہ ترین', loading: 'لوڈ ہو رہا ہے...', noPosts: 'ابھی کوئی پوسٹ نہیں۔ براہِ کرم کچھ دیر بعد دیکھیں۔',
+    contactTitle: 'ہم سے رابطہ کریں', consultant: 'کنسلٹنٹ', phone: 'فون', address: 'پتہ',
+    consultantName: 'آصف جاوید', phoneValue: 'جلد شامل کیا جائے گا', addressValue: 'پانچ چوک، چکوال',
+    username: 'یوزر نیم', password: 'پاس ورڈ', passwordHint: 'پاس ورڈ (کم از کم 6 حروف)',
+    noAccount: 'رشتہ تلاش کر رہے ہیں؟', registerHere: 'یہاں رجسٹر کریں',
+    areMM: 'کیا آپ میچ میکر ہیں؟', mmRegisterHere: 'میچ میکر رجسٹریشن',
+    memberRegTitle: 'اپنا رشتہ رجسٹر کریں', memberRegNote: 'اپنی تفصیل درج کریں۔ ایڈمن کی منظوری کے بعد آپ کی پروفائل دوسروں کو نظر آئے گی۔',
+    accountSection: 'لاگ اِن کی تفصیل', createAccount: 'اکاؤنٹ بنائیں',
+    mmRegTitle: 'میچ میکر رجسٹریشن', fullNameShort: 'پورا نام',
+    mmPendingMsg: 'شکریہ! ایڈمن کی منظوری کے بعد آپ کا اکاؤنٹ چالو ہو جائے گا۔',
+    profileFor: 'پروفائل کس کی ہے؟', groomOpt: 'دلہا (لڑکا)', brideOpt: 'دلہن (لڑکی)',
+    fullName: 'پورا نام *', fatherName: 'والد کا نام', age: 'عمر', caste: 'ذات',
+    religion: 'مسلک', country: 'ملک', state: 'صوبہ / ریاست', city: 'شہر / ضلع', location: 'مقام', mapTitle: 'نقشے پر ہمارا پتہ', openMap: 'گوگل میپ میں کھولیں',
+    village: 'گاؤں', address: 'پتہ', education: 'تعلیم', occupation: 'پیشہ',
+    height: 'قد (مثلاً 5 فٹ 8 انچ)', marital: 'ازدواجی حیثیت',
+    sisters: 'بہنوں کی تعداد', brothers: 'بھائیوں کی تعداد',
+    fatherAlive: 'والد حیات ہیں؟', motherAlive: 'والدہ حیات ہیں؟', yes: 'جی ہاں', no: 'نہیں',
+    household: 'گھر کے افراد', about: 'اپنے بارے میں', partnerPref: 'کیسا رشتہ چاہیے', photo: 'تصویر',
+    choose: '— منتخب کریں —',
+    'opt.Sunni': 'سنی', 'opt.Shia': 'شیعہ', 'opt.Ahle Hadith': 'اہلِ حدیث', 'opt.Other': 'دیگر',
+    'opt.Never Married': 'غیر شادی شدہ', 'opt.Divorced': 'طلاق یافتہ', 'opt.Widowed': 'بیوہ / رنڈوا',
+    groom: 'دلہا', bride: 'دلہن', father: 'والد', hidden: 'چھپا ہوا', years: 'سال',
+    privacyNote: 'فون، پتہ، گاؤں اور تصویر ممبرز کو نہیں دکھائے جاتے۔ مناسب ہو تو ایڈمن یہ معلومات نجی طور پر بھیجتا ہے۔',
+    'st.pending': 'منظوری کا انتظار', 'st.approved': 'منظور شدہ', 'st.rejected': 'رد شدہ',
+    'st.accepted': 'قبول', 'st.married': 'شادی ہو گئی',
+    approve: 'منظور کریں', reject: 'رد کریں', del: 'حذف کریں', save: 'محفوظ کریں', cancel: 'منسوخ', edit: 'ترمیم',
+    confirmDel: 'کیا آپ واقعی اسے حذف کرنا چاہتے ہیں؟', saved: 'محفوظ ہو گیا۔',
+    myProfile: 'میری پروفائل', search: 'رشتے تلاش کریں', requests: 'درخواستیں',
+    statusPendingMsg: 'آپ کی پروفائل ایڈمن کی منظوری کی منتظر ہے۔ منظوری کے بعد آپ تلاش کر سکیں گے۔',
+    statusRejectedMsg: 'آپ کی پروفائل منظور نہیں ہوئی۔ ہم سے رابطہ کریں یا ترمیم کر کے دوبارہ بھیجیں۔',
+    statusApprovedMsg: 'آپ کی پروفائل منظور ہو چکی ہے اور دوسروں کو نظر آتی ہے۔',
+    editNote: 'ترمیم کے بعد آپ کی پروفائل دوبارہ ایڈمن کی منظوری کے لیے جائے گی۔',
+    minAge: 'کم از کم عمر', maxAge: 'زیادہ سے زیادہ عمر', anyCountry: 'تمام ممالک', find: 'تلاش کریں',
+    noResults: 'کوئی پروفائل نہیں ملی۔', sendRequest: 'رشتے کی درخواست بھیجیں', requestSent: 'درخواست بھیج دی گئی',
+    received: 'موصول شدہ درخواستیں', sent: 'بھیجی گئی درخواستیں', noRequests: 'ابھی کوئی نہیں۔',
+    accept: 'قبول کریں', decline: 'انکار کریں', byMatchmaker: 'میچ میکر کی تجویز',
+    welcome: 'خوش آمدید', addProfile: 'پروفائل شامل کریں', allProfiles: 'پروفائلز', suggest: 'رشتہ تجویز کریں',
+    mySuggestions: 'میری تجاویز', saveProfile: 'پروفائل محفوظ کریں', profileSaved: 'پروفائل محفوظ ہو گئی۔',
+    pickProfile: 'پروفائل منتخب کریں', bestMatches: 'بہترین جوڑ', score: 'مطابقت',
+    suggestBtn: 'تجویز کریں', notePh: 'نوٹ (اختیاری)', suggested: 'تجویز محفوظ ہو گئی۔',
+    hiddenNote: 'آپ ہر پروفائل مکمل دیکھ سکتے ہیں۔ صرف خود رجسٹر ہونے والے ممبرز کا فون نمبر ایڈمن کے سوا کسی کو نظر نہیں آتا۔',
+    adminNote: 'کسی بھی پروفائل یا اکاؤنٹ کو منظور، رد یا حذف کریں، اور ہوم پیج کی پوسٹس سنبھالیں۔',
+    stats: 'خلاصہ', profilesTab: 'پروفائلز', accountsTab: 'اکاؤنٹس', proposalsTab: 'رشتے کی درخواستیں', postsTab: 'پوسٹس',
+    all: 'سب', matchmaker: 'میچ میکر', member: 'ممبر', role: 'قسم', status: 'حیثیت',
+    'stat.matchmakers': 'میچ میکرز', 'stat.members': 'ممبرز', 'stat.pendingUsers': 'منتظر اکاؤنٹس',
+    'stat.profiles': 'پروفائلز', 'stat.pendingProfiles': 'منتظر پروفائلز', 'stat.grooms': 'دلہا',
+    'stat.brides': 'دلہن', 'stat.proposals': 'درخواستیں',
+    addedBy: 'شامل کنندہ', ownByMember: 'ممبر نے خود رجسٹر کی', details: 'تفصیل', from: 'از', to: 'بنام',
+    interest: 'ممبر کی درخواست', suggestion: 'میچ میکر کی تجویز',
+    publishTitle: 'ہوم پیج پر پوسٹ شائع کریں', title: 'عنوان', content: 'تفصیل',
+    imageOpt: 'تصویر (اختیاری)', publish: 'شائع کریں', postPublished: 'پوسٹ ہوم پیج پر شائع ہو گئی۔',
+  },
+};
+
+// Server messages in Urdu (the backend answers in English).
+const serverUrdu = {
+  'Invalid username or password.': 'یوزر نیم یا پاس ورڈ غلط ہے۔',
+  'Your account is waiting for Admin approval.': 'آپ کا اکاؤنٹ ایڈمن کی منظوری کا منتظر ہے۔',
+  'Your account has been rejected. Please contact us.': 'آپ کا اکاؤنٹ منظور نہیں ہوا۔ براہِ کرم ہم سے رابطہ کریں۔',
+  'This username is already taken.': 'یہ یوزر نیم پہلے سے لیا جا چکا ہے۔',
+  'Password must be at least 6 characters.': 'پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔',
+  'Your profile must be approved by the Admin first.': 'پہلے ایڈمن کی طرف سے آپ کی پروفائل کی منظوری ضروری ہے۔',
+  'A request already exists between these profiles.': 'ان پروفائلز کے درمیان درخواست پہلے سے موجود ہے۔',
+  'Your account is not active. Please log in again.': 'آپ کا اکاؤنٹ فعال نہیں۔ دوبارہ لاگ اِن کریں۔',
+  'Choose one groom and one bride.': 'ایک دلہا اور ایک دلہن منتخب کریں۔',
+};
+
+const LangContext = createContext(null);
+
+function savedLang() {
+  try { return localStorage.getItem('bandhan_lang') || 'ur'; } catch { return 'ur'; }
+}
+
+export function LangProvider({ children }) {
+  const [lang, setLang] = useState(savedLang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('bandhan_lang', lang); } catch { /* ignore */ }
+  }, [lang]);
+
+  const t = (key) => text[lang][key] ?? text.en[key] ?? key;
+  const tErr = (msg) => (lang === 'ur' && serverUrdu[msg]) || msg;
+  const toggle = () => setLang((l) => (l === 'ur' ? 'en' : 'ur'));
+  return <LangContext.Provider value={{ lang, t, tErr, toggle }}>{children}</LangContext.Provider>;
+}
+
+export function useLang() {
+  return useContext(LangContext);
+}

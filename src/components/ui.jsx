@@ -1,0 +1,62 @@
+import { useLang } from '../i18n.jsx';
+
+export function StatusBadge({ status }) {
+  const { t } = useLang();
+  if (!status) return null;
+  return <span className={`badge ${status}`}>{t(`st.${status}`)}</span>;
+}
+
+export function Tabs({ tabs, active, onChange }) {
+  return (
+    <div className="tabs">
+      {tabs.map(([key, label]) => (
+        <button key={key} className={key === active ? 'tab active' : 'tab'} onClick={() => onChange(key)}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// One profile shown as a card. Fields that are empty/hidden are skipped.
+export function ProfileCard({ p, children, showStatus }) {
+  const { t } = useLang();
+  const opt = (v) => (v ? t(`opt.${v}`) : null);
+  const place = [p.village, p.city, p.state, p.country].filter(Boolean).join('، ');
+  const rows = [
+    [t('fatherName'), p.father_name],
+    [t('caste'), p.caste],
+    [t('religion'), opt(p.religion)],
+    [t('marital'), opt(p.marital_status)],
+    [t('education'), p.education],
+    [t('occupation'), p.occupation],
+    [t('height'), p.height],
+    [t('location'), place],
+    [t('address'), p.address],
+    [t('phone'), p.phone],
+    [t('sisters'), p.sisters_count],
+    [t('brothers'), p.brothers_count],
+    [t('fatherAlive'), p.father_alive ? t(p.father_alive) : null],
+    [t('motherAlive'), p.mother_alive ? t(p.mother_alive) : null],
+    [t('household'), p.household_members],
+    [t('about'), p.about],
+    [t('partnerPref'), p.partner_pref],
+  ].filter(([, v]) => v !== null && v !== undefined && v !== '');
+
+  return (
+    <div className="profile-card">
+      {p.photo_url && <img src={p.photo_url} alt={p.full_name} />}
+      <h3>
+        {p.full_name} {showStatus && <StatusBadge status={p.status} />}
+      </h3>
+      <p className="who">
+        {p.gender === 'male' ? t('groom') : t('bride')}
+        {p.age ? ` · ${p.age} ${t('years')}` : ''}
+      </p>
+      {rows.map(([label, value]) => (
+        <p key={label}><b>{label}:</b> {value}</p>
+      ))}
+      {children}
+    </div>
+  );
+}
