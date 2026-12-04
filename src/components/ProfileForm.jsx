@@ -7,7 +7,7 @@ export const emptyProfile = {
   occupation: '', height: '', marital_status: '', sisters_count: '', brothers_count: '',
   sisters_married: '', sisters_single: '', brothers_married: '', brothers_single: '', sons_count: '', daughters_count: '',
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
-  show_photo: 'no', disability: 'no', family_system: '',
+  show_photo: 'no', disability: 'no', family_system: '', own_house: '', employment_type: '', govt_scale: '',
 };
 
 // Turns a saved profile into form values (empty strings instead of null).
@@ -46,6 +46,7 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
     const n = (v) => parseInt(v, 10) || 0;
     if (field.startsWith('sisters_')) next.sisters_count = String(n(next.sisters_married) + n(next.sisters_single));
     if (field.startsWith('brothers_')) next.brothers_count = String(n(next.brothers_married) + n(next.brothers_single));
+    if (field === 'employment_type' && next.employment_type !== 'government') next.govt_scale = '';
     if (field === 'marital_status' && !hasChildrenQuestion(next.marital_status)) { next.sons_count = ''; next.daughters_count = ''; }
     onChange(next);
   };
@@ -102,6 +103,24 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
         )}
         {text('education', 'education')}
         {text('occupation', 'occupation')}
+        <div>
+          <label>{t('employmentType')}</label>
+          <select value={values.employment_type} onChange={set('employment_type')}>
+            <option value="">{t('choose')}</option>
+            <option value="government">{t('empGovt')}</option>
+            <option value="private">{t('empPrivate')}</option>
+            <option value="business">{t('empBusiness')}</option>
+          </select>
+        </div>
+        {values.employment_type === 'government' && (
+          <div>
+            <label>{t('govtScale')}</label>
+            <select value={values.govt_scale} onChange={set('govt_scale')}>
+              <option value="">{t('choose')}</option>
+              {Array.from({ length: 22 }, (_, i) => `BPS-${i + 1}`).map((g) => <option key={g} value={g}>{g}</option>)}
+            </select>
+          </div>
+        )}
         {text('height', 'height')}
         {select('country', 'country', COUNTRIES, false)}
         {isPakistan ? select('state', 'state', Object.keys(PK_PROVINCES), false) : text('state', 'state')}
@@ -128,6 +147,14 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
             <option value="">{t('choose')}</option>
             <option value="joint">{t('familyJoint')}</option>
             <option value="separate">{t('familySeparate')}</option>
+          </select>
+        </div>
+        <div>
+          <label>{t('ownHouse')}</label>
+          <select value={values.own_house} onChange={set('own_house')}>
+            <option value="">{t('choose')}</option>
+            <option value="yes">{t('yes')}</option>
+            <option value="no">{t('no')}</option>
           </select>
         </div>
         {yesNo('disability', 'disability')}

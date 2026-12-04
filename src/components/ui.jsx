@@ -36,6 +36,8 @@ export function ProfileCard({ p, children, showStatus }) {
     [t('daughters'), num(p.daughters_count)],
     [t('education'), p.education],
     [t('occupation'), p.occupation],
+    [t('employmentType'), p.employment_type ? t({ government: 'empGovt', private: 'empPrivate', business: 'empBusiness' }[p.employment_type]) : null],
+    [t('govtScale'), p.govt_scale],
     [t('height'), p.height],
     [t('location'), place],
     [t('address'), p.address],
@@ -53,6 +55,7 @@ export function ProfileCard({ p, children, showStatus }) {
     p.family_system
       ? [t('familySystem'), p.family_system === 'joint' ? t('familyJoint') : t('familySeparate')]
       : [t('household'), p.household_members],
+    [t('ownHouse'), p.own_house ? t(p.own_house) : null],
     [t('disability'), p.disability ? t(p.disability) : null],
     [t('about'), p.about],
     [t('partnerPref'), p.partner_pref],
