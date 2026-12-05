@@ -11,6 +11,63 @@ import { RELIGIONS, MARITAL, EDUCATION, CASTE_GROUPS, AGE_BANDS, PK_PROVINCES } 
 const EMPTY = { gender: '', district: '', tehsil: '', town: '', religion: '', caste_group: '', education: '', age: '', marital: '' };
 const ALL_DISTRICTS = [...new Set(Object.values(PK_PROVINCES).flat())].sort();
 
+export const EMPTY_SEARCH = EMPTY;
+
+// The basic search boxes. Used on the Search page and on the Home page.
+export function SearchForm({ q, setQ, onSubmit, onReset, busy }) {
+  const { t } = useLang();
+  const set = (f) => (e) => setQ({ ...q, [f]: e.target.value });
+  const marital = q.marital ? q.marital.split(',') : [];
+  const toggleMarital = (m) => {
+    const next = marital.includes(m) ? marital.filter((x) => x !== m) : [...marital, m];
+    setQ({ ...q, marital: next.join(',') });
+  };
+  const gender = q.gender || 'male';
+  const pick = (f, label, choices) => (
+    <div>
+      <label>{t(label)}</label>
+      <select value={q[f]} onChange={set(f)}>
+        <option value="">{t('anyOpt')}</option>
+        {choices.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+      </select>
+    </div>
+  );
+
+  return (
+      <form className="card-form filter-bar" onSubmit={onSubmit}>
+        <div className="form-grid">
+          {pick('gender', 'lookingFor', [['female', t('bride')], ['male', t('groom')]])}
+          <div>
+            <label>{t('district')}</label>
+            <input list="search-districts" value={q.district} onChange={set('district')} placeholder={t('anyOpt')} />
+            <datalist id="search-districts">{ALL_DISTRICTS.map((d) => <option key={d} value={d} />)}</datalist>
+          </div>
+          <div><label>{t('tehsil')}</label><input value={q.tehsil} onChange={set('tehsil')} placeholder={t('anyOpt')} /></div>
+          <div><label>{t('town')}</label><input value={q.town} onChange={set('town')} placeholder={t('anyOpt')} /></div>
+          {pick('religion', 'religion', RELIGIONS.map((r) => [r, optLabel(t, r)]))}
+          {pick('caste_group', 'casteGroup', CASTE_GROUPS.map((g) => [g, t(`cg.${g}`)]))}
+          {pick('education', 'education', EDUCATION.map((o) => [o, optLabel(t, o)]))}
+          {pick('age', 'ageGroup', AGE_BANDS.map((b) => [b, `${b.replace('-', ' – ')} ${t('years')}`]))}
+          <div className="full-row">
+            <label>{t('marital')} <span className="muted small">({t('maritalAny')})</span></label>
+            <div className="check-row">
+              {MARITAL.map((m) => (
+                <label key={m} className="check">
+                  <input type="checkbox" checked={marital.includes(m)} onChange={() => toggleMarital(m)} />
+                  {optLabel(t, m, gender)}
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="row-actions">
+          <button className="btn-primary" type="submit" disabled={busy}>{busy ? t('loading') : t('find')}</button>
+          <button className="btn-ghost" type="button" onClick={onReset}>{t('clearFilters')}</button>
+        </div>
+      </form>
+  );
+}
+
 export default function Search() {
   const { t, tErr } = useLang();
   const { user } = useAuth();
@@ -42,58 +99,11 @@ export default function Search() {
     run(EMPTY);
   }
 
-  const set = (f) => (e) => setQ({ ...q, [f]: e.target.value });
-  const marital = q.marital ? q.marital.split(',') : [];
-  const toggleMarital = (m) => {
-    const next = marital.includes(m) ? marital.filter((x) => x !== m) : [...marital, m];
-    setQ({ ...q, marital: next.join(',') });
-  };
-  const gender = q.gender || 'male';
-  const pick = (f, label, choices) => (
-    <div>
-      <label>{t(label)}</label>
-      <select value={q[f]} onChange={set(f)}>
-        <option value="">{t('anyOpt')}</option>
-        {choices.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-      </select>
-    </div>
-  );
-
   return (
     <div className="page">
       <h1 className="section-title">{t('searchTitle')}</h1>
       <p className="muted">{t('searchNote')}</p>
-      <form className="card-form filter-bar" onSubmit={submit}>
-        <div className="form-grid">
-          {pick('gender', 'lookingFor', [['female', t('bride')], ['male', t('groom')]])}
-          <div>
-            <label>{t('district')}</label>
-            <input list="search-districts" value={q.district} onChange={set('district')} placeholder={t('anyOpt')} />
-            <datalist id="search-districts">{ALL_DISTRICTS.map((d) => <option key={d} value={d} />)}</datalist>
-          </div>
-          <div><label>{t('tehsil')}</label><input value={q.tehsil} onChange={set('tehsil')} placeholder={t('anyOpt')} /></div>
-          <div><label>{t('town')}</label><input value={q.town} onChange={set('town')} placeholder={t('anyOpt')} /></div>
-          {pick('religion', 'religion', RELIGIONS.map((r) => [r, optLabel(t, r)]))}
-          {pick('caste_group', 'casteGroup', CASTE_GROUPS.map((g) => [g, t(`cg.${g}`)]))}
-          {pick('education', 'education', EDUCATION.map((o) => [o, optLabel(t, o)]))}
-          {pick('age', 'ageGroup', AGE_BANDS.map((b) => [b, `${b.replace('-', ' – ')} ${t('years')}`]))}
-          <div className="full-row">
-            <label>{t('marital')} <span className="muted small">({t('maritalAny')})</span></label>
-            <div className="check-row">
-              {MARITAL.map((m) => (
-                <label key={m} className="check">
-                  <input type="checkbox" checked={marital.includes(m)} onChange={() => toggleMarital(m)} />
-                  {optLabel(t, m, gender)}
-                </label>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="row-actions">
-          <button className="btn-primary" type="submit" disabled={busy}>{busy ? t('loading') : t('find')}</button>
-          <button className="btn-ghost" type="button" onClick={reset}>{t('clearFilters')}</button>
-        </div>
-      </form>
+      <SearchForm q={q} setQ={setQ} onSubmit={submit} onReset={reset} busy={busy} />
 
       {error && <p className="error">{error}</p>}
       {rows && (

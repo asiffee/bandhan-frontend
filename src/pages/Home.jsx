@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
-import { AGE_BANDS } from '../options.js';
+import { SearchForm, EMPTY_SEARCH } from './Search.jsx';
 import { useLang } from '../i18n.jsx';
 import { useAuth } from '../AuthContext.jsx';
 
@@ -12,8 +12,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  const [qs, setQs] = useState({ gender: 'female', age: '', district: '' });
-  const setQ = (f) => (e) => setQs({ ...qs, [f]: e.target.value });
+  const [qs, setQs] = useState({ ...EMPTY_SEARCH, gender: 'female' });
   function quickSearch(e) {
     e.preventDefault();
     const params = new URLSearchParams(Object.entries(qs).filter(([, v]) => v !== ''));
@@ -33,18 +32,9 @@ export default function Home() {
       <section className="hero">
         <h1>{t('heroTitle')}</h1>
         <p>{t('heroText')}</p>
-        <form className="hero-search" onSubmit={quickSearch}>
-          <select value={qs.gender} onChange={setQ('gender')} aria-label={t('lookingFor')}>
-            <option value="female">{t('bride')}</option>
-            <option value="male">{t('groom')}</option>
-          </select>
-          <select value={qs.age} onChange={setQ('age')} aria-label={t('ageGroup')}>
-            <option value="">{t('ageGroup')}: {t('anyOpt')}</option>
-            {AGE_BANDS.map((b) => <option key={b} value={b}>{b.replace('-', ' – ')} {t('years')}</option>)}
-          </select>
-          <input placeholder={t('district')} value={qs.district} onChange={setQ('district')} />
-          <button className="btn-primary" type="submit">{t('quickSearch')}</button>
-        </form>
+        <div className="hero-search-box">
+          <SearchForm q={qs} setQ={setQs} onSubmit={quickSearch} onReset={() => setQs(EMPTY_SEARCH)} />
+        </div>
         {!user && (
           <div className="hero-actions">
             <Link className="btn-primary" to="/register">{t('heroRegister')}</Link>
