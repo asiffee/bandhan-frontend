@@ -72,6 +72,7 @@ export const api = {
   // member
   getMyProfile: () => get('/member/me'),
   updateMyProfile: (formData) => send('PUT', '/member/me', formData),
+  search: (q) => get(`/search?${new URLSearchParams(q)}`),
   browse: (q) => get(`/member/browse?${new URLSearchParams(q)}`),
   sendInterest: (profileId) => send('POST', `/member/interest/${profileId}`, {}),
   getMyProposals: () => get('/member/proposals'),

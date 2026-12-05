@@ -21,6 +21,7 @@ export default function Navbar() {
       </Link>
       <div className="nav-links">
         <Link to="/">{t('home')}</Link>
+        <Link to="/search">{t('searchNav')}</Link>
         <Link to="/contact">{t('contact')}</Link>
         {!user && <Link to="/register">{t('register')}</Link>}
         {!user && <Link to="/login">{t('login')}</Link>}

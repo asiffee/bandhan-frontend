@@ -251,3 +251,9 @@ a { color: var(--neon); }
 
 /* A note that spans the whole row of the form grid */
 .full-row { grid-column: 1 / -1; margin: 6px 0 0; }
+
+/* Public search */
+.hero-search { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+.hero-search select, .hero-search input { width: auto; min-width: 110px; }
+.search-cta { align-items: center; margin: 8px 0 18px; }
+.public-results .profile-card img { filter: blur(2px); }
