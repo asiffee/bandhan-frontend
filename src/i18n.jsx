@@ -3,8 +3,12 @@ import { createContext, useContext, useEffect, useState } from 'react';
 // All website wording in English and Urdu. Change any Urdu text here.
 const text = {
   en: {
+    town: 'City / Town', casteGroup: 'Zamindar or Dastkar', 'cg.zamindar': 'Zamindar', 'cg.dastkar': 'Dastkar', ageGroup: 'Age',
+    'opt.Matric': 'Matric / Under Matric', 'opt.FA/FSc': 'FA / FSc', 'opt.BA/BSc/BS': 'BA / BSc / BS', 'opt.MA/MSc': 'MA / MSc', 'opt.MPhil/PhD': 'MPhil / PhD',
+    'opt.MBBS': 'MBBS Doctor', 'opt.Engineer': 'Engineer', 'opt.LLB': 'LLB', 'opt.Hafiz/Alim': 'Hafiz / Alim',
+    maritalAny: 'Any (tick one or more)', basicSearch: 'Basic Search', clearFilters: 'Clear all',
     searchNav: 'Search Rishta', searchTitle: 'Search Rishtas', searchNote: 'See which rishtas are on Bandhan. Photos are blurred, and phone numbers, addresses and village names are never shown. Register to send a rishta request.',
-    lookingFor: 'Looking for', anyOpt: 'Any', advancedSearch: 'More filters (Advanced search)', basicSearch: 'Fewer filters (Basic search)', resultsFound: 'Profiles found', joinToContact: 'Liked a profile? Register your rishta to send a request.', quickSearch: 'Search now',
+    lookingFor: 'Looking for', anyOpt: 'Any', resultsFound: 'Profiles found', joinToContact: 'Liked a profile? Register your rishta to send a request.', quickSearch: 'Search now',
     brand1: 'Bandhan', brand2: 'Marriage Consultant', switchLang: 'اردو',
     home: 'Home', contact: 'Contact', login: 'Login', register: 'Register', logout: 'Logout',
     adminPanel: 'Admin Panel', mmPanel: 'Matchmaker Panel', memberPanel: 'My Panel',
@@ -81,8 +85,12 @@ const text = {
     imageOpt: 'Image (optional)', publish: 'Publish', postPublished: 'Post published to Home page.',
   },
   ur: {
+    town: 'شہر / قصبہ', casteGroup: 'زمیندار یا دستکار', 'cg.zamindar': 'زمیندار', 'cg.dastkar': 'دستکار', ageGroup: 'عمر',
+    'opt.Matric': 'میٹرک / انڈر میٹرک', 'opt.FA/FSc': 'ایف اے / ایف ایس سی', 'opt.BA/BSc/BS': 'بی اے / بی ایس سی / بی ایس', 'opt.MA/MSc': 'ایم اے / ایم ایس سی', 'opt.MPhil/PhD': 'ایم فل / پی ایچ ڈی',
+    'opt.MBBS': 'ایم بی بی ایس ڈاکٹر', 'opt.Engineer': 'انجینئر', 'opt.LLB': 'ایل ایل بی', 'opt.Hafiz/Alim': 'حافظ / عالم',
+    maritalAny: 'کوئی بھی (ایک یا زیادہ پر نشان لگائیں)', basicSearch: 'بیسک سرچ', clearFilters: 'سب صاف کریں',
     searchNav: 'رشتہ تلاش کریں', searchTitle: 'رشتے تلاش کریں', searchNote: 'دیکھیں کہ بندھن پر کون سے رشتے موجود ہیں۔ تصویریں دھندلی ہیں، اور فون نمبر، پتہ اور گاؤں کا نام کبھی نہیں دکھایا جاتا۔ رشتے کی درخواست بھیجنے کے لیے رجسٹر کریں۔',
-    lookingFor: 'کس کی تلاش ہے', anyOpt: 'کوئی بھی', advancedSearch: 'مزید فلٹر (ایڈوانس سرچ)', basicSearch: 'کم فلٹر (بیسک سرچ)', resultsFound: 'پروفائلز ملیں', joinToContact: 'کوئی پروفائل پسند آئی؟ درخواست بھیجنے کے لیے اپنا رشتہ رجسٹر کریں۔', quickSearch: 'ابھی تلاش کریں',
+    lookingFor: 'کس کی تلاش ہے', anyOpt: 'کوئی بھی', resultsFound: 'پروفائلز ملیں', joinToContact: 'کوئی پروفائل پسند آئی؟ درخواست بھیجنے کے لیے اپنا رشتہ رجسٹر کریں۔', quickSearch: 'ابھی تلاش کریں',
     brand1: 'بندھن', brand2: 'میرج کنسلٹنٹ', switchLang: 'English',
     home: 'ہوم', contact: 'رابطہ', login: 'لاگ اِن', register: 'رجسٹر کریں', logout: 'لاگ آؤٹ',
     adminPanel: 'ایڈمن پینل', mmPanel: 'میچ میکر پینل', memberPanel: 'میرا پینل',

@@ -5,16 +5,12 @@ import { useLang } from '../i18n.jsx';
 import { useAuth } from '../AuthContext.jsx';
 import { ProfileCard } from '../components/ui.jsx';
 import { optLabel } from '../components/ProfileForm.jsx';
-import { COUNTRIES, RELIGIONS, MARITAL } from '../options.js';
+import { RELIGIONS, MARITAL, EDUCATION, CASTE_GROUPS, AGE_BANDS, PK_PROVINCES } from '../options.js';
 
-const EMPTY = {
-  gender: '', min_age: '', max_age: '', country: '', state: '', city: '', tehsil: '', caste: '', religion: '',
-  marital_status: '', education: '', occupation: '', employment_type: '', family_system: '', own_house: '', disability: '',
-};
-const ADVANCED = Object.keys(EMPTY).filter((k) => !['gender', 'min_age', 'max_age', 'city'].includes(k));
+// Basic search. Every box is optional: whatever is left on "Any" is not used.
+const EMPTY = { gender: '', district: '', tehsil: '', town: '', religion: '', caste_group: '', education: '', age: '', marital: '' };
+const ALL_DISTRICTS = [...new Set(Object.values(PK_PROVINCES).flat())].sort();
 
-// Public search: anyone can see whether matching rishtas exist before registering.
-// Photos are blurred and the village name, phone and address are never shown.
 export default function Search() {
   const { t, tErr } = useLang();
   const { user } = useAuth();
@@ -24,11 +20,11 @@ export default function Search() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
+  const clean = (query) => Object.fromEntries(Object.entries(query).filter(([, v]) => v !== ''));
   function run(query) {
     setError('');
     setBusy(true);
-    const clean = Object.fromEntries(Object.entries(query).filter(([, v]) => v !== ''));
-    api.search(clean)
+    api.search(clean(query))
       .then(setRows)
       .catch((e) => setError(tErr(e.message)))
       .finally(() => setBusy(false));
@@ -37,19 +33,28 @@ export default function Search() {
 
   function submit(e) {
     e.preventDefault();
-    setParams(Object.fromEntries(Object.entries(q).filter(([, v]) => v !== '')));
+    setParams(clean(q));
     run(q);
+  }
+  function reset() {
+    setQ(EMPTY);
+    setParams({});
+    run(EMPTY);
   }
 
   const set = (f) => (e) => setQ({ ...q, [f]: e.target.value });
-  const [advanced, setAdvanced] = useState(() => ADVANCED.some((k) => q[k]));
-  const text = (f, label) => <div><label>{t(label)}</label><input value={q[f]} onChange={set(f)} /></div>;
+  const marital = q.marital ? q.marital.split(',') : [];
+  const toggleMarital = (m) => {
+    const next = marital.includes(m) ? marital.filter((x) => x !== m) : [...marital, m];
+    setQ({ ...q, marital: next.join(',') });
+  };
+  const gender = q.gender || 'male';
   const pick = (f, label, choices) => (
     <div>
       <label>{t(label)}</label>
       <select value={q[f]} onChange={set(f)}>
         <option value="">{t('anyOpt')}</option>
-        {choices.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}
+        {choices.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
     </div>
   );
@@ -60,57 +65,33 @@ export default function Search() {
       <p className="muted">{t('searchNote')}</p>
       <form className="card-form filter-bar" onSubmit={submit}>
         <div className="form-grid">
+          {pick('gender', 'lookingFor', [['female', t('bride')], ['male', t('groom')]])}
           <div>
-            <label>{t('lookingFor')}</label>
-            <select value={q.gender} onChange={set('gender')}>
-              <option value="">{t('anyOpt')}</option>
-              <option value="female">{t('bride')}</option>
-              <option value="male">{t('groom')}</option>
-            </select>
+            <label>{t('district')}</label>
+            <input list="search-districts" value={q.district} onChange={set('district')} placeholder={t('anyOpt')} />
+            <datalist id="search-districts">{ALL_DISTRICTS.map((d) => <option key={d} value={d} />)}</datalist>
           </div>
-          <div><label>{t('minAge')}</label><input type="number" min="16" max="90" value={q.min_age} onChange={set('min_age')} /></div>
-          <div><label>{t('maxAge')}</label><input type="number" min="16" max="90" value={q.max_age} onChange={set('max_age')} /></div>
-          <div><label>{t('city')}</label><input value={q.city} onChange={set('city')} /></div>
-          {advanced && (
-            <>
-              {text('caste', 'caste')}
-              {text('education', 'education')}
-              {text('occupation', 'occupation')}
-              {pick('employment_type', 'employmentType', [['government', 'empGovt'], ['private', 'empPrivate'], ['business', 'empBusiness']])}
-              {pick('family_system', 'familySystem', [['joint', 'familyJoint'], ['separate', 'familySeparate']])}
-              {pick('own_house', 'ownHouse', [['yes', 'yes'], ['no', 'no']])}
-              {pick('disability', 'disability', [['no', 'no'], ['yes', 'yes']])}
-              {text('state', 'state')}
-              {text('tehsil', 'tehsil')}
-              <div>
-                <label>{t('religion')}</label>
-                <select value={q.religion} onChange={set('religion')}>
-                  <option value="">{t('anyOpt')}</option>
-                  {RELIGIONS.map((r) => <option key={r} value={r}>{optLabel(t, r)}</option>)}
-                </select>
-              </div>
-              <div>
-                <label>{t('marital')}</label>
-                <select value={q.marital_status} onChange={set('marital_status')}>
-                  <option value="">{t('anyOpt')}</option>
-                  {MARITAL.map((m) => <option key={m} value={m}>{optLabel(t, m, q.gender || 'male')}</option>)}
-                </select>
-              </div>
-              <div>
-                <label>{t('country')}</label>
-                <select value={q.country} onChange={set('country')}>
-                  <option value="">{t('anyCountry')}</option>
-                  {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                </select>
-              </div>
-            </>
-          )}
+          <div><label>{t('tehsil')}</label><input value={q.tehsil} onChange={set('tehsil')} placeholder={t('anyOpt')} /></div>
+          <div><label>{t('town')}</label><input value={q.town} onChange={set('town')} placeholder={t('anyOpt')} /></div>
+          {pick('religion', 'religion', RELIGIONS.map((r) => [r, optLabel(t, r)]))}
+          {pick('caste_group', 'casteGroup', CASTE_GROUPS.map((g) => [g, t(`cg.${g}`)]))}
+          {pick('education', 'education', EDUCATION.map((o) => [o, optLabel(t, o)]))}
+          {pick('age', 'ageGroup', AGE_BANDS.map((b) => [b, `${b.replace('-', ' – ')} ${t('years')}`]))}
+          <div className="full-row">
+            <label>{t('marital')} <span className="muted small">({t('maritalAny')})</span></label>
+            <div className="check-row">
+              {MARITAL.map((m) => (
+                <label key={m} className="check">
+                  <input type="checkbox" checked={marital.includes(m)} onChange={() => toggleMarital(m)} />
+                  {optLabel(t, m, gender)}
+                </label>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="row-actions">
           <button className="btn-primary" type="submit" disabled={busy}>{busy ? t('loading') : t('find')}</button>
-          <button className="btn-ghost" type="button" onClick={() => setAdvanced(!advanced)}>
-            {advanced ? t('basicSearch') : t('advancedSearch')}
-          </button>
+          <button className="btn-ghost" type="button" onClick={reset}>{t('clearFilters')}</button>
         </div>
       </form>
 
@@ -124,8 +105,8 @@ export default function Search() {
           <Link className="btn-primary" to="/register">{t('heroRegister')}</Link>
         </div>
       )}
-      <div className="profile-grid public-results">
-        {rows?.map((p) => <ProfileCard key={p.id} p={p} />)}
+      <div className={user ? 'profile-grid' : 'profile-grid public-results'}>
+        {rows?.map((p) => <ProfileCard key={p.id} p={p} showStatus={false} />)}
       </div>
     </div>
   );

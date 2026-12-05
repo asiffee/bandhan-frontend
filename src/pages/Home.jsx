@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
+import { AGE_BANDS } from '../options.js';
 import { useLang } from '../i18n.jsx';
 import { useAuth } from '../AuthContext.jsx';
 
@@ -11,7 +12,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  const [qs, setQs] = useState({ gender: 'female', min_age: '', max_age: '', city: '' });
+  const [qs, setQs] = useState({ gender: 'female', age: '', district: '' });
   const setQ = (f) => (e) => setQs({ ...qs, [f]: e.target.value });
   function quickSearch(e) {
     e.preventDefault();
@@ -37,9 +38,11 @@ export default function Home() {
             <option value="female">{t('bride')}</option>
             <option value="male">{t('groom')}</option>
           </select>
-          <input type="number" placeholder={t('minAge')} value={qs.min_age} onChange={setQ('min_age')} />
-          <input type="number" placeholder={t('maxAge')} value={qs.max_age} onChange={setQ('max_age')} />
-          <input placeholder={t('city')} value={qs.city} onChange={setQ('city')} />
+          <select value={qs.age} onChange={setQ('age')} aria-label={t('ageGroup')}>
+            <option value="">{t('ageGroup')}: {t('anyOpt')}</option>
+            {AGE_BANDS.map((b) => <option key={b} value={b}>{b.replace('-', ' – ')} {t('years')}</option>)}
+          </select>
+          <input placeholder={t('district')} value={qs.district} onChange={setQ('district')} />
           <button className="btn-primary" type="submit">{t('quickSearch')}</button>
         </form>
         {!user && (

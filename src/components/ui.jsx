@@ -1,5 +1,6 @@
 import { optLabel } from './ProfileForm.jsx';
 import { useLang } from '../i18n.jsx';
+import { EDUCATION } from '../options.js';
 
 export function StatusBadge({ status }) {
   const { t } = useLang();
@@ -25,16 +26,17 @@ export function ProfileCard({ p, children, showStatus }) {
   const opt = (v) => (v ? optLabel(t, v, p.gender) : null);
   const num = (v) => (v === null || v === undefined || v === '' ? null : v);
   const hasSplit = [p.sisters_married, p.sisters_single, p.brothers_married, p.brothers_single].some((v) => num(v) !== null);
-  const place = [p.village || (p.from_village ? t('villageWord') : null), p.tehsil, p.city, p.state, p.country].filter(Boolean).join('، ');
+  const place = [p.village || (p.from_village ? t('villageWord') : null), p.town, p.tehsil, p.city, p.state, p.country].filter(Boolean).join('، ');
   const rows = [
     [t('fatherName'), p.father_name],
     [t('motherName'), p.mother_name],
     [t('caste'), p.caste],
+    [t('casteGroup'), p.caste_group ? t(`cg.${p.caste_group}`) : null],
     [t('religion'), opt(p.religion)],
     [t('marital'), opt(p.marital_status)],
     [t('sons'), num(p.sons_count)],
     [t('daughters'), num(p.daughters_count)],
-    [t('education'), p.education],
+    [t('education'), p.education && EDUCATION.includes(p.education) ? opt(p.education) : p.education],
     [t('occupation'), p.occupation],
     [t('employmentType'), p.employment_type ? t({ government: 'empGovt', private: 'empPrivate', business: 'empBusiness' }[p.employment_type]) : null],
     [t('govtScale'), p.govt_scale],

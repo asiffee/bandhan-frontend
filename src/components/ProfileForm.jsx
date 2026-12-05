@@ -1,9 +1,9 @@
 import { useLang } from '../i18n.jsx';
-import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, hasChildrenQuestion } from '../options.js';
+import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, EDUCATION, CASTE_GROUPS, hasChildrenQuestion } from '../options.js';
 
 export const emptyProfile = {
   gender: 'male', full_name: '', father_name: '', mother_name: '', age: '', caste: '', religion: '',
-  country: 'Pakistan', state: '', city: '', tehsil: '', village: '', address: '', education: '',
+  country: 'Pakistan', state: '', city: '', town: '', tehsil: '', caste_group: '', village: '', address: '', education: '',
   occupation: '', height: '', marital_status: '', sisters_count: '', brothers_count: '',
   sisters_married: '', sisters_single: '', brothers_married: '', brothers_single: '', sons_count: '', daughters_count: '',
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
@@ -93,6 +93,13 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
         {text('mother_name', 'motherName')}
         {text('age', 'age', { type: 'number', min: 18, max: 80 })}
         {text('caste', 'caste')}
+        <div>
+          <label>{t('casteGroup')}</label>
+          <select value={values.caste_group} onChange={set('caste_group')}>
+            <option value="">{t('choose')}</option>
+            {CASTE_GROUPS.map((g) => <option key={g} value={g}>{t(`cg.${g}`)}</option>)}
+          </select>
+        </div>
         {select('religion', 'religion', RELIGIONS)}
         {select('marital_status', 'marital', MARITAL)}
         {hasChildrenQuestion(values.marital_status) && (
@@ -102,7 +109,15 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
             {text('daughters_count', 'daughters', { type: 'number', min: 0 })}
           </>
         )}
-        {text('education', 'education')}
+        <div>
+          <label>{t('education')}</label>
+          <select value={values.education} onChange={set('education')}>
+            <option value="">{t('choose')}</option>
+            {/* An older profile may have its education typed in by hand: keep showing it. */}
+            {values.education && !EDUCATION.includes(values.education) && <option value={values.education}>{values.education}</option>}
+            {EDUCATION.map((o) => <option key={o} value={o}>{optLabel(t, o, values.gender)}</option>)}
+          </select>
+        </div>
         {text('occupation', 'occupation')}
         <div>
           <label>{t('employmentType')}</label>
@@ -126,13 +141,14 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
         {text('height', 'height')}
         {select('country', 'country', COUNTRIES, false)}
         {isPakistan ? select('state', 'state', Object.keys(PK_PROVINCES), false) : text('state', 'state')}
-        {text('city', 'city', isPakistan ? { list: 'pk-districts' } : {})}
+        {text('city', 'district', isPakistan ? { list: 'pk-districts' } : {})}
         {isPakistan && (
           <datalist id="pk-districts">
             {(PK_PROVINCES[values.state] || Object.values(PK_PROVINCES).flat()).map((d) => <option key={d} value={d} />)}
           </datalist>
         )}
         {text('tehsil', 'tehsil')}
+        {text('town', 'town')}
         {text('village', 'villageHint')}
         {text('address', 'address')}
         {text('phone', 'phone')}

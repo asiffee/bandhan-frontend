@@ -2,6 +2,11 @@
 export const RELIGIONS = ['Sunni', 'Shia', 'Ahle Hadith', 'Other'];
 // 'Never Married' is shown as "Single" (کنوارا / کنواری); the stored value stays the same.
 export const MARITAL = ['Never Married', 'Divorced', 'Widowed', 'Second Marriage'];
+// Education levels (stored in English; the label is translated).
+export const EDUCATION = ['Matric', 'FA/FSc', 'BA/BSc/BS', 'MA/MSc', 'MPhil/PhD', 'MBBS', 'Engineer', 'LLB', 'Hafiz/Alim', 'Other'];
+export const CASTE_GROUPS = ['zamindar', 'dastkar'];
+// Age groups for the search, five years each.
+export const AGE_BANDS = ['18-22', '23-27', '28-32', '33-37', '38-42', '43-47', '48-52', '53+'];
 export const hasChildrenQuestion = (status) => !!status && status !== 'Never Married';
 export const PROPOSAL_STATUSES = ['pending', 'accepted', 'rejected', 'married'];
 
