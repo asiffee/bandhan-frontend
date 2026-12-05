@@ -58,7 +58,7 @@ function MatchmakerList() {
       <div className="table-wrap">
         <table className="data-table">
           <thead>
-            <tr><th>{t('photo')}</th><th>{t('fullNameShort')}</th><th>{t('mmGender')}</th><th>{t('phone')}</th><th>{t('cityVillage')}</th><th>{t('district')}</th></tr>
+            <tr><th>{t('photo')}</th><th>{t('fullNameShort')}</th><th>{t('mmGender')}</th><th>{t('phone')}</th><th>{t('district')}</th></tr>
           </thead>
           <tbody>
             {rows.map((m) => (
@@ -67,7 +67,6 @@ function MatchmakerList() {
                 <td>{m.full_name}</td>
                 <td>{m.gender === 'male' ? t('maleOpt') : m.gender === 'female' ? t('femaleOpt') : '—'}</td>
                 <td dir="ltr">{m.phone ? <a href={`tel:${m.phone.replace(/[^+\d]/g, '')}`}>{m.phone}</a> : '—'}</td>
-                <td>{m.city || '—'}</td>
                 <td>{m.district || '—'}</td>
               </tr>
             ))}
