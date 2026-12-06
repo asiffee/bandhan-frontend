@@ -8,7 +8,7 @@ export const CASTE_GROUPS = ['zamindar', 'dastkar'];
 // Castes in their two groups (same English names as the server's config/castes.js).
 export const CASTES = {
   zamindar: ['Mair Minhas', 'Gondal', 'Awan', 'Rajput', 'Janjua', 'Jatt', 'Bhatti', 'Ghuman', 'Khokhar'],
-  dastkar: ['Mistri', 'Teli', 'Kumhar', 'Mochi', 'Nai', 'Mirasi', 'Musalli'],
+  dastkar: ['Mistri', 'Teli', 'Kumhar', 'Mochi', 'Nai', 'Mirasi', 'Musalli', 'Pauli'],
 };
 export const casteGroupOf = (c) => CASTE_GROUPS.find((g) => CASTES[g].includes(c)) || '';
 // Age groups for the search, five years each.
