@@ -5,6 +5,12 @@ export const MARITAL = ['Never Married', 'Divorced', 'Widowed', 'Second Marriage
 // Education levels (stored in English; the label is translated).
 export const EDUCATION = ['Matric', 'FA/FSc', 'BA/BSc/BS', 'MA/MSc', 'MPhil/PhD', 'MBBS', 'Engineer', 'LLB', 'Hafiz/Alim', 'Other'];
 export const CASTE_GROUPS = ['zamindar', 'dastkar'];
+// Castes in their two groups (same English names as the server's config/castes.js).
+export const CASTES = {
+  zamindar: ['Mair Minhas', 'Gondal', 'Awan', 'Rajput', 'Janjua', 'Jatt', 'Bhatti', 'Ghuman', 'Khokhar'],
+  dastkar: ['Mistri', 'Teli', 'Kumhar', 'Mochi', 'Nai', 'Mirasi', 'Musalli'],
+};
+export const casteGroupOf = (c) => CASTE_GROUPS.find((g) => CASTES[g].includes(c)) || '';
 // Age groups for the search, five years each.
 export const AGE_BANDS = ['18-22', '23-27', '28-32', '33-37', '38-42', '43-47', '48-52', '53+'];
 export const hasChildrenQuestion = (status) => !!status && status !== 'Never Married';

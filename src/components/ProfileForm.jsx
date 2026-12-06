@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { useLang } from '../i18n.jsx';
-import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, EDUCATION, CASTE_GROUPS, hasChildrenQuestion } from '../options.js';
+import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, EDUCATION, CASTE_GROUPS, CASTES, casteGroupOf, hasChildrenQuestion } from '../options.js';
 
 export const emptyProfile = {
   gender: 'male', full_name: '', father_name: '', mother_name: '', age: '', caste: '', religion: '',
@@ -52,6 +53,16 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
     onChange(next);
   };
   const isPakistan = values.country === 'Pakistan';
+  // Caste: picked from the list (its group is then known), or "Other" and typed in by hand.
+  const casteListed = !!casteGroupOf(values.caste);
+  const [otherCaste, setOtherCaste] = useState(false);
+  const casteOther = !casteListed && (otherCaste || !!values.caste);
+  const pickCaste = (e) => {
+    const v = e.target.value;
+    if (v === '__other') { setOtherCaste(true); onChange({ ...values, caste: '', caste_group: '' }); return; }
+    setOtherCaste(false);
+    onChange({ ...values, caste: v, caste_group: casteGroupOf(v) });
+  };
 
   const text = (field, label, props = {}) => (
     <div>
@@ -92,14 +103,30 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
         {text('father_name', 'fatherName')}
         {text('mother_name', 'motherName')}
         {text('age', 'age', { type: 'number', min: 18, max: 80 })}
-        {text('caste', 'caste')}
         <div>
-          <label>{t('casteGroup')}</label>
-          <select value={values.caste_group} onChange={set('caste_group')}>
+          <label>{t('caste')}</label>
+          <select value={casteListed ? values.caste : (casteOther ? '__other' : '')} onChange={pickCaste}>
             <option value="">{t('choose')}</option>
-            {CASTE_GROUPS.map((g) => <option key={g} value={g}>{t(`cg.${g}`)}</option>)}
+            {CASTE_GROUPS.map((g) => (
+              <optgroup key={g} label={t(`cg.${g}`)}>
+                {CASTES[g].map((c) => <option key={c} value={c}>{t(`z.${c}`)}</option>)}
+              </optgroup>
+            ))}
+            <option value="__other">{t('casteOther')}</option>
           </select>
         </div>
+        {casteOther && (
+          <>
+            {text('caste', 'casteOtherName')}
+            <div>
+              <label>{t('casteGroup')}</label>
+              <select value={values.caste_group || ''} onChange={set('caste_group')}>
+                <option value="">{t('choose')}</option>
+                {CASTE_GROUPS.map((g) => <option key={g} value={g}>{t(`cg.${g}`)}</option>)}
+              </select>
+            </div>
+          </>
+        )}
         {select('religion', 'religion', RELIGIONS)}
         {select('marital_status', 'marital', MARITAL)}
         {hasChildrenQuestion(values.marital_status) && (

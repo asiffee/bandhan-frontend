@@ -5,10 +5,10 @@ import { useLang } from '../i18n.jsx';
 import { useAuth } from '../AuthContext.jsx';
 import { ProfileCard } from '../components/ui.jsx';
 import { optLabel } from '../components/ProfileForm.jsx';
-import { RELIGIONS, MARITAL, EDUCATION, CASTE_GROUPS, AGE_BANDS, PK_PROVINCES } from '../options.js';
+import { RELIGIONS, MARITAL, EDUCATION, CASTE_GROUPS, CASTES, AGE_BANDS, PK_PROVINCES } from '../options.js';
 
 // Basic search. Every box is optional: whatever is left on "Any" is not used.
-const EMPTY = { gender: '', district: '', tehsil: '', town: '', religion: '', caste_group: '', education: '', age: '', marital: '' };
+const EMPTY = { gender: '', district: '', tehsil: '', town: '', religion: '', caste_group: '', caste: '', education: '', age: '', marital: '' };
 const ALL_DISTRICTS = [...new Set(Object.values(PK_PROVINCES).flat())].sort();
 
 export const EMPTY_SEARCH = EMPTY;
@@ -45,7 +45,25 @@ export function SearchForm({ q, setQ, onSubmit, onReset, busy }) {
           <div><label>{t('tehsil')}</label><input value={q.tehsil} onChange={set('tehsil')} placeholder={t('anyOpt')} /></div>
           <div><label>{t('town')}</label><input value={q.town} onChange={set('town')} placeholder={t('anyOpt')} /></div>
           {pick('religion', 'religion', RELIGIONS.map((r) => [r, optLabel(t, r)]))}
-          {pick('caste_group', 'casteGroup', CASTE_GROUPS.map((g) => [g, t(`cg.${g}`)]))}
+          <div>
+            <label>{t('caste')}</label>
+            <select
+              value={q.caste ? q.caste : q.caste_group ? `g:${q.caste_group}` : ''}
+              onChange={(e) => {
+                const v = e.target.value;
+                if (v.startsWith('g:')) setQ({ ...q, caste_group: v.slice(2), caste: '' });
+                else setQ({ ...q, caste: v, caste_group: '' });
+              }}
+            >
+              <option value="">{t('anyOpt')}</option>
+              {CASTE_GROUPS.map((g) => (
+                <optgroup key={g} label={t(`cg.${g}`)}>
+                  <option value={`g:${g}`}>{t(g === 'zamindar' ? 'anyZamindar' : 'anyDastkar')}</option>
+                  {CASTES[g].map((c) => <option key={c} value={c}>{t(`z.${c}`)}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
           {pick('education', 'education', EDUCATION.map((o) => [o, optLabel(t, o)]))}
           {pick('age', 'ageGroup', AGE_BANDS.map((b) => [b, `${b.replace('-', ' – ')} ${t('years')}`]))}
           <div className="full-row">

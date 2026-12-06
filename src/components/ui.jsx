@@ -1,6 +1,6 @@
 import { optLabel } from './ProfileForm.jsx';
 import { useLang } from '../i18n.jsx';
-import { EDUCATION } from '../options.js';
+import { EDUCATION, casteGroupOf } from '../options.js';
 
 export function StatusBadge({ status }) {
   const { t } = useLang();
@@ -30,7 +30,7 @@ export function ProfileCard({ p, children, showStatus }) {
   const rows = [
     [t('fatherName'), p.father_name],
     [t('motherName'), p.mother_name],
-    [t('caste'), p.caste],
+    [t('caste'), p.caste && casteGroupOf(p.caste) ? t(`z.${p.caste}`) : p.caste],
     [t('casteGroup'), p.caste_group ? t(`cg.${p.caste_group}`) : null],
     [t('religion'), opt(p.religion)],
     [t('marital'), opt(p.marital_status)],
