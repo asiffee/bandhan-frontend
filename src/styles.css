@@ -260,3 +260,7 @@ a { color: var(--neon); }
 .check-row .check { display: flex; align-items: center; gap: 6px; font-weight: normal; }
 .check-row .check input { width: auto; }
 .hero-search-box { max-width: 980px; margin: 24px auto 0; text-align: start; }
+@media (max-width: 600px) {
+  .hero-search select, .hero-search input { flex: 1 1 45%; min-width: 0; }
+  .hero-search .btn-primary { flex: 1 1 100%; }
+}
