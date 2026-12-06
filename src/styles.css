@@ -1,12 +1,18 @@
 :root {
-  --bg: #0a0e1a;
-  --bg-card: #121828;
-  --neon: #00c8ff;
-  --neon-soft: rgba(0, 200, 255, 0.15);
-  --text: #e8edf5;
-  --muted: #8b96ab;
-  --danger: #ff5470;
-  --success: #34e3a1;
+  /* Maroon and gold on warm cream: a wedding feel, easy to read. */
+  --bg: #fbf6ee;          /* cream page */
+  --bg-card: #ffffff;     /* white cards */
+  --neon: #7a1f2b;        /* maroon: buttons, links, headings */
+  --neon-soft: rgba(122, 31, 43, 0.12);
+  --gold: #c9a227;        /* gold: thin accents */
+  --gold-soft: #f3e7c4;
+  --line: #e7d9c4;        /* borders */
+  --field: #fffdf9;       /* input boxes */
+  --text: #2b1a1c;
+  --muted: #6e5d58;
+  --danger: #b3261e;
+  --success: #2e7d4f;
+  --warn: #9a6a00;
 }
 
 * { box-sizing: border-box; }
@@ -23,8 +29,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 18px 40px;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--neon-soft);
+  background: var(--neon);
+  border-bottom: 3px solid var(--gold);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -33,14 +39,15 @@ body {
 .brand {
   font-weight: 800;
   font-size: 1.3rem;
-  color: var(--neon);
+  color: #fff;
   text-decoration: none;
 }
-.brand span { color: var(--text); font-weight: 400; font-size: 0.9rem; }
+.brand span { color: var(--gold-soft); font-weight: 400; font-size: 0.9rem; }
 
 .nav-links { display: flex; align-items: center; gap: 22px; }
-.nav-links a { color: var(--text); text-decoration: none; font-weight: 600; }
-.nav-links a:hover { color: var(--neon); }
+.nav-links a { color: #fff; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: var(--gold-soft); }
+.navbar .btn-ghost { border-color: var(--gold); color: #fff; }
 
 .btn-primary, .btn-ghost {
   border: none;
@@ -52,10 +59,10 @@ body {
 }
 .btn-primary {
   background: var(--neon);
-  color: #001018;
-  box-shadow: 0 0 20px var(--neon-soft);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(122, 31, 43, 0.25);
 }
-.btn-primary:hover { filter: brightness(1.1); }
+.btn-primary:hover { background: #5e1721; }
 .btn-ghost {
   background: transparent;
   border: 1px solid var(--neon);
@@ -69,17 +76,19 @@ body {
 .hero {
   text-align: center;
   padding: 60px 20px;
-  background: radial-gradient(circle at top, var(--neon-soft), transparent 70%);
+  background: linear-gradient(180deg, #fff 0%, var(--gold-soft) 100%);
+  border: 1px solid var(--line);
   border-radius: 16px;
   margin-bottom: 40px;
 }
-.hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 12px; }
+.hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 12px; color: var(--neon); }
 .hero p { color: var(--muted); font-size: 1.1rem; }
 
 .section-title {
   font-size: 1.4rem;
   font-weight: 700;
-  border-left: 4px solid var(--neon);
+  border-left: 4px solid var(--gold);
+  color: var(--neon);
   padding-left: 12px;
   margin: 40px 0 20px;
 }
@@ -92,9 +101,11 @@ body {
 
 .post-card, .profile-card {
   background: var(--bg-card);
-  border: 1px solid var(--neon-soft);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
   border-radius: 14px;
   overflow: hidden;
+  box-shadow: 0 2px 10px rgba(43, 26, 28, 0.06);
   padding: 16px;
 }
 .post-card img, .profile-card img {
@@ -110,9 +121,10 @@ body {
 
 .card-form {
   background: var(--bg-card);
-  border: 1px solid var(--neon-soft);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 28px;
+  box-shadow: 0 2px 10px rgba(43, 26, 28, 0.05);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -120,8 +132,8 @@ body {
 }
 .card-form label { font-weight: 600; font-size: 0.85rem; color: var(--muted); }
 .card-form input, .card-form select, .card-form textarea, .hero-search input, .hero-search select {
-  background: #0d1220;
-  border: 1px solid #22304a;
+  background: var(--field);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px 12px;
   color: var(--text);
@@ -197,20 +209,20 @@ html[lang='ur'] .brand span { margin-right: 6px; }
 /* Panels: tabs, badges, tables, numbers */
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
 .tab {
-  background: var(--bg-card); color: var(--muted); border: 1px solid #22304a;
+  background: var(--bg-card); color: var(--muted); border: 1px solid var(--line);
   border-radius: 999px; padding: 8px 18px; cursor: pointer; font-family: inherit; font-weight: 600;
 }
-.tab.active { background: var(--neon); color: #001018; border-color: var(--neon); }
+.tab.active { background: var(--neon); color: #fff; border-color: var(--neon); }
 .badge {
   display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 10px;
-  border-radius: 999px; vertical-align: middle; background: #22304a; color: var(--text);
+  border-radius: 999px; vertical-align: middle; background: #efe6da; color: var(--text);
 }
-.badge.pending { background: rgba(255, 196, 0, 0.18); color: #ffc400; }
-.badge.approved, .badge.accepted { background: rgba(52, 227, 161, 0.15); color: var(--success); }
-.badge.rejected { background: rgba(255, 84, 112, 0.15); color: var(--danger); }
-.badge.married { background: rgba(0, 200, 255, 0.15); color: var(--neon); }
-.status-box { background: var(--bg-card); border: 1px solid #22304a; border-radius: 12px; padding: 14px 18px; }
-.status-box.pending { border-color: #ffc400; }
+.badge.pending { background: #fbefd0; color: var(--warn); }
+.badge.approved, .badge.accepted { background: #e3f2e8; color: var(--success); }
+.badge.rejected { background: #f8e1df; color: var(--danger); }
+.badge.married { background: var(--gold-soft); color: var(--neon); }
+.status-box { background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.status-box.pending { border-color: var(--warn); }
 .status-box.approved { border-color: var(--success); }
 .status-box.rejected { border-color: var(--danger); }
 .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -228,19 +240,19 @@ html[lang='ur'] .brand span { margin-right: 6px; }
 .stat { background: var(--bg-card); border: 1px solid var(--neon-soft); border-radius: 12px; padding: 14px; text-align: center; }
 .stat b { display: block; font-size: 1.6rem; color: var(--neon); }
 .stat span { color: var(--muted); font-size: 0.85rem; }
-.stat.alert { border-color: #ffc400; }
-.stat.alert b { color: #ffc400; }
+.stat.alert { border-color: var(--warn); }
+.stat.alert b { color: var(--warn); }
 .table-wrap { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 12px; overflow: hidden; }
-.data-table th, .data-table td { padding: 10px 12px; border-bottom: 1px solid #22304a; text-align: start; vertical-align: middle; }
-.data-table th { color: var(--muted); font-size: 0.85rem; }
+.data-table th, .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: middle; }
+.data-table th { color: var(--neon); font-size: 0.85rem; background: #f7efe3; }
 .data-table select, .note-input {
-  background: #0d1220; border: 1px solid #22304a; border-radius: 8px; padding: 6px 10px;
+  background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
   color: var(--text); font-family: inherit;
 }
 .note-input { width: 100%; margin-top: 8px; }
 .filter-bar { margin-bottom: 8px; }
-html[lang='ur'] .section-title { border-left: none; border-right: 4px solid var(--neon); padding-left: 0; padding-right: 12px; }
+html[lang='ur'] .section-title { border-left: none; border-right: 4px solid var(--gold); padding-left: 0; padding-right: 12px; }
 @media (max-width: 700px) {
   .navbar { flex-direction: column; gap: 12px; padding: 14px 16px; }
   .nav-links { flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -264,3 +276,9 @@ a { color: var(--neon); }
   .hero-search select, .hero-search input { flex: 1 1 45%; min-width: 0; }
   .hero-search .btn-primary { flex: 1 1 100%; }
 }
+
+/* Light theme touches */
+.stat { border-top: 3px solid var(--gold); }
+.profile-card h3, .post-card h3 { color: var(--neon); }
+input::placeholder, textarea::placeholder { color: #a8968e; }
+.data-table { border: 1px solid var(--line); }
