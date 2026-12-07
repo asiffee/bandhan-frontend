@@ -31,3 +31,11 @@ export const PK_PROVINCES = {
   'Azad Jammu & Kashmir': ['Muzaffarabad', 'Mirpur', 'Kotli', 'Bhimber', 'Bagh', 'Poonch (Rawalakot)', 'Sudhnoti', 'Neelum', 'Hattian Bala', 'Haveli'],
   'Gilgit-Baltistan': ['Gilgit', 'Skardu', 'Hunza', 'Nagar', 'Ghizer', 'Ghanche', 'Diamer', 'Astore', 'Shigar', 'Kharmang'],
 };
+
+// "Kaisa rishta chahiye" choices. 'any' means the family has no condition.
+export const PREF_EDUCATION = ['any', 'Matric', 'FA/FSc', 'BA/BSc/BS', 'MA/MSc', 'MPhil/PhD', 'MBBS', 'Engineer', 'LLB', 'Hafiz/Alim'];
+export const COMPLEXIONS = ['fair', 'wheatish', 'dusky'];
+export const EMPLOYMENTS = ['government', 'private', 'business'];
+// Heights 4'6" to 6'6", stored like "5-4" (5 feet 4 inches).
+export const HEIGHTS = Array.from({ length: 25 }, (_, i) => { const n = 54 + i; return `${Math.floor(n / 12)}-${n % 12}`; });
+export const PREF_AGES = Array.from({ length: 53 }, (_, i) => String(18 + i));

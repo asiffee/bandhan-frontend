@@ -1,4 +1,4 @@
-import { optLabel } from './ProfileForm.jsx';
+import { optLabel, heightLabel } from './ProfileForm.jsx';
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.jsx';
 import { EDUCATION, casteGroupOf } from '../options.js';
@@ -65,6 +65,7 @@ export function ProfileCard({ p, children, showStatus }) {
     [t('about'), p.about],
     [t('partnerPref'), p.partner_pref],
   ].filter(([, v]) => v !== null && v !== undefined && v !== '');
+  const prefs = prefRows(t, p);
 
   return (
     <div className="profile-card">
@@ -79,6 +80,12 @@ export function ProfileCard({ p, children, showStatus }) {
       {rows.map(([label, value]) => (
         <p key={label}><b>{label}:</b> {value}</p>
       ))}
+      {prefs.length > 0 && (
+        <div className="pref-box">
+          <h4>{t('partnerPref')}</h4>
+          {prefs.map(([label, value]) => <p key={label}><b>{label}:</b> {value}</p>)}
+        </div>
+      )}
       {children}
     </div>
   );
@@ -145,4 +152,30 @@ function Lightbox({ photos, start, onClose }) {
       )}
     </div>
   );
+}
+
+// "Kaisa rishta chahiye" in words, for a profile card.
+function prefRows(t, p) {
+  const any = t('prefAny');
+  const show = (v, fn) => (!v ? null : v === 'any' ? any : fn ? fn(v) : v);
+  const range = (a, b, fn) => {
+    if (!a && !b) return null;
+    if ((a === 'any' || !a) && (b === 'any' || !b)) return any;
+    const from = a && a !== 'any' ? fn(a) : '…';
+    const to = b && b !== 'any' ? fn(b) : '…';
+    return `${from} – ${to}`;
+  };
+  const caste = (v) => (v === 'same' ? t('prefSameCaste') : v.startsWith('group:') ? t('prefAnyOf').replace('{g}', t(`cg.${v.slice(6)}`)) : t(`z.${v}`) === `z.${v}` ? v : t(`z.${v}`));
+  const list = (v, fn) => v.split(',').map(fn).join('، ');
+  const emp = { government: 'empGovt', private: 'empPrivate', business: 'empBusiness' };
+  return [
+    [t('prefAge'), range(p.pref_age_min, p.pref_age_max, (v) => `${v} ${t('years')}`)],
+    [t('prefEducation'), show(p.pref_education, (v) => optLabel(t, v))],
+    [t('prefHeight'), range(p.pref_height_min, p.pref_height_max, (v) => heightLabel(t, v))],
+    [t('prefComplexion'), show(p.pref_complexion, (v) => list(v, (x) => t(`cx.${x}`)))],
+    [t('prefEmployment'), show(p.pref_employment, (v) => list(v, (x) => t(emp[x] || x)))],
+    [t('prefCaste'), show(p.pref_caste, caste)],
+    [t('prefCountry'), show(p.pref_country)],
+    [t('prefCityShort'), p.pref_city || null],
+  ].filter(([, v]) => v);
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLang } from '../i18n.jsx';
-import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, EDUCATION, CASTE_GROUPS, CASTES, casteGroupOf, hasChildrenQuestion } from '../options.js';
+import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, EDUCATION, CASTE_GROUPS, CASTES, casteGroupOf, hasChildrenQuestion,
+  PREF_EDUCATION, COMPLEXIONS, EMPLOYMENTS, HEIGHTS, PREF_AGES } from '../options.js';
 
 export const emptyProfile = {
   gender: 'male', full_name: '', father_name: '', mother_name: '', age: '', caste: '', religion: '',
@@ -10,6 +11,8 @@ export const emptyProfile = {
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
   show_photo: 'no', disability: 'no', family_system: '', own_house: '', employment_type: '', govt_scale: '', monthly_income: '',
   nationality: 'Pakistan', second_nationality: '',
+  pref_age_min: '', pref_age_max: '', pref_education: '', pref_height_min: '', pref_height_max: '',
+  pref_complexion: '', pref_employment: '', pref_caste: '', pref_city: '', pref_country: '',
 };
 
 // Turns a saved profile into form values (empty strings instead of null).
@@ -267,8 +270,96 @@ export default function ProfileForm({ values, onChange, photos = [], onPhotos })
       </div>
       <label>{t('about')}</label>
       <textarea rows={3} value={values.about} onChange={set('about')} />
-      <label>{t('partnerPref')}</label>
-      <textarea rows={3} value={values.partner_pref} onChange={set('partner_pref')} />
+      <PartnerPref values={values} onChange={onChange} />
+    </>
+  );
+}
+
+// Height "5-4" -> 5' 4"
+export const heightLabel = (t, h) => {
+  const [f, i] = String(h).split('-');
+  return t('heightFmt').replace('{f}', f).replace('{i}', i);
+};
+
+// A group of tick boxes: "any" or one or more of the choices, saved as "a,b".
+function TickGroup({ label, value, options, optLabel, onPick }) {
+  const { t } = useLang();
+  const picked = value && value !== 'any' ? value.split(',') : [];
+  const toggle = (o) => {
+    const next = picked.includes(o) ? picked.filter((x) => x !== o) : [...picked, o];
+    onPick(next.length === options.length ? 'any' : next.join(','));
+  };
+  return (
+    <div className="tick-group">
+      <label>{label}</label>
+      <div className="ticks">
+        <label className="tick"><input type="checkbox" checked={value === 'any'} onChange={() => onPick(value === 'any' ? '' : 'any')} /> {t('prefAny')}</label>
+        {options.map((o) => (
+          <label key={o} className="tick"><input type="checkbox" checked={picked.includes(o)} onChange={() => toggle(o)} /> {optLabel(o)}</label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// "Kaisa rishta chahiye": clear choices instead of a free text box, so the
+// family says exactly what they want. Filling them is optional; "Any" means no condition.
+function PartnerPref({ values, onChange }) {
+  const { t } = useLang();
+  const set = (field) => (e) => onChange({ ...values, [field]: e.target.value });
+  const pick = (field) => (v) => onChange({ ...values, [field]: v });
+  const n = (v) => parseInt(v, 10);
+  const ageMaxOptions = PREF_AGES.filter((a) => !values.pref_age_min || values.pref_age_min === 'any' || n(a) >= n(values.pref_age_min));
+  const hIndex = (h) => HEIGHTS.indexOf(h);
+  const heightMaxOptions = HEIGHTS.filter((h) => !values.pref_height_min || values.pref_height_min === 'any' || hIndex(h) >= hIndex(values.pref_height_min));
+  const sel = (field, label, options, labelOf) => (
+    <div>
+      <label>{t(label)}</label>
+      <select value={values[field]} onChange={set(field)}>
+        <option value="">{t('choose')}</option>
+        <option value="any">{t('prefAny')}</option>
+        {options.map((o) => <option key={o} value={o}>{labelOf ? labelOf(o) : o}</option>)}
+      </select>
+    </div>
+  );
+  return (
+    <>
+      <h3 className="form-section">{t('partnerPref')}</h3>
+      <p className="muted small">{t('prefNote')}</p>
+      <div className="form-grid">
+        {sel('pref_age_min', 'prefAgeMin', PREF_AGES)}
+        {sel('pref_age_max', 'prefAgeMax', ageMaxOptions)}
+        {sel('pref_education', 'prefEducation', PREF_EDUCATION.filter((e) => e !== 'any'), (o) => optLabel(t, o))}
+        {sel('pref_height_min', 'prefHeightMin', HEIGHTS, (h) => heightLabel(t, h))}
+        {sel('pref_height_max', 'prefHeightMax', heightMaxOptions, (h) => heightLabel(t, h))}
+        <div>
+          <label>{t('prefCaste')}</label>
+          <select value={values.pref_caste} onChange={set('pref_caste')}>
+            <option value="">{t('choose')}</option>
+            <option value="any">{t('prefAny')}</option>
+            <option value="same">{t('prefSameCaste')}</option>
+            {CASTE_GROUPS.map((g) => <option key={g} value={`group:${g}`}>{t('prefAnyOf').replace('{g}', t(`cg.${g}`))}</option>)}
+            {CASTE_GROUPS.map((g) => (
+              <optgroup key={g} label={t(`cg.${g}`)}>
+                {CASTES[g].map((c) => <option key={c} value={c}>{t(`z.${c}`)}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+        {sel('pref_country', 'prefCountry', COUNTRIES)}
+        <div>
+          <label>{t('prefCity')}</label>
+          <input value={values.pref_city} onChange={set('pref_city')} placeholder={t('prefCityPh')} />
+        </div>
+        <div className="full-row">
+          <TickGroup label={t('prefComplexion')} value={values.pref_complexion} options={COMPLEXIONS}
+            optLabel={(o) => t(`cx.${o}`)} onPick={pick('pref_complexion')} />
+        </div>
+        <div className="full-row">
+          <TickGroup label={t('prefEmployment')} value={values.pref_employment} options={EMPLOYMENTS}
+            optLabel={(o) => t({ government: 'empGovt', private: 'empPrivate', business: 'empBusiness' }[o])} onPick={pick('pref_employment')} />
+        </div>
+      </div>
     </>
   );
 }
