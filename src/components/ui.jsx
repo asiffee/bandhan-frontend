@@ -1,4 +1,5 @@
 import { optLabel } from './ProfileForm.jsx';
+import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.jsx';
 import { EDUCATION, casteGroupOf } from '../options.js';
 
@@ -67,7 +68,7 @@ export function ProfileCard({ p, children, showStatus }) {
 
   return (
     <div className="profile-card">
-      {p.photo_url && <img src={p.photo_url} alt={p.full_name} />}
+      <PhotoGallery photos={p.photos || (p.photo_url ? [p.photo_url] : [])} name={p.full_name} />
       <h3>
         {p.full_name} {showStatus && <StatusBadge status={p.status} />}
       </h3>
@@ -79,6 +80,69 @@ export function ProfileCard({ p, children, showStatus }) {
         <p key={label}><b>{label}:</b> {value}</p>
       ))}
       {children}
+    </div>
+  );
+}
+
+// A profile's pictures: the main one, small ones under it, and a tap opens
+// them big (whole screen on a phone or a computer).
+export function PhotoGallery({ photos, name }) {
+  const [open, setOpen] = useState(-1);
+  if (!photos || !photos.length) return null;
+  return (
+    <>
+      <button type="button" className="gallery-main" onClick={() => setOpen(0)} aria-label={name}>
+        <img src={photos[0]} alt={name} />
+        {photos.length > 1 && <span className="gallery-count">1 / {photos.length}</span>}
+      </button>
+      {photos.length > 1 && (
+        <div className="gallery-thumbs">
+          {photos.map((src, i) => (
+            <button type="button" key={src} onClick={() => setOpen(i)}><img src={src} alt="" /></button>
+          ))}
+        </div>
+      )}
+      {open >= 0 && <Lightbox photos={photos} start={open} onClose={() => setOpen(-1)} />}
+    </>
+  );
+}
+
+function Lightbox({ photos, start, onClose }) {
+  const [i, setI] = useState(start);
+  const n = photos.length;
+  const prev = () => setI((v) => (v - 1 + n) % n);
+  const next = () => setI((v) => (v + 1) % n);
+  useEffect(() => {
+    const key = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') next();
+    };
+    window.addEventListener('keydown', key);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', key); document.body.style.overflow = overflow; };
+  }, []);
+  // Swipe left / right on a phone.
+  let startX = null;
+  return (
+    <div className="lightbox" onClick={onClose}
+      onTouchStart={(e) => { startX = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+        startX = null;
+      }}>
+      <img src={photos[i]} alt="" onClick={(e) => e.stopPropagation()} />
+      <button type="button" className="lb-close" onClick={onClose} aria-label="Close">×</button>
+      {n > 1 && (
+        <>
+          <button type="button" className="lb-prev" onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="Previous">‹</button>
+          <button type="button" className="lb-next" onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next">›</button>
+          <span className="lb-count">{i + 1} / {n}</span>
+        </>
+      )}
     </div>
   );
 }

@@ -13,6 +13,13 @@ function fixImages(data) {
     const out = { ...item };
     if ('image_url' in out) out.image_url = fixUrl(out.image_url);
     if ('photo_url' in out) out.photo_url = fixUrl(out.photo_url);
+    // A rishta profile's pictures (up to 3) as a ready-to-use list in out.photos.
+    if ('photo_url' in out || 'photo_urls' in out) {
+      let list = null;
+      try { list = JSON.parse(out.photo_urls || 'null'); } catch { list = null; }
+      if (!Array.isArray(list)) list = out.photo_url ? [out.photo_url] : [];
+      out.photos = list.filter(Boolean).map(fixUrl);
+    }
     return out;
   };
   return Array.isArray(data) ? data.map(fix) : fix(data);

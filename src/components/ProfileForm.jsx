@@ -21,11 +21,20 @@ export function toForm(p) {
   return out;
 }
 
-// Builds the data to send, including the photo if one was picked.
-export function toFormData(values, photo, extra = {}) {
+// Most pictures a rishta profile can have.
+export const MAX_PHOTOS = 3;
+
+// The pictures a saved profile already has, ready for the form.
+export const photosOf = (p) => (p?.photos || []).map((url) => ({ url }));
+
+// Builds the data to send. photos is the form's list: saved pictures ({ url })
+// that are kept, and new ones ({ file }) that were picked.
+export function toFormData(values, photos, extra = {}) {
   const fd = new FormData();
   Object.entries({ ...values, ...extra }).forEach(([k, v]) => fd.append(k, v ?? ''));
-  if (photo) fd.append('photo', photo);
+  const list = Array.isArray(photos) ? photos : photos ? [{ file: photos }] : [];
+  fd.append('keep_photos', JSON.stringify(list.filter((p) => p.url).map((p) => p.url)));
+  list.filter((p) => p.file).slice(0, MAX_PHOTOS).forEach((p) => fd.append('photos', p.file));
   return fd;
 }
 
@@ -37,7 +46,7 @@ export function optLabel(t, value, gender) {
 }
 
 // The full rishta form, shared by Members, Matchmakers and the Admin.
-export default function ProfileForm({ values, onChange, onPhoto }) {
+export default function ProfileForm({ values, onChange, photos = [], onPhotos }) {
   const { t } = useLang();
   const set = (field) => (e) => {
     const next = { ...values, [field]: e.target.value };
@@ -220,9 +229,33 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
           </select>
         </div>
         {yesNo('disability', 'disability')}
-        <div>
-          <label>{t('photo')}</label>
-          <input type="file" accept="image/*" onChange={(e) => onPhoto(e.target.files[0])} />
+        <div className="full-row">
+          <label>{t('photosLabel')}</label>
+          <p className="muted small">{t('photosNote')}</p>
+          <div className="photo-picker">
+            {photos.map((p, i) => (
+              <div key={p.url || p.preview} className="photo-slot">
+                <img src={p.url || p.preview} alt="" />
+                {i === 0 && <span className="photo-main">{t('mainPhoto')}</span>}
+                <button type="button" className="photo-remove" aria-label={t('removePhoto')}
+                  onClick={() => onPhotos(photos.filter((_, j) => j !== i))}>×</button>
+              </div>
+            ))}
+            {photos.length < MAX_PHOTOS && (
+              <label className="photo-add">
+                <span>+</span>
+                <small>{t('addPhoto')}</small>
+                <input type="file" accept=".jpg,.jpeg,.png,.webp" multiple hidden
+                  onChange={(e) => {
+                    const room = MAX_PHOTOS - photos.length;
+                    const picked = [...e.target.files].slice(0, room)
+                      .map((file) => ({ file, preview: URL.createObjectURL(file) }));
+                    e.target.value = '';
+                    onPhotos([...photos, ...picked]);
+                  }} />
+              </label>
+            )}
+          </div>
         </div>
         <div>
           <label>{t('showPhotoQ')}</label>

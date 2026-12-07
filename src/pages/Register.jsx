@@ -10,7 +10,7 @@ import ProfileForm, { emptyProfile, toFormData } from '../components/ProfileForm
 export default function Register() {
   const { t, tErr } = useLang();
   const [values, setValues] = useState(emptyProfile);
-  const [photo, setPhoto] = useState(null);
+  const [photos, setPhotos] = useState([]);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -23,7 +23,7 @@ export default function Register() {
     setError('');
     setBusy(true);
     try {
-      const data = await api.registerMember(toFormData(values, photo, { username: username.trim(), password }));
+      const data = await api.registerMember(toFormData(values, photos, { username: username.trim(), password }));
       login(data.token, data.user);
       navigate('/member');
     } catch (err) {
@@ -39,7 +39,7 @@ export default function Register() {
       <p className="muted">{t('memberRegNote')}</p>
       <p className="muted small">{t('privacyNote')}</p>
       <form className="card-form" onSubmit={handleSubmit}>
-        <ProfileForm values={values} onChange={setValues} onPhoto={setPhoto} />
+        <ProfileForm values={values} onChange={setValues} photos={photos} onPhotos={setPhotos} />
         <h3 className="form-section">{t('accountSection')}</h3>
         <div className="form-grid">
           <div>

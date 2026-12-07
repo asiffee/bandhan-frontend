@@ -53,7 +53,7 @@ const text = {
     ownHouse: 'Own house in his/her own name?', employmentType: 'Job type', empGovt: 'Government employee', empPrivate: 'Private company', empBusiness: 'Self-employed / Business', govtScale: 'Government scale (BPS)', monthlyIncome: 'Average monthly income (Rs.)', incomePh: 'e.g. 150,000', villageWord: 'Village', villageHint: 'Village (only the word "Village" is shown to members, not its name)', childrenNote: 'Children from the earlier marriage:', sons: 'Sons', daughters: 'Daughters',
     groom: 'Groom', bride: 'Bride', father: 'Father', hidden: 'Hidden', years: 'years',
     privacyNote: 'Phone number, address, mother\'s name and village name are never shown to other members. Your photo is shown only if you choose "Yes" below.',
-    showPhotoQ: 'Can other members see my photo?', showPhotoYes: 'Yes, show my photo', showPhotoNo: 'No, keep my photo hidden',
+    photosLabel: 'Photos (up to 3)', photosNote: 'The first photo is the main one. Tap a photo on a profile to see it big.', addPhoto: 'Add photo', mainPhoto: 'Main', showPhotoQ: 'Can other members see my photo?', showPhotoYes: 'Yes, show my photo', showPhotoNo: 'No, keep my photo hidden',
     // statuses
     'st.pending': 'Pending', 'st.approved': 'Approved', 'st.rejected': 'Rejected',
     'st.accepted': 'Accepted', 'st.married': 'Married',
@@ -139,7 +139,7 @@ const text = {
     ownHouse: 'کیا اپنے نام پر ذاتی گھر ہے؟', employmentType: 'روزگار کی قسم', empGovt: 'سرکاری ملازم', empPrivate: 'پرائیویٹ کمپنی', empBusiness: 'اپنا کاروبار', govtScale: 'سرکاری اسکیل (BPS)', monthlyIncome: 'اوسط ماہانہ آمدن (روپے)', incomePh: 'مثلاً 150,000', villageWord: 'گاؤں', villageHint: 'گاؤں (ممبرز کو صرف لفظ "گاؤں" نظر آئے گا، نام نہیں)', childrenNote: 'پہلی شادی سے بچے:', sons: 'بیٹے', daughters: 'بیٹیاں',
     groom: 'دلہا', bride: 'دلہن', father: 'والد', hidden: 'چھپا ہوا', years: 'سال',
     privacyNote: 'فون نمبر، پتہ، والدہ کا نام اور گاؤں کا نام دوسرے ممبرز کو کبھی نہیں دکھائے جاتے۔ تصویر صرف اسی صورت میں دکھائی جائے گی جب آپ نیچے "ہاں" منتخب کریں۔',
-    showPhotoQ: 'کیا دوسرے ممبرز میری تصویر دیکھ سکتے ہیں؟', showPhotoYes: 'ہاں، میری تصویر دکھائیں', showPhotoNo: 'نہیں، میری تصویر چھپی رہے',
+    photosLabel: 'تصاویر (زیادہ سے زیادہ 3)', photosNote: 'پہلی تصویر مرکزی ہوگی۔ پروفائل پر تصویر کو چھونے سے وہ بڑی نظر آئے گی۔', addPhoto: 'تصویر شامل کریں', mainPhoto: 'مرکزی', showPhotoQ: 'کیا دوسرے ممبرز میری تصویر دیکھ سکتے ہیں؟', showPhotoYes: 'ہاں، میری تصویر دکھائیں', showPhotoNo: 'نہیں، میری تصویر چھپی رہے',
     'st.pending': 'منظوری کا انتظار', 'st.approved': 'منظور شدہ', 'st.rejected': 'رد شدہ',
     'st.accepted': 'قبول', 'st.married': 'شادی ہو گئی',
     approve: 'منظور کریں', reject: 'رد کریں', del: 'حذف کریں', save: 'محفوظ کریں', cancel: 'منسوخ', edit: 'ترمیم',

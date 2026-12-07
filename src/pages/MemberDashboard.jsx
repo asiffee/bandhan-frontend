@@ -3,7 +3,7 @@ import { api } from '../api.js';
 import { useLang } from '../i18n.jsx';
 import { COUNTRIES } from '../options.js';
 import { Tabs, StatusBadge, ProfileCard } from '../components/ui.jsx';
-import ProfileForm, { toForm, toFormData } from '../components/ProfileForm.jsx';
+import ProfileForm, { toForm, toFormData, photosOf } from '../components/ProfileForm.jsx';
 
 export default function MemberDashboard() {
   const { t, tErr } = useLang();
@@ -44,7 +44,7 @@ function MyProfile({ me, onSaved }) {
   const { t, tErr } = useLang();
   const [editing, setEditing] = useState(false);
   const [values, setValues] = useState(toForm(me));
-  const [photo, setPhoto] = useState(null);
+  const [photos, setPhotos] = useState(photosOf(me));
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
 
@@ -52,7 +52,7 @@ function MyProfile({ me, onSaved }) {
     e.preventDefault();
     setError('');
     try {
-      await api.updateMyProfile(toFormData(values, photo));
+      await api.updateMyProfile(toFormData(values, photos));
       setMsg(t('saved'));
       setEditing(false);
       onSaved();
@@ -66,7 +66,7 @@ function MyProfile({ me, onSaved }) {
       <div className="profile-grid single">
         <ProfileCard p={me}>
           {msg && <p className="success">{msg}</p>}
-          <button className="btn-ghost small" onClick={() => { setValues(toForm(me)); setEditing(true); }}>{t('edit')}</button>
+          <button className="btn-ghost small" onClick={() => { setValues(toForm(me)); setPhotos(photosOf(me)); setEditing(true); }}>{t('edit')}</button>
         </ProfileCard>
       </div>
     );
@@ -74,7 +74,7 @@ function MyProfile({ me, onSaved }) {
   return (
     <form className="card-form" onSubmit={save}>
       <p className="muted">{t('editNote')}</p>
-      <ProfileForm values={values} onChange={setValues} onPhoto={setPhoto} />
+      <ProfileForm values={values} onChange={setValues} photos={photos} onPhotos={setPhotos} />
       {error && <p className="error">{error}</p>}
       <div className="row-actions">
         <button className="btn-primary" type="submit">{t('save')}</button>

@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { useLang } from '../i18n.jsx';
 import { PROPOSAL_STATUSES } from '../options.js';
 import { Tabs, StatusBadge, ProfileCard } from '../components/ui.jsx';
-import ProfileForm, { emptyProfile, toForm, toFormData } from '../components/ProfileForm.jsx';
+import ProfileForm, { emptyProfile, toForm, toFormData, photosOf } from '../components/ProfileForm.jsx';
 
 export default function MatchmakerDashboard() {
   const { user } = useAuth();
@@ -148,15 +148,15 @@ function MyDetails({ needed, onSaved }) {
 export function AddProfile({ onDone, initial, profileId }) {
   const { t, tErr } = useLang();
   const [values, setValues] = useState(initial ? toForm(initial) : emptyProfile);
-  const [photo, setPhoto] = useState(null);
+  const [photos, setPhotos] = useState(photosOf(initial));
   const [error, setError] = useState('');
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
     try {
-      if (profileId) await api.updateProfile(profileId, toFormData(values, photo));
-      else await api.createProfile(toFormData(values, photo));
+      if (profileId) await api.updateProfile(profileId, toFormData(values, photos));
+      else await api.createProfile(toFormData(values, photos));
       onDone?.();
     } catch (err) {
       setError(tErr(err.message));
@@ -165,7 +165,7 @@ export function AddProfile({ onDone, initial, profileId }) {
 
   return (
     <form className="card-form" onSubmit={handleSubmit}>
-      <ProfileForm values={values} onChange={setValues} onPhoto={setPhoto} />
+      <ProfileForm values={values} onChange={setValues} photos={photos} onPhotos={setPhotos} />
       {error && <p className="error">{error}</p>}
       <div className="row-actions">
         <button className="btn-primary" type="submit">{t('saveProfile')}</button>
