@@ -7,16 +7,18 @@ import { useLang } from '../i18n.jsx';
 const MAP_PLACE = '15 Chowk, Chakwal, Punjab, Pakistan';
 
 export default function Contact() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   // Details saved by the Admin in the Admin Panel ("Contact Page" tab).
   const [info, setInfo] = useState(null);
   useEffect(() => {
     api.getContact().then(setInfo).catch(() => setInfo({}));
   }, []);
 
-  const name = info?.name || t('consultantName');
+  // In Urdu the Urdu name and address are shown; in English the English ones.
+  const ur = lang === 'ur';
+  const name = (ur ? info?.name_ur : info?.name) || t('consultantName');
   const phone = info?.phone || t('phoneValue');
-  const address = info?.address || t('addressValue');
+  const address = (ur ? info?.address_ur : info?.address) || t('addressValue');
   const q = encodeURIComponent(MAP_PLACE);
   return (
     <div className="page">
@@ -24,7 +26,7 @@ export default function Contact() {
       <div className="contact-card">
         {info?.photo && <img className="contact-photo" src={info.photo} alt={name} />}
         <p><strong>{t('consultant')}:</strong> {name}</p>
-        <p><strong>{t('phone')}:</strong> <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} dir="ltr">{phone}</a></p>
+        <p><strong>{t('phone')}:</strong> <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} dir="ltr" className="ltr-number">{phone}</a></p>
         <p><strong>{t('address')}:</strong> {address}</p>
       </div>
       <h2 className="section-title">{t('mapTitle')}</h2>

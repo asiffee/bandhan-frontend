@@ -318,7 +318,7 @@ function shrinkPhoto(file) {
 // Admin changes the name, phone, address and photo shown on the Contact page.
 function ContactSettings() {
   const { t, tErr } = useLang();
-  const [form, setForm] = useState({ name: '', phone: '', address: '', photo: '' });
+  const [form, setForm] = useState({ name: '', phone: '', address: '', name_ur: '', address_ur: '', photo: '' });
   const [photoChanged, setPhotoChanged] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -331,6 +331,8 @@ function ContactSettings() {
         name: c.name || t('consultantName'),
         phone: c.phone || t('phoneValue'),
         address: c.address || t('addressValue'),
+        name_ur: c.name_ur || 'محمد آصف جاوید ملک',
+        address_ur: c.address_ur || 'محلہ بستی اللہ والی، مثالی پری کیڈٹ اسکول کے سامنے، نزد 15 چوک، چکوال، پنجاب، پاکستان',
         photo: c.photo || '',
       }))
       .catch((e) => setError(tErr(e.message)))
@@ -358,7 +360,7 @@ function ContactSettings() {
     setMessage('');
     setBusy(true);
     try {
-      const payload = { name: form.name, phone: form.phone, address: form.address };
+      const payload = { name: form.name, phone: form.phone, address: form.address, name_ur: form.name_ur, address_ur: form.address_ur };
       if (photoChanged) payload.photo = form.photo;
       const saved = await api.saveContact(payload);
       setForm(saved);
@@ -387,12 +389,16 @@ function ContactSettings() {
             {t('removePhoto')}
           </button>
         )}
-        <label>{t('consultant')}</label>
-        <input value={form.name} onChange={set('name')} />
+        <label>{t('consultant')} (English)</label>
+        <input value={form.name} onChange={set('name')} dir="ltr" />
+        <label>{t('consultant')} (اردو)</label>
+        <input value={form.name_ur} onChange={set('name_ur')} dir="rtl" />
         <label>{t('phone')}</label>
         <input value={form.phone} onChange={set('phone')} dir="ltr" />
-        <label>{t('address')}</label>
-        <textarea value={form.address} onChange={set('address')} rows={3} />
+        <label>{t('address')} (English)</label>
+        <textarea value={form.address} onChange={set('address')} rows={3} dir="ltr" />
+        <label>{t('address')} (اردو)</label>
+        <textarea value={form.address_ur} onChange={set('address_ur')} rows={3} dir="rtl" />
         {error && <p className="error">{error}</p>}
         {message && <p className="success">{message}</p>}
         <button className="btn-primary" type="submit" disabled={busy}>{busy ? t('saving') : t('save')}</button>

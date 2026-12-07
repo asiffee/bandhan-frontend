@@ -282,3 +282,6 @@ a { color: var(--neon); }
 .profile-card h3, .post-card h3 { color: var(--neon); }
 input::placeholder, textarea::placeholder { color: #a8968e; }
 .data-table { border: 1px solid var(--line); }
+
+/* Phone numbers always read left to right (+92 first), also on the Urdu pages. */
+.ltr-number { direction: ltr; unicode-bidi: isolate; display: inline-block; }
