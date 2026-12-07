@@ -9,6 +9,7 @@ export const emptyProfile = {
   sisters_married: '', sisters_single: '', brothers_married: '', brothers_single: '', sons_count: '', daughters_count: '',
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
   show_photo: 'no', disability: 'no', family_system: '', own_house: '', employment_type: '', govt_scale: '', monthly_income: '',
+  nationality: 'Pakistan', second_nationality: '',
 };
 
 // Turns a saved profile into form values (empty strings instead of null).
@@ -47,6 +48,8 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
     const n = (v) => parseInt(v, 10) || 0;
     if (field.startsWith('sisters_')) next.sisters_count = String(n(next.sisters_married) + n(next.sisters_single));
     if (field.startsWith('brothers_')) next.brothers_count = String(n(next.brothers_married) + n(next.brothers_single));
+    // A second nationality cannot be the same as the first one.
+    if (field === 'nationality' && next.second_nationality === next.nationality) next.second_nationality = '';
     if (field === 'employment_type' && next.employment_type !== 'government') next.govt_scale = '';
     if (field === 'employment_type' && !['private', 'business'].includes(next.employment_type)) next.monthly_income = '';
     if (field === 'marital_status' && !hasChildrenQuestion(next.marital_status)) { next.sons_count = ''; next.daughters_count = ''; }
@@ -143,6 +146,20 @@ export default function ProfileForm({ values, onChange, onPhoto }) {
             {/* An older profile may have its education typed in by hand: keep showing it. */}
             {values.education && !EDUCATION.includes(values.education) && <option value={values.education}>{values.education}</option>}
             {EDUCATION.map((o) => <option key={o} value={o}>{optLabel(t, o, values.gender)}</option>)}
+          </select>
+        </div>
+        <div>
+          <label>{t('nationality')}</label>
+          <select value={values.nationality} onChange={set('nationality')}>
+            <option value="">{t('choose')}</option>
+            {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
+        <div>
+          <label>{t('secondNationality')}</label>
+          <select value={values.second_nationality} onChange={set('second_nationality')}>
+            <option value="">{t('noSecondNationality')}</option>
+            {COUNTRIES.filter((c) => c !== values.nationality).map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         {text('occupation', 'occupation')}

@@ -38,7 +38,7 @@ const text = {
     // profile fields
     profileFor: 'Profile of', groomOpt: 'Groom (Male)', brideOpt: 'Bride (Female)',
     fullName: 'Full Name *', fatherName: "Father's Name", age: 'Age', caste: 'Caste',
-    religion: 'Sect', country: 'Country', state: 'State / Province', city: 'City / District', location: 'Location', mapTitle: 'Find us on the map', openMap: 'Open in Google Maps',
+    religion: 'Sect', nationality: 'Nationality', secondNationality: 'Second nationality (if any)', noSecondNationality: 'None', country: 'Country', state: 'State / Province', city: 'City / District', location: 'Location', mapTitle: 'Find us on the map', openMap: 'Open in Google Maps',
     village: 'Village', address: 'Address', education: 'Education', occupation: 'Occupation',
     height: "Height (e.g. 5'8\")", marital: 'Marital Status',
     sisters: 'Number of Sisters', brothers: 'Number of Brothers',
@@ -122,7 +122,7 @@ const text = {
     mmPendingMsg: 'شکریہ! ایڈمن کی منظوری کے بعد آپ کا اکاؤنٹ چالو ہو جائے گا۔',
     profileFor: 'پروفائل کس کی ہے؟', groomOpt: 'دلہا (لڑکا)', brideOpt: 'دلہن (لڑکی)',
     fullName: 'پورا نام *', fatherName: 'والد کا نام', age: 'عمر', caste: 'ذات',
-    religion: 'مسلک', country: 'ملک', state: 'صوبہ / ریاست', city: 'شہر / ضلع', location: 'مقام', mapTitle: 'نقشے پر ہمارا پتہ', openMap: 'گوگل میپ میں کھولیں',
+    religion: 'مسلک', nationality: 'شہریت (نیشنلٹی)', secondNationality: 'دوسری شہریت (اگر ہو)', noSecondNationality: 'کوئی نہیں', country: 'ملک', state: 'صوبہ / ریاست', city: 'شہر / ضلع', location: 'مقام', mapTitle: 'نقشے پر ہمارا پتہ', openMap: 'گوگل میپ میں کھولیں',
     village: 'گاؤں', address: 'پتہ', education: 'تعلیم', occupation: 'پیشہ',
     height: 'قد (مثلاً 5 فٹ 8 انچ)', marital: 'ازدواجی حیثیت',
     sisters: 'بہنوں کی تعداد', brothers: 'بھائیوں کی تعداد',
