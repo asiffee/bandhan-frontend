@@ -29,7 +29,7 @@ export default function AdminDashboard() {
       )}
       <Tabs
         tabs={[
-          ['profiles', t('profilesTab')], ['accounts', t('accountsTab')], ['add', t('addProfile')],
+          ['profiles', t('profilesTab')], ['accounts', t('accountsTab')], ['mmsearch', t('mmSearchTab')], ['add', t('addProfile')],
           ['suggest', t('suggest')], ['proposals', t('proposalsTab')], ['posts', t('postsTab')],
           ['contact', t('contactTab')],
         ]}
@@ -38,6 +38,7 @@ export default function AdminDashboard() {
       />
       {tab === 'profiles' && <Profiles onChange={loadStats} />}
       {tab === 'accounts' && <Accounts onChange={loadStats} />}
+      {tab === 'mmsearch' && <MatchmakerSearch />}
       {tab === 'add' && <AddProfile onDone={() => setTab('profiles')} />}
       {tab === 'suggest' && <Suggest />}
       {tab === 'proposals' && <ProposalList canDelete />}
@@ -157,6 +158,64 @@ function Accounts({ onChange }) {
           </tbody>
         </table>
       </div>
+    </>
+  );
+}
+
+// Admin only: find a matchmaker by name, or by district / village, and see
+// how many rishtas they have entered (total, girls and boys).
+function MatchmakerSearch() {
+  const { t, tErr } = useLang();
+  const [rows, setRows] = useState([]);
+  const [name, setName] = useState('');
+  const [place, setPlace] = useState('');
+  const [error, setError] = useState('');
+  useEffect(() => { api.getMatchmakerStats().then(setRows).catch((e) => setError(tErr(e.message))); }, []);
+
+  const has = (v, q) => String(v || '').toLowerCase().includes(q.trim().toLowerCase());
+  const shown = rows.filter((m) =>
+    (!name.trim() || has(m.full_name, name) || has(m.username, name)) &&
+    (!place.trim() || has(m.district, place) || has(m.city, place)));
+  const sum = (k) => shown.reduce((a, m) => a + m[k], 0);
+  return (
+    <>
+      <div className="form-grid">
+        <div>
+          <label>{t('mmSearchName')}</label>
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('mmSearchNamePh')} />
+        </div>
+        <div>
+          <label>{t('mmSearchPlace')}</label>
+          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t('mmSearchPlacePh')} />
+        </div>
+      </div>
+      {error && <p className="error">{error}</p>}
+      <p className="muted small">{t('mmSearchCount')}: {shown.length} · {t('mmTotal')}: {sum('total')} · {t('mmGirls')}: {sum('girls')} · {t('mmBoys')}: {sum('boys')}</p>
+      {shown.length === 0 && <p className="muted">{t('noResults')}</p>}
+      {shown.length > 0 && (
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr><th>{t('photo')}</th><th>{t('fullNameShort')}</th><th>{t('phone')}</th><th>{t('district')}</th><th>{t('cityVillage')}</th><th>{t('mmTotal')}</th><th>{t('mmGirls')}</th><th>{t('mmBoys')}</th><th>{t('status')}</th></tr>
+            </thead>
+            <tbody>
+              {shown.map((m) => (
+                <tr key={m.id}>
+                  <td>{m.photo_url ? <a href={m.photo_url} target="_blank" rel="noreferrer"><img className="account-thumb" src={m.photo_url} alt="" /></a> : '—'}</td>
+                  <td>{m.full_name}</td>
+                  <td dir="ltr">{m.phone || '—'}</td>
+                  <td>{m.district || '—'}</td>
+                  <td>{m.city || '—'}</td>
+                  <td><b>{m.total}</b></td>
+                  <td>{m.girls}</td>
+                  <td>{m.boys}</td>
+                  <td><StatusBadge status={m.status} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </>
   );
 }

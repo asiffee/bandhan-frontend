@@ -93,6 +93,7 @@ export const api = {
   // admin
   getStats: () => get('/admin/stats'),
   getUsers: () => get('/admin/users'),
+  getMatchmakerStats: () => get('/admin/matchmakers'),
   setUserStatus: (id, status) => send('POST', `/admin/users/${id}/status`, { status }),
   deleteUser: (id) => send('DELETE', `/admin/users/${id}`),
   setProfileStatus: (id, status) => send('POST', `/admin/profiles/${id}/status`, { status }),

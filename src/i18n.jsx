@@ -77,7 +77,7 @@ const text = {
     hiddenNote: 'You can see every profile in full. Only the phone numbers of members who registered themselves are visible to the Admin alone.',
     // admin
     adminNote: 'Approve, reject or delete any profile or account, and manage Home page posts.',
-    stats: 'Overview', profilesTab: 'Profiles', accountsTab: 'Accounts', proposalsTab: 'Rishta Requests', postsTab: 'Posts',
+    stats: 'Overview', mmSearchTab: 'Matchmaker Search', mmSearchName: 'Matchmaker name', mmSearchNamePh: 'Type a name', mmSearchPlace: 'District or village', mmSearchPlacePh: 'Type a district or village', mmSearchCount: 'Matchmakers', mmTotal: 'Total rishtas', mmGirls: 'Girls', mmBoys: 'Boys', profilesTab: 'Profiles', accountsTab: 'Accounts', proposalsTab: 'Rishta Requests', postsTab: 'Posts',
     all: 'All', matchmaker: 'Matchmaker', member: 'Member', role: 'Type', status: 'Status',
     'stat.matchmakers': 'Matchmakers', 'stat.members': 'Members', 'stat.pendingUsers': 'Accounts waiting',
     'stat.profiles': 'Profiles', 'stat.pendingProfiles': 'Profiles waiting', 'stat.grooms': 'Grooms',
@@ -159,7 +159,7 @@ const text = {
     suggestBtn: 'تجویز کریں', notePh: 'نوٹ (اختیاری)', suggested: 'تجویز محفوظ ہو گئی۔',
     hiddenNote: 'آپ ہر پروفائل مکمل دیکھ سکتے ہیں۔ صرف خود رجسٹر ہونے والے ممبرز کا فون نمبر ایڈمن کے سوا کسی کو نظر نہیں آتا۔',
     adminNote: 'کسی بھی پروفائل یا اکاؤنٹ کو منظور، رد یا حذف کریں، اور ہوم پیج کی پوسٹس سنبھالیں۔',
-    stats: 'خلاصہ', profilesTab: 'پروفائلز', accountsTab: 'اکاؤنٹس', proposalsTab: 'رشتے کی درخواستیں', postsTab: 'پوسٹس',
+    stats: 'خلاصہ', mmSearchTab: 'میچ میکر تلاش', mmSearchName: 'میچ میکر کا نام', mmSearchNamePh: 'نام لکھیں', mmSearchPlace: 'ضلع یا گاؤں', mmSearchPlacePh: 'ضلع یا گاؤں کا نام لکھیں', mmSearchCount: 'میچ میکرز', mmTotal: 'کل رشتے', mmGirls: 'لڑکیوں کے رشتے', mmBoys: 'لڑکوں کے رشتے', profilesTab: 'پروفائلز', accountsTab: 'اکاؤنٹس', proposalsTab: 'رشتے کی درخواستیں', postsTab: 'پوسٹس',
     all: 'سب', matchmaker: 'میچ میکر', member: 'ممبر', role: 'قسم', status: 'حیثیت',
     'stat.matchmakers': 'میچ میکرز', 'stat.members': 'ممبرز', 'stat.pendingUsers': 'منتظر اکاؤنٹس',
     'stat.profiles': 'پروفائلز', 'stat.pendingProfiles': 'منتظر پروفائلز', 'stat.grooms': 'دلہا',
