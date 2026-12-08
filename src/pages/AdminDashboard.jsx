@@ -31,7 +31,7 @@ export default function AdminDashboard() {
         tabs={[
           ['profiles', t('profilesTab')], ['accounts', t('accountsTab')], ['mmsearch', t('mmSearchTab')], ['add', t('addProfile')],
           ['suggest', t('suggest')], ['proposals', t('proposalsTab')], ['posts', t('postsTab')],
-          ['contact', t('contactTab')],
+          ['contact', t('contactTab')], ['subscribers', t('subscribersTab')],
         ]}
         active={tab}
         onChange={setTab}
@@ -44,6 +44,7 @@ export default function AdminDashboard() {
       {tab === 'proposals' && <ProposalList canDelete />}
       {tab === 'posts' && <Posts />}
       {tab === 'contact' && <ContactSettings />}
+      {tab === 'subscribers' && <Subscribers />}
     </div>
   );
 }
@@ -403,6 +404,58 @@ function ContactSettings() {
         {message && <p className="success">{message}</p>}
         <button className="btn-primary" type="submit" disabled={busy}>{busy ? t('saving') : t('save')}</button>
       </form>
+    </>
+  );
+}
+
+// Admin only: people who subscribed for website news (name + mobile number).
+function Subscribers() {
+  const { t, tErr } = useLang();
+  const [rows, setRows] = useState([]);
+  const [error, setError] = useState('');
+
+  function load() {
+    api.getSubscribers().then(setRows).catch((e) => setError(tErr(e.message)));
+  }
+  useEffect(load, []);
+
+  async function remove(id) {
+    setError('');
+    try { await api.deleteSubscriber(id); load(); } catch (err) { setError(tErr(err.message)); }
+  }
+
+  // WhatsApp needs the number in international form: 03001234567 -> 923001234567.
+  const waNumber = (p) => {
+    const d = String(p || '').replace(/[^\d]/g, '');
+    return d.startsWith('0') ? `92${d.slice(1)}` : d;
+  };
+
+  return (
+    <>
+      {error && <p className="error">{error}</p>}
+      {rows.length === 0 && <p className="muted">{t('noSubscribers')}</p>}
+      {rows.length > 0 && (
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr><th>{t('fullNameShort')}</th><th>{t('phone')}</th><th>{t('subDate')}</th><th></th></tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id}>
+                  <td>{r.name}</td>
+                  <td dir="ltr">{r.phone}</td>
+                  <td dir="ltr">{String(r.created_at || '').slice(0, 10)}</td>
+                  <td className="row-actions">
+                    <a className="btn-primary small" href={`https://wa.me/${waNumber(r.phone)}`} target="_blank" rel="noreferrer">{t('whatsapp')}</a>
+                    <button className="btn-ghost small danger" onClick={() => confirm(t('confirmDel')) && remove(r.id)}>{t('del')}</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </>
   );
 }

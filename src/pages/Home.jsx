@@ -70,6 +70,50 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <Subscribe />
     </div>
+  );
+}
+
+// For people who are not looking for a rishta themselves but want news about
+// the website, so they can tell others. Only a name and a mobile number.
+function Subscribe() {
+  const { t, tErr } = useLang();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e) {
+    e.preventDefault();
+    setError('');
+    setBusy(true);
+    try {
+      await api.subscribe(name, phone);
+      setDone(true);
+    } catch (err) {
+      setError(tErr(err.message));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="subscribe-box">
+      <h2 className="section-title">{t('subTitle')}</h2>
+      <p>{t('subText')}</p>
+      {done ? (
+        <p className="success">{t('subDone')}</p>
+      ) : (
+        <form className="subscribe-form" onSubmit={submit}>
+          <input placeholder={t('subName')} value={name} onChange={(e) => setName(e.target.value)} required maxLength={100} />
+          <input placeholder={t('subPhone')} value={phone} onChange={(e) => setPhone(e.target.value)} required type="tel" dir="ltr" inputMode="tel" maxLength={20} />
+          <button className="btn-primary" type="submit" disabled={busy}>{t('subBtn')}</button>
+        </form>
+      )}
+      {error && <p className="error">{error}</p>}
+    </section>
   );
 }

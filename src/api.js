@@ -105,6 +105,11 @@ export const api = {
   deleteUser: (id) => send('DELETE', `/admin/users/${id}`),
   setProfileStatus: (id, status) => send('POST', `/admin/profiles/${id}/status`, { status }),
 
+  // people who subscribe for website news (name + mobile)
+  subscribe: (name, phone) => send('POST', '/subscribers', { name, phone }),
+  getSubscribers: () => get('/subscribers'),
+  deleteSubscriber: (id) => send('DELETE', `/subscribers/${id}`),
+
   // Contact page details (anyone can read, only Admin can change)
   getContact: () => get('/settings/contact'),
   saveContact: (payload) => send('PUT', '/settings/contact', payload),

@@ -323,3 +323,8 @@ input::placeholder, textarea::placeholder { color: #a8968e; }
 .required-proxy { position: absolute; opacity: 0; width: 1px; height: 1px; bottom: 0; left: 50%; pointer-events: none; }
 .pref-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(184, 134, 11, 0.08); border: 1px solid var(--line); }
 .pref-box h4 { margin: 0 0 6px; color: var(--neon); }
+
+/* Subscribe box on the home page */
+.subscribe-box { margin-top: 40px; padding: 24px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; }
+.subscribe-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.subscribe-form input { flex: 1 1 220px; }

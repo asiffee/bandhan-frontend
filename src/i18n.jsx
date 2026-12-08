@@ -22,6 +22,9 @@ const text = {
     contactTitle: 'Contact Us', consultant: 'Consultant', phone: 'Phone', address: 'Address',
     consultantName: 'Muhammad Asif Javed Malik', phoneValue: '+92 331 1060946',
     addressValue: 'Mohalla Basti Allah Wali, opposite Misali Pre Cadet School, near 15 Chowk, Chakwal, Punjab, Pakistan',
+    subTitle: 'Stay informed', subText: 'Not looking for a rishta yourself? Leave your name and mobile number to get news about Bandhan, so you can tell others who are looking.',
+    subName: 'Your name', subPhone: 'Mobile number', subBtn: 'Subscribe', subDone: 'Thank you! You will get news about Bandhan on this number.',
+    subscribersTab: 'Subscribers', subDate: 'Date', noSubscribers: 'No subscribers yet.', whatsapp: 'WhatsApp',
     contactTab: 'Contact Page', contactSettingsTitle: 'Contact Page Details',
     contactSettingsNote: 'Whatever you save here is shown on the website\'s Contact page.',
     photo: 'Photo', choosePhoto: 'Choose a new photo', removePhoto: 'Remove photo', save: 'Save',
@@ -107,6 +110,9 @@ const text = {
     contactTitle: 'ہم سے رابطہ کریں', consultant: 'کنسلٹنٹ', phone: 'فون', address: 'پتہ',
     consultantName: 'محمد آصف جاوید ملک', phoneValue: '+92 331 1060946',
     addressValue: 'محلہ بستی اللہ والی، مثالی پری کیڈٹ اسکول کے سامنے، نزد 15 چوک، چکوال، پنجاب، پاکستان',
+    subTitle: 'باخبر رہیں', subText: 'خود رشتہ نہیں ڈھونڈ رہے؟ اپنا نام اور موبائل نمبر دیں، بندھن کی خبریں آپ تک پہنچتی رہیں گی تاکہ آپ رشتہ ڈھونڈنے والوں کو بتا سکیں۔',
+    subName: 'آپ کا نام', subPhone: 'موبائل نمبر', subBtn: 'سبسکرائب کریں', subDone: 'شکریہ! بندھن کی خبریں آپ کو اس نمبر پر ملتی رہیں گی۔',
+    subscribersTab: 'سبسکرائبرز', subDate: 'تاریخ', noSubscribers: 'ابھی کوئی سبسکرائبر نہیں۔', whatsapp: 'واٹس ایپ',
     contactTab: 'رابطہ صفحہ', contactSettingsTitle: 'رابطہ صفحے کی تفصیل',
     contactSettingsNote: 'یہاں جو محفوظ کریں گے وہی ویب سائٹ کے رابطہ صفحے پر نظر آئے گا۔',
     photo: 'تصویر', choosePhoto: 'نئی تصویر منتخب کریں', removePhoto: 'تصویر ہٹائیں', save: 'محفوظ کریں',
@@ -188,6 +194,10 @@ const serverUrdu = {
   'Could not save the photo.': 'تصویر محفوظ نہیں ہو سکی۔',
   'Male/female, photo, village/city and district are required.': 'مرد یا عورت، تصویر، گاؤں / شہر اور ضلع لازمی ہیں۔',
   'Could not save your details.': 'آپ کی تفصیل محفوظ نہیں ہو سکی۔',
+  'Please write your name.': 'براہ کرم اپنا نام لکھیں۔',
+  'Please write a correct mobile number.': 'براہ کرم درست موبائل نمبر لکھیں۔',
+  'Could not save. Please try again.': 'محفوظ نہیں ہو سکا، دوبارہ کوشش کریں۔',
+  'Too many tries. Please wait and try again.': 'بہت زیادہ کوششیں، کچھ دیر بعد دوبارہ کوشش کریں۔',
 };
 
 const LangContext = createContext(null);
