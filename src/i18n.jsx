@@ -111,7 +111,7 @@ const text = {
     contactSettingsNote: 'یہاں جو محفوظ کریں گے وہی ویب سائٹ کے رابطہ صفحے پر نظر آئے گا۔',
     photo: 'تصویر', choosePhoto: 'نئی تصویر منتخب کریں', removePhoto: 'تصویر ہٹائیں', save: 'محفوظ کریں',
     saved: 'محفوظ ہو گیا۔ رابطہ صفحے پر اب یہی تفصیل نظر آئے گی۔', saving: 'محفوظ ہو رہا ہے...',
-    username: 'یوزر نیم', password: 'پاس ورڈ', passwordHint: 'پاس ورڈ (کم از کم 6 حروف)',
+    username: 'صارف کا نام', password: 'پاس ورڈ', passwordHint: 'پاس ورڈ (کم از کم 6 حروف)',
     noAccount: 'رشتہ تلاش کر رہے ہیں؟', registerHere: 'یہاں رجسٹر کریں',
     areMM: 'کیا آپ میچ میکر ہیں؟', mmRegisterHere: 'میچ میکر رجسٹریشن',
     memberRegTitle: 'اپنا رشتہ رجسٹر کریں', memberRegNote: 'اپنی تفصیل درج کریں۔ ایڈمن کی منظوری کے بعد آپ کی پروفائل دوسروں کو نظر آئے گی۔',
@@ -173,10 +173,10 @@ const text = {
 
 // Server messages in Urdu (the backend answers in English).
 const serverUrdu = {
-  'Invalid username or password.': 'یوزر نیم یا پاس ورڈ غلط ہے۔',
+  'Invalid username or password.': 'صارف کا نام یا پاس ورڈ غلط ہے۔',
   'Your account is waiting for Admin approval.': 'آپ کا اکاؤنٹ ایڈمن کی منظوری کا منتظر ہے۔',
   'Your account has been rejected. Please contact us.': 'آپ کا اکاؤنٹ منظور نہیں ہوا۔ براہِ کرم ہم سے رابطہ کریں۔',
-  'This username is already taken.': 'یہ یوزر نیم پہلے سے لیا جا چکا ہے۔',
+  'This username is already taken.': 'یہ صارف کا نام پہلے سے لیا جا چکا ہے۔',
   'Password must be at least 6 characters.': 'پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔',
   'Your profile must be approved by the Admin first.': 'پہلے ایڈمن کی طرف سے آپ کی پروفائل کی منظوری ضروری ہے۔',
   'A request already exists between these profiles.': 'ان پروفائلز کے درمیان درخواست پہلے سے موجود ہے۔',
