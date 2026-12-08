@@ -13,7 +13,7 @@ const CONTENT = {
         'رشتے کا فیصلہ ہمیشہ خاندان کا اپنا ہوتا ہے، ہم صرف درست معلومات اور رابطہ فراہم کرتے ہیں۔',
       ]],
       ['ہم کیسے کام کرتے ہیں', [
-        'اس وقت ضلع چکوال میں تقریباً 85 سے 90 میچ میکرز ہمارے ساتھ فیلڈ میں کام کر رہے ہیں، اور یہ نیٹ ورک اب پورے پاکستان میں پھیل رہا ہے۔',
+        'اس وقت ضلع چکوال میں 90 میچ میکرز ہمارے ساتھ فیلڈ میں کام کر رہے ہیں، اور یہ نیٹ ورک اب پورے پاکستان میں پھیل رہا ہے۔',
         'خاندان اپنا رشتہ خود رجسٹر کر سکتے ہیں، یا ہمارے میچ میکرز کے ذریعے کروا سکتے ہیں۔',
         'ہر رشتہ دیکھ بھال کر منظور کیا جاتا ہے، تاکہ سائٹ پر درست معلومات رہیں۔',
         'لوگ عمر، تعلیم، ذات، شہر اور دوسری باتوں کے مطابق رشتہ تلاش کر سکتے ہیں۔',
@@ -41,7 +41,7 @@ const CONTENT = {
         'The decision about a rishta always belongs to the family. We provide accurate information and arrange contact.',
       ]],
       ['How we work', [
-        'Today about 85 to 90 matchmakers work with us in the field in Chakwal district, and the network is now growing across Pakistan.',
+        'Today 90 matchmakers work with us in the field in Chakwal district, and the network is now growing across Pakistan.',
         'Families can register a rishta themselves, or through one of our matchmakers.',
         'Every rishta is checked before it is approved, so the information on the website stays accurate.',
         'People can search by age, education, caste, city and more.',
