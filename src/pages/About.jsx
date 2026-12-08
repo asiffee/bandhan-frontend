@@ -6,7 +6,7 @@ const CONTENT = {
   ur: {
     title: 'ہمارے بارے میں',
     intro:
-      'بندھن میرج کنسلٹنٹ 2016 سے رشتے کروانے کی خدمت انجام دے رہا ہے۔ تقریباً دس سال سے ہم خاندانوں کو ان کے بیٹوں اور بیٹیوں کے لیے مناسب رشتے تلاش کرنے میں مدد دے رہے ہیں۔ ہمارا کام چکوال سے شروع ہوا، اور اب اس ویب سائٹ کے ذریعے ہم پورے پاکستان کے خاندانوں کی خدمت کر رہے ہیں، تاکہ لوگ ملک کے کسی بھی حصے سے گھر بیٹھے رشتہ رجسٹر کر سکیں اور رشتے تلاش کر سکیں۔',
+      'بندھن میرج کنسلٹنٹ 2016 سے رشتے کروانے کی خدمت انجام دے رہا ہے۔ تقریباً دس سال سے ہم خاندانوں کو ان کے بیٹوں اور بیٹیوں کے لیے مناسب رشتے تلاش کرنے میں مدد دے رہے ہیں۔ ہمارا کام چکوال سے شروع ہوا، اور اب اس ویب سائٹ کے ذریعے ہم پورے پاکستان کے خاندانوں کی خدمت کر رہے ہیں، تاکہ لوگ ملک کے کسی بھی حصے سے گھر بیٹھے رشتہ رجسٹر کر سکیں اور رشتے تلاش کر سکیں۔ بیرونِ ملک مقیم پاکستانیوں کے رشتے بھی ہمارے پاس موجود ہیں، جن میں برطانیہ، امریکہ، کینیڈا، آسٹریلیا اور عرب ممالک میں رہنے والے مرد و خواتین شامل ہیں۔',
     sections: [
       ['ہمارا مقصد', [
         'ہر خاندان کو عزت، اعتماد اور رازداری کے ساتھ مناسب رشتہ تلاش کرنے میں مدد دینا۔',
@@ -34,7 +34,7 @@ const CONTENT = {
   en: {
     title: 'About Us',
     intro:
-      'Bandhan Marriage Consultant has been helping families find rishtas since 2016. For almost ten years we have been helping families find suitable matches for their sons and daughters. Our work began in Chakwal, and through this website we now serve families all over Pakistan, so people anywhere in the country can register a rishta and search for matches from home.',
+      'Bandhan Marriage Consultant has been helping families find rishtas since 2016. For almost ten years we have been helping families find suitable matches for their sons and daughters. Our work began in Chakwal, and through this website we now serve families all over Pakistan, so people anywhere in the country can register a rishta and search for matches from home. We also have rishtas of overseas Pakistanis, men and women living in the UK, USA, Canada, Australia and the Arab countries.',
     sections: [
       ['Our aim', [
         'To help every family find a suitable match with respect, trust and privacy.',
