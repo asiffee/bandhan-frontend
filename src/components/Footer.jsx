@@ -5,6 +5,8 @@ export default function Footer() {
   const { t } = useLang();
   return (
     <footer className="site-footer">
+      <Link to="/about">{t('aboutUs')}</Link>
+      <span aria-hidden="true">·</span>
       <Link to="/contact">{t('contact')}</Link>
       <span aria-hidden="true">·</span>
       <Link to="/privacy">{t('privacy')}</Link>

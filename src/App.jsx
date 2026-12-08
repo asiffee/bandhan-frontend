@@ -11,6 +11,7 @@ import MemberDashboard from './pages/MemberDashboard.jsx';
 import MatchmakerDashboard from './pages/MatchmakerDashboard.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import Privacy from './pages/Privacy.jsx';
+import About from './pages/About.jsx';
 import Footer from './components/Footer.jsx';
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/search" element={<Search />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/about" element={<About />} />
         <Route path="/login" element={<Login />} />
         <Route path="/matchmaker-login" element={<Navigate to="/login" replace />} />
         <Route path="/register" element={<Register />} />
