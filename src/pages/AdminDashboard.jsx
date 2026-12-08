@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../api.js';
+import { api, getTrusted, setTrusted } from '../api.js';
 import { useLang } from '../i18n.jsx';
 import { Tabs, StatusBadge, ProfileCard } from '../components/ui.jsx';
 import { AddProfile, Suggest, ProposalList } from './MatchmakerDashboard.jsx';
@@ -32,7 +32,7 @@ export default function AdminDashboard() {
         tabs={[
           ['profiles', t('profilesTab')], ['accounts', t('accountsTab')], ['mmsearch', t('mmSearchTab')], ['add', t('addProfile')],
           ['suggest', t('suggest')], ['proposals', t('proposalsTab')], ['posts', t('postsTab')],
-          ['contact', t('contactTab')], ['subscribers', t('subscribersTab')], ['password', t('passwordTab')],
+          ['contact', t('contactTab')], ['subscribers', t('subscribersTab')], ['password', t('passwordTab')], ['security', t('tfTab')],
         ]}
         active={tab}
         onChange={setTab}
@@ -47,6 +47,7 @@ export default function AdminDashboard() {
       {tab === 'contact' && <ContactSettings />}
       {tab === 'subscribers' && <Subscribers />}
       {tab === 'password' && <ChangePassword />}
+      {tab === 'security' && <TwoStep />}
     </div>
   );
 }
@@ -499,5 +500,150 @@ function ChangePassword() {
       {msg && <p className="success">{msg}</p>}
       <button className="btn-primary" type="submit" disabled={busy}>{t('pwSave')}</button>
     </form>
+  );
+}
+
+// Two-step login: after the password, a 6-digit code from a phone app
+// (Google Authenticator). The Admin's own computer can be remembered.
+function TwoStep() {
+  const { t, tErr } = useLang();
+  const [status, setStatus] = useState(null);
+  const [stage, setStage] = useState('');           // '', 'password', 'scan', 'codes', 'off'
+  const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [remember, setRemember] = useState(true);
+  const [setup, setSetup] = useState(null);         // { qr, secret }
+  const [codes, setCodes] = useState(null);         // backup codes to write down
+  const [msg, setMsg] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  function load() { api.twofaStatus().then(setStatus).catch((e) => setError(tErr(e.message))); }
+  useEffect(load, []);
+
+  async function run(fn) {
+    setError(''); setMsg(''); setBusy(true);
+    try { await fn(); } catch (e) { setError(tErr(e.message)); } finally { setBusy(false); }
+  }
+  const reset = () => { setStage(''); setPassword(''); setCode(''); setSetup(null); };
+
+  const codeInput = (
+    <input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code"
+      required dir="ltr" style={{ fontSize: '1.3rem', letterSpacing: '0.3em', textAlign: 'center' }} />
+  );
+  const notes = (<>{error && <p className="error">{error}</p>}{msg && <p className="success">{msg}</p>}</>);
+
+  if (!status) return <div className="card-form" style={{ maxWidth: 520 }}>{error ? <p className="error">{error}</p> : t('loading')}</div>;
+
+  if (codes) {
+    return (
+      <div className="card-form" style={{ maxWidth: 520 }}>
+        <h3>{t('tfCodesTitle')}</h3>
+        <p>{t('tfCodesNote')}</p>
+        <pre dir="ltr" style={{ fontSize: '1.15rem', lineHeight: 1.8, background: '#f6f6f6', padding: '0.75rem', borderRadius: 8, columns: 2 }}>
+          {codes.join('\n')}
+        </pre>
+        <button className="btn-ghost" type="button" onClick={() => window.print()}>{t('tfPrint')}</button>
+        <button className="btn-primary" type="button" onClick={() => { setCodes(null); reset(); load(); }}>{t('tfCodesDone')}</button>
+      </div>
+    );
+  }
+
+  if (!status.enabled) {
+    if (stage === 'password') {
+      return (
+        <form className="card-form" style={{ maxWidth: 520 }} onSubmit={(e) => { e.preventDefault(); run(async () => {
+          setSetup(await api.twofaSetup(password)); setPassword(''); setStage('scan');
+        }); }}>
+          <h3>{t('tfStep1')}</h3>
+          <label>{t('curPassword')}</label>
+          <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+          {notes}
+          <button className="btn-primary" type="submit" disabled={busy}>{t('tfNext')}</button>
+          <button className="btn-ghost" type="button" onClick={reset}>{t('tfCancel')}</button>
+        </form>
+      );
+    }
+    if (stage === 'scan' && setup) {
+      return (
+        <form className="card-form" style={{ maxWidth: 520 }} onSubmit={(e) => { e.preventDefault(); run(async () => {
+          const d = await api.twofaEnable(code.trim(), remember);
+          if (d.trusted) setTrusted(d.trusted);
+          setCodes(d.backup_codes);
+        }); }}>
+          <h3>{t('tfStep2')}</h3>
+          <p>{t('tfScanNote')}</p>
+          <img src={setup.qr} alt="QR" width="240" height="240" style={{ display: 'block', margin: '0 auto', background: '#fff' }} />
+          <p className="muted" style={{ fontSize: '0.9rem' }}>{t('tfManual')}</p>
+          <p dir="ltr" style={{ fontFamily: 'monospace', fontSize: '1.05rem', textAlign: 'center', wordBreak: 'break-all' }}>{setup.secret}</p>
+          <h3>{t('tfStep3')}</h3>
+          <label>{t('tfCode')}</label>
+          {codeInput}
+          <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} style={{ width: 'auto' }} />
+            {t('tfRemember')}
+          </label>
+          {notes}
+          <button className="btn-primary" type="submit" disabled={busy}>{t('tfTurnOn')}</button>
+          <button className="btn-ghost" type="button" onClick={reset}>{t('tfCancel')}</button>
+        </form>
+      );
+    }
+    return (
+      <div className="card-form" style={{ maxWidth: 520 }}>
+        <h3>{t('tfTitle')}: <span className="error">{t('tfIsOff')}</span></h3>
+        <p>{t('tfIntro')}</p>
+        <p className="muted">{t('tfNeedApp')}</p>
+        {notes}
+        <button className="btn-primary" type="button" onClick={() => setStage('password')}>{t('tfStart')}</button>
+      </div>
+    );
+  }
+
+  if (stage === 'off') {
+    return (
+      <form className="card-form" style={{ maxWidth: 520 }} onSubmit={(e) => { e.preventDefault(); run(async () => {
+        await api.twofaDisable(password, code.trim()); setTrusted(null); reset(); load(); setMsg(t('tfOffDone'));
+      }); }}>
+        <h3>{t('tfTurnOff')}</h3>
+        <label>{t('curPassword')}</label>
+        <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+        <label>{t('tfCodeOrBackup')}</label>
+        {codeInput}
+        {notes}
+        <button className="btn-primary" type="submit" disabled={busy}>{t('tfTurnOff')}</button>
+        <button className="btn-ghost" type="button" onClick={reset}>{t('tfCancel')}</button>
+      </form>
+    );
+  }
+
+  if (stage === 'newcodes') {
+    return (
+      <form className="card-form" style={{ maxWidth: 520 }} onSubmit={(e) => { e.preventDefault(); run(async () => {
+        const d = await api.twofaBackupCodes(code.trim()); setCodes(d.backup_codes);
+      }); }}>
+        <h3>{t('tfNewCodes')}</h3>
+        <label>{t('tfCode')}</label>
+        {codeInput}
+        {notes}
+        <button className="btn-primary" type="submit" disabled={busy}>{t('tfNewCodes')}</button>
+        <button className="btn-ghost" type="button" onClick={reset}>{t('tfCancel')}</button>
+      </form>
+    );
+  }
+
+  return (
+    <div className="card-form" style={{ maxWidth: 520 }}>
+      <h3>{t('tfTitle')}: <span className="success">{t('tfIsOn')}</span></h3>
+      <p>{t('tfOnNote')}</p>
+      <p>{getTrusted() ? t('tfThisTrusted') : t('tfThisNotTrusted')}</p>
+      <p className="muted">{t('tfBackupLeft')} {status.backup_left}</p>
+      {notes}
+      <button className="btn-ghost" type="button" disabled={busy} onClick={() => confirm(t('tfForgetConfirm')) && run(async () => {
+        const d = await api.twofaForgetDevices(true); setTrusted(d.trusted); setMsg(t('tfForgotten'));
+      })}>{t('tfForget')}</button>
+      <button className="btn-ghost" type="button" onClick={() => { setError(''); setMsg(''); setStage('newcodes'); }}>{t('tfNewCodes')}</button>
+      <button className="btn-ghost danger" type="button" onClick={() => { setError(''); setMsg(''); setStage('off'); }}>{t('tfTurnOff')}</button>
+    </div>
   );
 }

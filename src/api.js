@@ -61,7 +61,16 @@ function send(method, path, body) {
 
 export const api = {
   // login & registration
-  login: (username, password) => send('POST', '/auth/login', { username, password }),
+  login: (username, password, trusted) => send('POST', '/auth/login', { username, password, trusted }),
+  loginVerify: (ticket, code, remember) => send('POST', '/auth/login/verify', { ticket, code, remember }),
+
+  // Admin two-step login (phone app codes)
+  twofaStatus: () => get('/auth/2fa/status'),
+  twofaSetup: (password) => send('POST', '/auth/2fa/setup', { password }),
+  twofaEnable: (code, remember) => send('POST', '/auth/2fa/enable', { code, remember }),
+  twofaBackupCodes: (code) => send('POST', '/auth/2fa/backup-codes', { code }),
+  twofaForgetDevices: (keep_this) => send('POST', '/auth/2fa/forget-devices', { keep_this }),
+  twofaDisable: (password, code) => send('POST', '/auth/2fa/disable', { password, code }),
   registerMatchmaker: (payload) => send('POST', '/auth/register', payload),
   registerMember: (formData) => send('POST', '/auth/register-member', formData),
   changePassword: (current_password, new_password) => send('POST', '/auth/change-password', { current_password, new_password }),
@@ -115,3 +124,15 @@ export const api = {
   getContact: () => get('/settings/contact'),
   saveContact: (payload) => send('PUT', '/settings/contact', payload),
 };
+
+// "This is my own computer" pass for the Admin's two-step login. It stays
+// in this browser after logout, so the code is not asked here again.
+export function getTrusted() {
+  try { return localStorage.getItem('bandhan_trusted') || undefined; } catch { return undefined; }
+}
+export function setTrusted(token) {
+  try {
+    if (token) localStorage.setItem('bandhan_trusted', token);
+    else localStorage.removeItem('bandhan_trusted');
+  } catch { /* ignore */ }
+}
