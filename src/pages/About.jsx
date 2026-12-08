@@ -6,14 +6,14 @@ const CONTENT = {
   ur: {
     title: 'ہمارے بارے میں',
     intro:
-      'بندھن میرج کنسلٹنٹ 2016 سے رشتے کروانے کی خدمت انجام دے رہا ہے۔ تقریباً دس سال سے ہم چکوال اور پنجاب کے خاندانوں کو ان کے بیٹوں اور بیٹیوں کے لیے مناسب رشتے تلاش کرنے میں مدد دے رہے ہیں۔ یہ ویب سائٹ اسی کام کو آسان بنانے کے لیے ہے، تاکہ لوگ گھر بیٹھے رشتہ رجسٹر کر سکیں اور رشتے تلاش کر سکیں۔',
+      'بندھن میرج کنسلٹنٹ 2016 سے رشتے کروانے کی خدمت انجام دے رہا ہے۔ تقریباً دس سال سے ہم خاندانوں کو ان کے بیٹوں اور بیٹیوں کے لیے مناسب رشتے تلاش کرنے میں مدد دے رہے ہیں۔ ہمارا کام چکوال سے شروع ہوا، اور اب اس ویب سائٹ کے ذریعے ہم پورے پاکستان کے خاندانوں کی خدمت کر رہے ہیں، تاکہ لوگ ملک کے کسی بھی حصے سے گھر بیٹھے رشتہ رجسٹر کر سکیں اور رشتے تلاش کر سکیں۔',
     sections: [
       ['ہمارا مقصد', [
         'ہر خاندان کو عزت، اعتماد اور رازداری کے ساتھ مناسب رشتہ تلاش کرنے میں مدد دینا۔',
         'رشتے کا فیصلہ ہمیشہ خاندان کا اپنا ہوتا ہے، ہم صرف درست معلومات اور رابطہ فراہم کرتے ہیں۔',
       ]],
       ['ہم کیسے کام کرتے ہیں', [
-        'ہمارے ساتھ تقریباً 85 سے 90 میچ میکرز فیلڈ میں کام کرتے ہیں، جو مختلف شہروں اور دیہات میں خاندانوں سے براہِ راست ملتے ہیں۔',
+        'اس وقت ضلع چکوال میں تقریباً 85 سے 90 میچ میکرز ہمارے ساتھ فیلڈ میں کام کر رہے ہیں، اور یہ نیٹ ورک اب پورے پاکستان میں پھیل رہا ہے۔',
         'خاندان اپنا رشتہ خود رجسٹر کر سکتے ہیں، یا ہمارے میچ میکرز کے ذریعے کروا سکتے ہیں۔',
         'ہر رشتہ دیکھ بھال کر منظور کیا جاتا ہے، تاکہ سائٹ پر درست معلومات رہیں۔',
         'لوگ عمر، تعلیم، ذات، شہر اور دوسری باتوں کے مطابق رشتہ تلاش کر سکتے ہیں۔',
@@ -34,14 +34,14 @@ const CONTENT = {
   en: {
     title: 'About Us',
     intro:
-      'Bandhan Marriage Consultant has been helping families find rishtas since 2016. For almost ten years we have been helping families in Chakwal and across Punjab find suitable matches for their sons and daughters. This website makes that work easier, so families can register a rishta and search for matches from home.',
+      'Bandhan Marriage Consultant has been helping families find rishtas since 2016. For almost ten years we have been helping families find suitable matches for their sons and daughters. Our work began in Chakwal, and through this website we now serve families all over Pakistan, so people anywhere in the country can register a rishta and search for matches from home.',
     sections: [
       ['Our aim', [
         'To help every family find a suitable match with respect, trust and privacy.',
         'The decision about a rishta always belongs to the family. We provide accurate information and arrange contact.',
       ]],
       ['How we work', [
-        'About 85 to 90 matchmakers work with us in the field, meeting families in person in different cities and villages.',
+        'Today about 85 to 90 matchmakers work with us in the field in Chakwal district, and the network is now growing across Pakistan.',
         'Families can register a rishta themselves, or through one of our matchmakers.',
         'Every rishta is checked before it is approved, so the information on the website stays accurate.',
         'People can search by age, education, caste, city and more.',
