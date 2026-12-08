@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { useLang } from '../i18n.jsx';
 import { Tabs, StatusBadge, ProfileCard } from '../components/ui.jsx';
 import { AddProfile, Suggest, ProposalList } from './MatchmakerDashboard.jsx';
+import PasswordInput from '../components/passwordinput.jsx';
 
 export default function AdminDashboard() {
   const { t } = useLang();
@@ -489,11 +490,11 @@ function ChangePassword() {
   return (
     <form className="card-form" onSubmit={submit} style={{ maxWidth: 420 }}>
       <label>{t('curPassword')}</label>
-      <input type="password" value={form.cur} onChange={set('cur')} required autoComplete="current-password" />
+      <PasswordInput value={form.cur} onChange={set('cur')} required autoComplete="current-password" />
       <label>{t('newPassword')}</label>
-      <input type="password" value={form.next} onChange={set('next')} required minLength={8} autoComplete="new-password" />
+      <PasswordInput value={form.next} onChange={set('next')} required minLength={8} autoComplete="new-password" />
       <label>{t('newPassword2')}</label>
-      <input type="password" value={form.again} onChange={set('again')} required minLength={8} autoComplete="new-password" />
+      <PasswordInput value={form.again} onChange={set('again')} required minLength={8} autoComplete="new-password" />
       {error && <p className="error">{error}</p>}
       {msg && <p className="success">{msg}</p>}
       <button className="btn-primary" type="submit" disabled={busy}>{t('pwSave')}</button>
