@@ -5,7 +5,7 @@ import { useLang } from '../i18n.jsx';
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const { t, toggle } = useLang();
+  const { t, lang, setLang } = useLang();
 
   function handleLogout() {
     logout();
@@ -31,7 +31,10 @@ export default function Navbar() {
             {t('logout')} ({user.full_name})
           </button>
         )}
-        <button className="btn-ghost lang-btn" onClick={toggle}>{t('switchLang')}</button>
+        <span className="lang-switch">
+          <button type="button" className={'lang-btn' + (lang === 'ur' ? ' active' : '')} onClick={() => setLang('ur')}>اردو</button>
+          <button type="button" className={'lang-btn' + (lang === 'en' ? ' active' : '')} onClick={() => setLang('en')}>English</button>
+        </span>
       </div>
     </nav>
   );

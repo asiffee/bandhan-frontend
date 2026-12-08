@@ -208,7 +208,7 @@ export function LangProvider({ children }) {
   const t = (key) => text[lang][key] ?? text.en[key] ?? key;
   const tErr = (msg) => (lang === 'ur' && serverUrdu[msg]) || msg;
   const toggle = () => setLang((l) => (l === 'ur' ? 'en' : 'ur'));
-  return <LangContext.Provider value={{ lang, t, tErr, toggle }}>{children}</LangContext.Provider>;
+  return <LangContext.Provider value={{ lang, setLang, t, tErr, toggle }}>{children}</LangContext.Provider>;
 }
 
 export function useLang() {

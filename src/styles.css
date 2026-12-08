@@ -204,7 +204,12 @@ html[lang='ur'] .small, html[lang='ur'] .btn-ghost.small, html[lang='ur'] .btn-p
 html[lang='ur'] .stat span { font-size: 1rem; }
 html[lang='ur'] .data-table th, html[lang='ur'] .data-table td { font-size: 1rem; }
 html[lang='ur'] .brand span { margin-right: 6px; }
-.lang-btn { font-family: 'Noto Nastaliq Urdu', 'Poppins', sans-serif; }
+.lang-switch { display: inline-flex; border: 1px solid rgba(255,255,255,0.6); border-radius: 999px; overflow: hidden; }
+.lang-btn {
+  font-family: 'Noto Nastaliq Urdu', 'Poppins', sans-serif; background: transparent; color: #fff;
+  border: 0; padding: 4px 14px; cursor: pointer; font-size: 0.95rem;
+}
+.lang-btn.active { background: #fff; color: var(--neon); font-weight: 700; }
 
 /* Panels: tabs, badges, tables, numbers */
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
