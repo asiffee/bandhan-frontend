@@ -64,6 +64,7 @@ export const api = {
   login: (username, password) => send('POST', '/auth/login', { username, password }),
   registerMatchmaker: (payload) => send('POST', '/auth/register', payload),
   registerMember: (formData) => send('POST', '/auth/register-member', formData),
+  changePassword: (current_password, new_password) => send('POST', '/auth/change-password', { current_password, new_password }),
 
   // home page posts
   getPosts: () => get('/posts'),

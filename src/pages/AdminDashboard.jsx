@@ -31,7 +31,7 @@ export default function AdminDashboard() {
         tabs={[
           ['profiles', t('profilesTab')], ['accounts', t('accountsTab')], ['mmsearch', t('mmSearchTab')], ['add', t('addProfile')],
           ['suggest', t('suggest')], ['proposals', t('proposalsTab')], ['posts', t('postsTab')],
-          ['contact', t('contactTab')], ['subscribers', t('subscribersTab')],
+          ['contact', t('contactTab')], ['subscribers', t('subscribersTab')], ['password', t('passwordTab')],
         ]}
         active={tab}
         onChange={setTab}
@@ -45,6 +45,7 @@ export default function AdminDashboard() {
       {tab === 'posts' && <Posts />}
       {tab === 'contact' && <ContactSettings />}
       {tab === 'subscribers' && <Subscribers />}
+      {tab === 'password' && <ChangePassword />}
     </div>
   );
 }
@@ -457,5 +458,45 @@ function Subscribers() {
         </div>
       )}
     </>
+  );
+}
+
+// Admin changes their own password (the old one must be typed first).
+function ChangePassword() {
+  const { t, tErr } = useLang();
+  const [form, setForm] = useState({ cur: '', next: '', again: '' });
+  const [msg, setMsg] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = (f) => (e) => setForm({ ...form, [f]: e.target.value });
+
+  async function submit(e) {
+    e.preventDefault();
+    setMsg(''); setError('');
+    if (form.next !== form.again) return setError(t('pwMismatch'));
+    setBusy(true);
+    try {
+      await api.changePassword(form.cur, form.next);
+      setForm({ cur: '', next: '', again: '' });
+      setMsg(t('pwChanged'));
+    } catch (err) {
+      setError(tErr(err.message));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="card-form" onSubmit={submit} style={{ maxWidth: 420 }}>
+      <label>{t('curPassword')}</label>
+      <input type="password" value={form.cur} onChange={set('cur')} required autoComplete="current-password" />
+      <label>{t('newPassword')}</label>
+      <input type="password" value={form.next} onChange={set('next')} required minLength={8} autoComplete="new-password" />
+      <label>{t('newPassword2')}</label>
+      <input type="password" value={form.again} onChange={set('again')} required minLength={8} autoComplete="new-password" />
+      {error && <p className="error">{error}</p>}
+      {msg && <p className="success">{msg}</p>}
+      <button className="btn-primary" type="submit" disabled={busy}>{t('pwSave')}</button>
+    </form>
   );
 }
