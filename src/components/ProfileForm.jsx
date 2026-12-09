@@ -207,7 +207,7 @@ export default function ProfileForm({ values, onChange, photos = [], onPhotos })
         {text('town', 'town')}
         {text('village', 'villageHint')}
         {text('address', 'address')}
-        {text('phone', 'phone')}
+        {text('phone', 'phone', { dir: 'ltr', type: 'tel', inputMode: 'tel' })}
         <p className="muted small full-row">{t('siblingsNote')}</p>
         {text('sisters_married', 'sistersMarried', { type: 'number', min: 0 })}
         {text('sisters_single', 'sistersSingle', { type: 'number', min: 0 })}

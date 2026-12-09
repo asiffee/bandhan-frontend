@@ -27,12 +27,24 @@ export function ProfileCard({ p, children, showStatus }) {
   const opt = (v) => (v ? optLabel(t, v, p.gender) : null);
   const num = (v) => (v === null || v === undefined || v === '' ? null : v);
   const hasSplit = [p.sisters_married, p.sisters_single, p.brothers_married, p.brothers_single].some((v) => num(v) !== null);
-  const place = [p.village || (p.from_village ? t('villageWord') : null), p.town, p.tehsil, p.city, p.state, p.country].filter(Boolean).join('، ');
+  // Each place name once. In Pakistan the city alone is enough ("Chakwal");
+  // abroad the province/state and country are added, so India's Punjab is not
+  // read as Pakistan's.
+  const seen = new Set();
+  const inPakistan = !p.country || p.country === 'Pakistan';
+  const place = [p.village || (p.from_village ? t('villageWord') : null), p.town, p.tehsil, p.city,
+    ...(inPakistan ? [] : [p.state, p.country])]
+    .filter((v) => {
+      const k = (v || '').trim().toLowerCase();
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .join('، ');
   const rows = [
     [t('fatherName'), p.father_name],
     [t('motherName'), p.mother_name],
     [t('caste'), p.caste && casteGroupOf(p.caste) ? t(`z.${p.caste}`) : p.caste],
-    [t('casteGroup'), p.caste_group ? t(`cg.${p.caste_group}`) : null],
     [t('religion'), opt(p.religion)],
     [t('marital'), opt(p.marital_status)],
     [t('sons'), num(p.sons_count)],
@@ -46,7 +58,7 @@ export function ProfileCard({ p, children, showStatus }) {
     [t('height'), p.height],
     [t('location'), place],
     [t('address'), p.address],
-    [t('phone'), p.phone],
+    [t('phone'), p.phone ? <span dir="ltr" className="ltr-number">{p.phone}</span> : null],
     ...(hasSplit
       ? [
           [t('sistersMarried'), num(p.sisters_married)],
