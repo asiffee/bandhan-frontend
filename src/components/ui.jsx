@@ -1,7 +1,7 @@
 import { optLabel, heightLabel } from './ProfileForm.jsx';
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.jsx';
-import { isKnownEducation, casteGroupOf } from '../options.js';
+import { isKnownEducation, casteGroupOf, placeKey } from '../options.js';
 
 export function StatusBadge({ status }) {
   const { t } = useLang();
@@ -35,7 +35,7 @@ export function ProfileCard({ p, children, showStatus }) {
   const place = [p.village || (p.from_village ? t('villageWord') : null), p.town, p.tehsil, p.city,
     ...(inPakistan ? [] : [p.state, p.country])]
     .filter((v) => {
-      const k = (v || '').trim().toLowerCase();
+      const k = placeKey(v);
       if (!k || seen.has(k)) return false;
       seen.add(k);
       return true;

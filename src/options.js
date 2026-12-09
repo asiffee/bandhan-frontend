@@ -38,6 +38,14 @@ export const PK_PROVINCES = {
   'Gilgit-Baltistan': ['Gilgit', 'Skardu', 'Hunza', 'Nagar', 'Ghizer', 'Ghanche', 'Diamer', 'Astore', 'Shigar', 'Kharmang'],
 };
 
+// Urdu names of common districts, so "Chakwal" and "چکوال" count as the same place.
+export const PLACE_UR = { 'Attock': 'اٹک', 'Bahawalnagar': 'بہاولنگر', 'Bahawalpur': 'بہاولپور', 'Bhakkar': 'بھکر', 'Chakwal': 'چکوال', 'Chiniot': 'چنیوٹ', 'Dera Ghazi Khan': 'ڈیرہ غازی خان', 'Faisalabad': 'فیصل آباد', 'Gujranwala': 'گوجرانوالہ', 'Gujrat': 'گجرات', 'Hafizabad': 'حافظ آباد', 'Jhang': 'جھنگ', 'Jhelum': 'جہلم', 'Kasur': 'قصور', 'Khanewal': 'خانیوال', 'Khushab': 'خوشاب', 'Lahore': 'لاہور', 'Layyah': 'لیہ', 'Lodhran': 'لودھراں', 'Mandi Bahauddin': 'منڈی بہاؤالدین', 'Mianwali': 'میانوالی', 'Multan': 'ملتان', 'Muzaffargarh': 'مظفر گڑھ', 'Nankana Sahib': 'ننکانہ صاحب', 'Narowal': 'نارووال', 'Okara': 'اوکاڑہ', 'Pakpattan': 'پاکپتن', 'Rahim Yar Khan': 'رحیم یار خان', 'Rajanpur': 'راجن پور', 'Rawalpindi': 'راولپنڈی', 'Sahiwal': 'ساہیوال', 'Sargodha': 'سرگودھا', 'Sheikhupura': 'شیخوپورہ', 'Sialkot': 'سیالکوٹ', 'Talagang': 'تلہ گنگ', 'Toba Tek Singh': 'ٹوبہ ٹیک سنگھ', 'Vehari': 'وہاڑی', 'Murree': 'مری', 'Taunsa': 'تونسہ', 'Kot Addu': 'کوٹ ادو', 'Wazirabad': 'وزیر آباد', 'Karachi': 'کراچی', 'Hyderabad': 'حیدرآباد', 'Sukkur': 'سکھر', 'Larkana': 'لاڑکانہ', 'Khairpur': 'خیرپور', 'Peshawar': 'پشاور', 'Mardan': 'مردان', 'Abbottabad': 'ایبٹ آباد', 'Quetta': 'کوئٹہ', 'Islamabad': 'اسلام آباد', 'Mirpur': 'میرپور', 'Muzaffarabad': 'مظفرآباد', 'Kotli': 'کوٹلی', 'Pindi': 'راولپنڈی' };
+export const placeKey = (v) => {
+  const s = String(v || '').trim();
+  const hit = Object.keys(PLACE_UR).find((k) => k.toLowerCase() === s.toLowerCase());
+  return (hit ? PLACE_UR[hit] : s).replace(/\s+/g, '').toLowerCase();
+};
+
 // "Kaisa rishta chahiye" choices. 'any' means the family has no condition.
 export const PREF_EDUCATION = ['any', 'Matric', 'FA/FSc', 'BA/BSc/BS', 'MA/MSc', 'MPhil/PhD', 'MBBS', 'Engineer', 'LLB', 'Hafiz/Alim'];
 export const COMPLEXIONS = ['fair', 'wheatish', 'dusky'];
