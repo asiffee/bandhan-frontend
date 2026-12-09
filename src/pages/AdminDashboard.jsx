@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useLang } from '../i18n.jsx';
 import { Tabs, StatusBadge, ProfileCard } from '../components/ui.jsx';
@@ -7,7 +8,10 @@ import PasswordInput from '../components/passwordinput.jsx';
 
 export default function AdminDashboard() {
   const { t } = useLang();
-  const [tab, setTab] = useState('profiles');
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(params.get('tab') === 'add' ? 'add' : 'profiles');
+  // The top menu's "Register" link can open this page on the Add Profile tab.
+  useEffect(() => { if (params.get('tab') === 'add') setTab('add'); }, [params]);
   const [stats, setStats] = useState(null);
 
   function loadStats() {

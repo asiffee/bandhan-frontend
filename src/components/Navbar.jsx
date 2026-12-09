@@ -23,7 +23,8 @@ export default function Navbar() {
         <Link to="/">{t('home')}</Link>
         <Link to="/search">{t('searchNav')}</Link>
         <Link to="/contact">{t('contact')}</Link>
-        {!user && <Link to="/register">{t('register')}</Link>}
+        {/* Always shown. Logged in, it opens the panel's "Add Profile" page instead. */}
+        <Link to={!user ? '/register' : user.role === 'admin' ? '/admin?tab=add' : panelPath(user.role)}>{t('register')}</Link>
         {!user && <Link to="/login">{t('login')}</Link>}
         {user && <Link to={panelPath(user.role)}>{t(panelName[user.role] || 'memberPanel')}</Link>}
         {user && (
