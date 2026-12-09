@@ -4,12 +4,12 @@ export const RELIGIONS = ['Sunni', 'Shia', 'Ahle Hadith', 'Other'];
 export const MARITAL = ['Never Married', 'Divorced', 'Widowed', 'Second Marriage'];
 // Education levels (stored in English; the label is translated).
 // A person has one degree, so each is its own choice.
-export const EDUCATION = ['Matric', 'FA', 'FSc', 'BA', 'BSc', 'BS', 'MA', 'MSc', 'MPhil', 'PhD', 'Post Doctorate', 'MBBS', 'Engineer', 'LLB', 'Hafiz/Alim', 'Other'];
+export const EDUCATION = ['Under Matric', 'Matric', 'FA', 'FSc', 'BA', 'BSc', 'BS', 'MA', 'MSc', 'MPhil', 'PhD', 'Post Doctorate', 'MBBS', 'Engineer', 'LLB', 'Hafiz/Alim', 'Other'];
 // Older profiles may still carry the joined values; they are shown as they are.
 export const OLD_EDUCATION = ['FA/FSc', 'BA/BSc/BS', 'MA/MSc', 'MPhil/PhD'];
 export const isKnownEducation = (v) => EDUCATION.includes(v) || OLD_EDUCATION.includes(v);
 // The search and "Kaisa rishta chahiye" keep the joined levels: BA, BSc or BS are all one level there.
-export const EDUCATION_LEVELS = ['Matric', 'FA/FSc', 'BA/BSc/BS', 'MA/MSc', 'MPhil/PhD', 'MBBS', 'Engineer', 'LLB', 'Hafiz/Alim', 'Other'];
+export const EDUCATION_LEVELS = ['Under Matric', 'Matric', 'FA/FSc', 'BA/BSc/BS', 'MA/MSc', 'MPhil/PhD', 'MBBS', 'Engineer', 'LLB', 'Hafiz/Alim', 'Other'];
 export const CASTE_GROUPS = ['zamindar', 'dastkar'];
 // Castes in their two groups (same English names as the server's config/castes.js).
 export const CASTES = {
