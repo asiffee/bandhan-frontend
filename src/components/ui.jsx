@@ -50,6 +50,7 @@ export function ProfileCard({ p, children, showStatus }) {
     [t('sons'), num(p.sons_count)],
     [t('daughters'), num(p.daughters_count)],
     [t('education'), p.education && isKnownEducation(p.education) ? opt(p.education) : p.education],
+    [t('educationSubject'), p.education_subject],
     [t('nationality'), [p.nationality, p.second_nationality].filter(Boolean).join(' + ')],
     [t('occupation'), p.occupation],
     [t('employmentType'), p.employment_type ? t({ government: 'empGovt', private: 'empPrivate', business: 'empBusiness' }[p.employment_type]) : null],

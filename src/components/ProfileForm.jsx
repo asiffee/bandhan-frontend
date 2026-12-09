@@ -5,7 +5,7 @@ import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, EDUCATION, isKnownEducatio
 
 export const emptyProfile = {
   gender: 'male', full_name: '', father_name: '', mother_name: '', age: '', caste: '', religion: '',
-  country: 'Pakistan', state: '', city: '', town: '', tehsil: '', caste_group: '', village: '', address: '', education: '',
+  country: 'Pakistan', state: '', city: '', town: '', tehsil: '', caste_group: '', village: '', address: '', education: '', education_subject: '',
   occupation: '', height: '', marital_status: '', sisters_count: '', brothers_count: '',
   sisters_married: '', sisters_single: '', brothers_married: '', brothers_single: '', sons_count: '', daughters_count: '',
   father_alive: 'yes', mother_alive: 'yes', household_members: '', phone: '', about: '', partner_pref: '',
@@ -160,6 +160,7 @@ export default function ProfileForm({ values, onChange, photos = [], onPhotos })
             {EDUCATION.map((o) => <option key={o} value={o}>{optLabel(t, o, values.gender)}</option>)}
           </select>
         </div>
+        {text('education_subject', 'educationSubject', { placeholder: t('educationSubjectPh'), maxLength: 150 })}
         <div>
           <label>{t('nationality')}</label>
           <select value={values.nationality} onChange={set('nationality')}>
