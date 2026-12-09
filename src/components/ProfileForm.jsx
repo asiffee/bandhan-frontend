@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLang } from '../i18n.jsx';
-import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, EDUCATION, CASTE_GROUPS, CASTES, casteGroupOf, hasChildrenQuestion,
+import { RELIGIONS, MARITAL, COUNTRIES, PK_PROVINCES, EDUCATION, isKnownEducation, CASTE_GROUPS, CASTES, casteGroupOf, hasChildrenQuestion,
   PREF_EDUCATION, COMPLEXIONS, EMPLOYMENTS, HEIGHTS, PREF_AGES } from '../options.js';
 
 export const emptyProfile = {
@@ -156,7 +156,7 @@ export default function ProfileForm({ values, onChange, photos = [], onPhotos })
           <select value={values.education} onChange={set('education')}>
             <option value="">{t('choose')}</option>
             {/* An older profile may have its education typed in by hand: keep showing it. */}
-            {values.education && !EDUCATION.includes(values.education) && <option value={values.education}>{values.education}</option>}
+            {values.education && !EDUCATION.includes(values.education) && <option value={values.education}>{isKnownEducation(values.education) ? optLabel(t, values.education, values.gender) : values.education}</option>}
             {EDUCATION.map((o) => <option key={o} value={o}>{optLabel(t, o, values.gender)}</option>)}
           </select>
         </div>

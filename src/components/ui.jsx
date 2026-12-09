@@ -1,7 +1,7 @@
 import { optLabel, heightLabel } from './ProfileForm.jsx';
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.jsx';
-import { EDUCATION, casteGroupOf } from '../options.js';
+import { isKnownEducation, casteGroupOf } from '../options.js';
 
 export function StatusBadge({ status }) {
   const { t } = useLang();
@@ -49,7 +49,7 @@ export function ProfileCard({ p, children, showStatus }) {
     [t('marital'), opt(p.marital_status)],
     [t('sons'), num(p.sons_count)],
     [t('daughters'), num(p.daughters_count)],
-    [t('education'), p.education && EDUCATION.includes(p.education) ? opt(p.education) : p.education],
+    [t('education'), p.education && isKnownEducation(p.education) ? opt(p.education) : p.education],
     [t('nationality'), [p.nationality, p.second_nationality].filter(Boolean).join(' + ')],
     [t('occupation'), p.occupation],
     [t('employmentType'), p.employment_type ? t({ government: 'empGovt', private: 'empPrivate', business: 'empBusiness' }[p.employment_type]) : null],
@@ -187,7 +187,8 @@ function prefRows(t, p) {
     [t('prefComplexion'), show(p.pref_complexion, (v) => list(v, (x) => t(`cx.${x}`)))],
     [t('prefEmployment'), show(p.pref_employment, (v) => list(v, (x) => t(emp[x] || x)))],
     [t('prefCaste'), show(p.pref_caste, caste)],
-    [t('prefCountry'), show(p.pref_country)],
+    // Same country as the person's own (Pakistan by default) goes without saying.
+    [t('prefCountry'), p.pref_country && p.pref_country === (p.country || 'Pakistan') ? null : show(p.pref_country)],
     [t('prefCityShort'), p.pref_city || null],
   ].filter(([, v]) => v);
 }

@@ -5,7 +5,7 @@ import { useLang } from '../i18n.jsx';
 import { useAuth } from '../AuthContext.jsx';
 import { ProfileCard } from '../components/ui.jsx';
 import { optLabel } from '../components/ProfileForm.jsx';
-import { RELIGIONS, MARITAL, EDUCATION, CASTE_GROUPS, CASTES, AGE_BANDS, PK_PROVINCES } from '../options.js';
+import { RELIGIONS, MARITAL, EDUCATION_LEVELS, CASTE_GROUPS, CASTES, AGE_BANDS, PK_PROVINCES } from '../options.js';
 
 // Basic search. Every box is optional: whatever is left on "Any" is not used.
 const EMPTY = { gender: '', district: '', tehsil: '', town: '', religion: '', caste_group: '', caste: '', education: '', age: '', marital: '' };
@@ -64,7 +64,7 @@ export function SearchForm({ q, setQ, onSubmit, onReset, busy }) {
               ))}
             </select>
           </div>
-          {pick('education', 'education', EDUCATION.map((o) => [o, optLabel(t, o)]))}
+          {pick('education', 'education', EDUCATION_LEVELS.map((o) => [o, optLabel(t, o)]))}
           {pick('age', 'ageGroup', AGE_BANDS.map((b) => [b, `${b.replace('-', ' – ')} ${t('years')}`]))}
           <div className="full-row">
             <label>{t('marital')} <span className="muted small">({t('maritalAny')})</span></label>

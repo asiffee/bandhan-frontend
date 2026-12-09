@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const text = {
   en: {
     town: 'City / Town', casteGroup: 'Zamindar or Dastkar', 'cg.zamindar': 'Zamindar', 'cg.dastkar': 'Dastkar', ageGroup: 'Age',
-    'opt.Matric': 'Matric / Under Matric', 'opt.FA/FSc': 'FA / FSc', 'opt.BA/BSc/BS': 'BA / BSc / BS', 'opt.MA/MSc': 'MA / MSc', 'opt.MPhil/PhD': 'MPhil / PhD',
+    'opt.Matric': 'Matric / Under Matric', 'opt.FA/FSc': 'FA / FSc', 'opt.FA': 'FA', 'opt.FSc': 'FSc', 'opt.BA': 'BA', 'opt.BSc': 'BSc', 'opt.BS': 'BS', 'opt.MA': 'MA', 'opt.MSc': 'MSc', 'opt.BA/BSc/BS': 'BA / BSc / BS', 'opt.MA/MSc': 'MA / MSc', 'opt.MPhil/PhD': 'MPhil / PhD',
     'opt.MBBS': 'MBBS Doctor', 'opt.Engineer': 'Engineer', 'opt.LLB': 'LLB', 'opt.Hafiz/Alim': 'Hafiz / Alim',
     maritalAny: 'Any (tick one or more)', basicSearch: 'Basic Search', clearFilters: 'Clear all',
     'z.Mair Minhas': 'Mair Minhas', 'z.Gondal': 'Gondal', 'z.Awan': 'Awan', 'z.Rajput': 'Rajput', 'z.Janjua': 'Janjua', 'z.Jatt': 'Jatt', 'z.Bhatti': 'Bhatti', 'z.Ghuman': 'Ghuman', 'z.Khokhar': 'Khokhar',
@@ -95,7 +95,7 @@ const text = {
   },
   ur: {
     town: 'شہر / قصبہ', casteGroup: 'زمیندار یا دستکار', 'cg.zamindar': 'زمیندار', 'cg.dastkar': 'دستکار', ageGroup: 'عمر',
-    'opt.Matric': 'میٹرک / انڈر میٹرک', 'opt.FA/FSc': 'ایف اے / ایف ایس سی', 'opt.BA/BSc/BS': 'بی اے / بی ایس سی / بی ایس', 'opt.MA/MSc': 'ایم اے / ایم ایس سی', 'opt.MPhil/PhD': 'ایم فل / پی ایچ ڈی',
+    'opt.Matric': 'میٹرک / انڈر میٹرک', 'opt.FA/FSc': 'ایف اے / ایف ایس سی', 'opt.FA': 'ایف اے', 'opt.FSc': 'ایف ایس سی', 'opt.BA': 'بی اے', 'opt.BSc': 'بی ایس سی', 'opt.BS': 'بی ایس', 'opt.MA': 'ایم اے', 'opt.MSc': 'ایم ایس سی', 'opt.BA/BSc/BS': 'بی اے / بی ایس سی / بی ایس', 'opt.MA/MSc': 'ایم اے / ایم ایس سی', 'opt.MPhil/PhD': 'ایم فل / پی ایچ ڈی',
     'opt.MBBS': 'ایم بی بی ایس ڈاکٹر', 'opt.Engineer': 'انجینئر', 'opt.LLB': 'ایل ایل بی', 'opt.Hafiz/Alim': 'حافظ / عالم',
     maritalAny: 'کوئی بھی (ایک یا زیادہ پر نشان لگائیں)', basicSearch: 'بیسک سرچ', clearFilters: 'سب صاف کریں',
     'z.Mair Minhas': 'میر منہاس', 'z.Gondal': 'گوندل', 'z.Awan': 'اعوان', 'z.Rajput': 'راجپوت', 'z.Janjua': 'جنجوعہ', 'z.Jatt': 'جٹ', 'z.Bhatti': 'بھٹی', 'z.Ghuman': 'گھمن', 'z.Khokhar': 'کھوکھر',
