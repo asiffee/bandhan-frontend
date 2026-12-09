@@ -98,7 +98,7 @@ const text = {
     'opt.Matric': 'میٹرک / انڈر میٹرک', 'opt.FA/FSc': 'ایف اے / ایف ایس سی', 'opt.FA': 'ایف اے', 'opt.FSc': 'ایف ایس سی', 'opt.BA': 'بی اے', 'opt.BSc': 'بی ایس سی', 'opt.BS': 'بی ایس', 'opt.MA': 'ایم اے', 'opt.MSc': 'ایم ایس سی', 'opt.MPhil': 'ایم فل', 'opt.PhD': 'پی ایچ ڈی', 'opt.Post Doctorate': 'پوسٹ ڈاکٹریٹ', 'opt.BA/BSc/BS': 'بی اے / بی ایس سی / بی ایس', 'opt.MA/MSc': 'ایم اے / ایم ایس سی', 'opt.MPhil/PhD': 'ایم فل / پی ایچ ڈی / پوسٹ ڈاکٹریٹ',
     'opt.MBBS': 'ایم بی بی ایس ڈاکٹر', 'opt.Engineer': 'انجینئر', 'opt.LLB': 'ایل ایل بی', 'opt.Hafiz/Alim': 'حافظ / عالم',
     maritalAny: 'کوئی بھی (ایک یا زیادہ پر نشان لگائیں)', basicSearch: 'بیسک سرچ', clearFilters: 'سب صاف کریں',
-    'z.Mair Minhas': 'میر منہاس', 'z.Gondal': 'گوندل', 'z.Awan': 'اعوان', 'z.Rajput': 'راجپوت', 'z.Janjua': 'جنجوعہ', 'z.Jatt': 'جٹ', 'z.Bhatti': 'بھٹی', 'z.Ghuman': 'گھمن', 'z.Khokhar': 'کھوکھر',
+    'z.Mair Minhas': 'مائر منہاس', 'z.Gondal': 'گوندل', 'z.Awan': 'اعوان', 'z.Rajput': 'راجپوت', 'z.Janjua': 'جنجوعہ', 'z.Jatt': 'جٹ', 'z.Bhatti': 'بھٹی', 'z.Ghuman': 'گھمن', 'z.Khokhar': 'کھوکھر',
     'z.Mistri': 'مستری', 'z.Teli': 'تیلی', 'z.Kumhar': 'کمہار', 'z.Mochi': 'موچی', 'z.Nai': 'نائی', 'z.Mirasi': 'مراثی', 'z.Musalli': 'مصلی', 'z.Pauli': 'پاولی', 'z.Darzi': 'درزی', 'z.Maliyar': 'ملیار',
     casteOther: 'دیگر (خود لکھیں)', casteOtherName: 'اپنی ذات لکھیں', anyZamindar: 'کوئی بھی زمیندار', anyDastkar: 'کوئی بھی دستکار',
     searchNav: 'رشتہ تلاش کریں', searchTitle: 'رشتے تلاش کریں', searchNote: 'دیکھیں کہ بندھن پر کون سے رشتے موجود ہیں۔ تصویریں دھندلی ہیں، اور فون نمبر، پتہ اور گاؤں کا نام کبھی نہیں دکھایا جاتا۔ رشتے کی درخواست بھیجنے کے لیے رجسٹر کریں۔',
