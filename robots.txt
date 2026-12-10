@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /member
-Disallow: /matchmaker$
-Disallow: /login
-
-Sitemap: https://bandhanmc.com/sitemap.xml
