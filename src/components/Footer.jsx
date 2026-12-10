@@ -4,7 +4,7 @@ import { useLang } from '../i18n.jsx';
 // Bandhan's own contact and social accounts. Leave an address empty ('') to hide it.
 export const SOCIAL = {
   whatsapp: ['03311060946', '03165575450'],
-  facebook: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61594722987043',
   instagram: '',
   tiktok: '',
 };
