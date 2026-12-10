@@ -6,7 +6,7 @@ export const SOCIAL = {
   whatsapp: ['03311060946', '03165575450'],
   facebook: 'https://www.facebook.com/profile.php?id=61594722987043',
   instagram: '',
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@hum_pakistani',
 };
 const waLink = (n) => `https://wa.me/92${n.replace(/^0/, '')}`;
 const waShow = (n) => `${n.slice(0, 4)} ${n.slice(4)}`;
