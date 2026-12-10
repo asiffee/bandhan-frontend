@@ -24,8 +24,8 @@ const CONTENT = {
         'سائٹ کو محفوظ رکھنے اور غلط استعمال روکنے کے لیے۔',
       ]],
       ['آپ کی معلومات کون دیکھ سکتا ہے', [
-        'رشتہ تلاش کرنے والوں کو صرف ضروری تفصیل دکھائی جاتی ہے۔ موبائل نمبر، پورا پتہ، والدہ کا نام اور گاؤں کا نام عام لوگوں کو نہیں دکھایا جاتا۔',
-        'تصویر صرف اسی صورت میں دکھائی جاتی ہے جب آپ نے خود اجازت دی ہو۔',
+        'رشتہ تلاش کرنے والوں کو صرف ضروری تفصیل دکھائی جاتی ہے۔ موبائل نمبر، پورا پتہ، والد اور والدہ کا نام اور گاؤں کا نام عام لوگوں اور ممبرز کو نہیں دکھایا جاتا۔',
+        'تصویریں صرف ایڈمن اور میچ میکرز دیکھ سکتے ہیں، ممبرز اور عام لوگ نہیں۔',
         'ایڈمن اور متعلقہ میچ میکر رشتہ کروانے کے لیے پوری تفصیل دیکھ سکتے ہیں۔',
         'ہم آپ کی معلومات کسی کو بیچتے نہیں۔ قانون کے تقاضے کے سوا کسی تیسرے فریق کو نہیں دیتے۔',
       ]],
@@ -72,8 +72,8 @@ const CONTENT = {
         'To keep the website safe and prevent misuse.',
       ]],
       ['Who can see your information', [
-        'People searching for a match see only the necessary details. Mobile number, full address, mother\'s name and village name are not shown to the public.',
-        'Photos are shown only if you have allowed it.',
+        'People searching for a match see only the necessary details. Mobile number, full address, father\'s and mother\'s names and village name are not shown to the public or to members.',
+        'Photos can be seen only by the Admin and matchmakers, not by members or the public.',
         'The Admin and the relevant matchmaker can see full details in order to arrange matches.',
         'We do not sell your information, and we do not give it to third parties except where the law requires it.',
       ]],

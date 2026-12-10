@@ -261,13 +261,7 @@ export default function ProfileForm({ values, onChange, photos = [], onPhotos })
             )}
           </div>
         </div>
-        <div>
-          <label>{t('showPhotoQ')}</label>
-          <select value={values.show_photo} onChange={set('show_photo')}>
-            <option value="no">{t('showPhotoNo')}</option>
-            <option value="yes">{t('showPhotoYes')}</option>
-          </select>
-        </div>
+        {/* Photos are shown only to the Admin and matchmakers, so there is no show/hide choice. */}
       </div>
       <label>{t('about')}</label>
       <textarea rows={3} value={values.about} onChange={set('about')} />
