@@ -32,6 +32,7 @@ const CONTENT = {
       ['اشتہارات اور کوکیز', [
         'اس سائٹ پر Google کے اشتہارات دکھائے جا سکتے ہیں۔ Google اور اس کے ساتھی آپ کے اس اور دوسری ویب سائٹس پر آنے کی بنیاد پر اشتہارات دکھانے کے لیے کوکیز استعمال کرتے ہیں۔',
         'آپ Google کی اشتہاری ترتیبات (adssettings.google.com) میں جا کر ذاتی نوعیت کے اشتہارات بند کر سکتے ہیں۔',
+        'ہم Google Analytics استعمال کرتے ہیں تاکہ معلوم ہو کہ کتنے لوگ سائٹ پر آتے ہیں اور کس شہر یا ملک سے۔ اس میں آپ کا نام، فون نمبر یا رشتے کی تفصیل نہیں بھیجی جاتی۔',
         'سائٹ آپ کی پسند (جیسے اردو یا انگریزی) اور لاگ اِن یاد رکھنے کے لیے آپ کے براؤزر میں تھوڑی سی معلومات رکھتی ہے۔',
       ]],
       ['معلومات کی حفاظت', [
@@ -80,6 +81,7 @@ const CONTENT = {
       ['Advertising and cookies', [
         'This website may show Google ads. Google and its partners use cookies to show ads based on your visits to this and other websites.',
         'You can turn off personalised ads in Google\'s Ad Settings (adssettings.google.com).',
+        'We use Google Analytics to learn how many people visit the website and from which city or country. Your name, phone number and rishta details are not sent to it.',
         'The website stores a small amount of information in your browser to remember your choices (such as Urdu or English) and keep you logged in.',
       ]],
       ['Keeping information safe', [

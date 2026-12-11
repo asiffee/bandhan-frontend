@@ -14,11 +14,13 @@ import Privacy from './pages/Privacy.jsx';
 import About from './pages/About.jsx';
 import Footer from './components/Footer.jsx';
 import Seo from './components/Seo.jsx';
+import Analytics from './components/Analytics.jsx';
 
 export default function App() {
   return (
     <>
       <Seo />
+      <Analytics />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
