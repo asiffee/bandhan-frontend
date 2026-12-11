@@ -275,6 +275,7 @@ function Posts() {
         <input value={title} onChange={(e) => setTitle(e.target.value)} required />
         <label>{t('content')}</label>
         <textarea value={content} onChange={(e) => setContent(e.target.value)} rows={4} />
+        <p className="muted small">{t('postCtaNote')}</p>
         <label>{t('imageOpt')}</label>
         <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files[0])} />
         {error && <p className="error">{error}</p>}
@@ -288,6 +289,7 @@ function Posts() {
             <div className="post-body">
               <h3>{p.title}</h3>
               <p>{p.content}</p>
+              <p className="post-cta">{t('postCta')}</p>
               <button className="btn-ghost small danger" onClick={() => remove(p.id)}>{t('del')}</button>
             </div>
           </article>

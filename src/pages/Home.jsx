@@ -65,6 +65,7 @@ export default function Home() {
               <div className="post-body">
                 <h3>{p.title}</h3>
                 <p>{p.content}</p>
+                <p className="post-cta"><Link to="/register">{t('postCta')}</Link></p>
               </div>
             </article>
           ))}

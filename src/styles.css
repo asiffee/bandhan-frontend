@@ -354,3 +354,5 @@ html[lang='ur'] .policy-page li, html[lang='ur'] .policy-page p { line-height: 2
 /* Area and questions section on the home page */
 .area-info { margin: 40px auto; }
 .area-info .faq-item h3 { font-size: 1.05rem; margin: 18px 0 4px; }
+
+.post-cta { margin-top: 10px; font-weight: 700; }
