@@ -83,6 +83,7 @@ export function ProfileCard({ p, children, showStatus }) {
   return (
     <div className="profile-card">
       <PhotoGallery photos={p.photos || (p.photo_url ? [p.photo_url] : [])} name={p.full_name} />
+      {p.photos_blurred && <p className="muted small">{t('photoBlurredNote')}</p>}
       <h3>
         {p.full_name} {showStatus && <StatusBadge status={p.status} />}
       </h3>
