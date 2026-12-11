@@ -350,3 +350,7 @@ html[lang='ur'] .policy-page li, html[lang='ur'] .policy-page p { line-height: 2
 .site-footer .footer-social a.wa-link { background: #25d366; border-color: #25d366; color: #fff; }
 .site-footer .footer-social a:hover { text-decoration: none; opacity: 0.9; }
 .site-footer { flex-direction: column; align-items: center; text-align: center; }
+
+/* Area and questions section on the home page */
+.area-info { margin: 40px auto; }
+.area-info .faq-item h3 { font-size: 1.05rem; margin: 18px 0 4px; }

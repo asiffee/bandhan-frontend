@@ -19,8 +19,13 @@ const CONTENT = {
         'لوگ عمر، تعلیم، ذات، شہر اور دوسری باتوں کے مطابق رشتہ تلاش کر سکتے ہیں۔',
         'مناسب رشتہ ملنے پر ہم دونوں خاندانوں کے درمیان رابطہ کرواتے ہیں۔',
       ]],
+      ['ہمارا علاقہ: ضلع چکوال', [
+        'ضلع چکوال میں تین تحصیلیں ہیں: چکوال (سب سے بڑی)، کلر کہار اور چوآ سیدن شاہ۔',
+        'تینوں تحصیلوں کے شہروں اور گاؤں کو ملا کر ضلع کی آبادی تقریباً گیارہ لاکھ تیس ہزار ہے۔',
+        'ہم ان تینوں تحصیلوں کے خاندانوں اور بیرونِ ملک رہنے والے چکوال کے پاکستانیوں کے رشتے کرواتے ہیں۔',
+      ]],
       ['آپ کی رازداری', [
-        'موبائل نمبر، پورا پتہ اور دوسری ذاتی تفصیل عام لوگوں کو نہیں دکھائی جاتی، اور تصویر صرف آپ کی اجازت سے دکھائی جاتی ہے۔',
+        'موبائل نمبر، پورا پتہ، والدین کے نام اور گاؤں کا نام دوسرے ممبرز کو نہیں دکھائے جاتے، اور دوسرے ممبرز کو تصویر صرف دھندلی نظر آتی ہے۔',
       ]],
     ],
     founder: 'کنسلٹنٹ: محمد آصف جاوید ملک',
@@ -47,8 +52,13 @@ const CONTENT = {
         'People can search by age, education, caste, city and more.',
         'When a suitable match is found, we arrange contact between the two families.',
       ]],
+      ['Our area: Chakwal District', [
+        'Chakwal district has three tehsils: Chakwal (the largest), Kallar Kahar and Choa Saidan Shah.',
+        'Together, the towns and villages of the three tehsils have a population of about 1.13 million.',
+        'We arrange rishtas for families in all three tehsils and for overseas Pakistanis from Chakwal.',
+      ]],
       ['Your privacy', [
-        'Mobile numbers, full addresses and other personal details are not shown to the public, and photos are shown only with your permission.',
+        'Mobile numbers, full addresses, parents\' names and village names are not shown to other members, and other members see photos only blurred.',
       ]],
     ],
     founder: 'Consultant: Muhammad Asif Javed Malik',

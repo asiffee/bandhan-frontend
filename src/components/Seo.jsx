@@ -9,16 +9,16 @@ const BRAND = { ur: 'بندھن میرج کنسلٹنٹ چکوال (BMC)', en: '
 
 const PAGES = {
   '/': {
-    ur: ['Bandhan Marriage Consultant (BMC) | بندھن میرج کنسلٹنٹ - رشتے، Chakwal, Pakistan', 'بندھن میرج کنسلٹنٹ چکوال: قابلِ اعتماد میچ میکرز کے ذریعے مناسب رشتوں کی تلاش۔ پرائیویسی کا مکمل خیال۔ بندھن بینک سے کوئی تعلق نہیں۔'],
-    en: ['Bandhan Marriage Consultant (BMC) - Rishta in Chakwal, Pakistan', 'Bandhan Marriage Consultant, Chakwal: find a suitable rishta through trusted matchmakers, with full privacy. Not related to Bandhan Bank.'],
+    ur: ['چکوال میں رشتہ | بندھن میرج کنسلٹنٹ (BMC) - Marriage Bureau Chakwal', 'چکوال، کلر کہار اور چوآ سیدن شاہ میں رشتہ تلاش کریں۔ 2016 سے بندھن میرج کنسلٹنٹ کے 90 میچ میکرز۔ بیرونِ ملک پاکستانیوں کے رشتے بھی۔ مکمل رازداری۔'],
+    en: ['Rishta in Chakwal | Bandhan Marriage Consultant (BMC) - Marriage Bureau', 'Find a rishta in Chakwal, Kallar Kahar and Choa Saidan Shah. 90 trusted matchmakers since 2016, rishtas for overseas Pakistanis too, full privacy. Not related to Bandhan Bank.'],
   },
   '/search': {
-    ur: ['رشتے تلاش کریں', 'بندھن پر موجود رشتے عمر، تعلیم، ذات اور علاقے کے حساب سے تلاش کریں۔'],
-    en: ['Search Rishtas', 'Search rishtas on Bandhan by age, education, caste and area.'],
+    ur: ['چکوال کے رشتے تلاش کریں', 'چکوال، کلر کہار اور چوآ سیدن شاہ کے رشتے عمر، تعلیم، ذات اور علاقے کے حساب سے تلاش کریں۔'],
+    en: ['Search Rishtas in Chakwal', 'Search rishtas from Chakwal, Kallar Kahar and Choa Saidan Shah by age, education, caste and area.'],
   },
   '/about': {
-    ur: ['ہمارے بارے میں', 'بندھن میرج کنسلٹنٹ چکوال کے بارے میں جانیں: ہمارا کام، ہمارے میچ میکرز اور ہمارا طریقہ۔'],
-    en: ['About Us', 'About Bandhan Marriage Consultant, Chakwal: what we do, our matchmakers and how we work.'],
+    ur: ['ہمارے بارے میں', 'بندھن میرج کنسلٹنٹ چکوال 2016 سے: ضلع چکوال کی تینوں تحصیلوں میں 90 میچ میکرز، ہمارا کام اور ہمارا طریقہ۔'],
+    en: ['About Us', 'Bandhan Marriage Consultant, Chakwal, since 2016: 90 matchmakers across Chakwal, Kallar Kahar and Choa Saidan Shah, and how we work.'],
   },
   '/contact': {
     ur: ['رابطہ کریں', 'رشتے کے لیے بندھن میرج کنسلٹنٹ چکوال سے رابطہ کریں۔'],
@@ -29,8 +29,8 @@ const PAGES = {
     en: ['Privacy Policy', 'How Bandhan keeps your information safe and who can see what.'],
   },
   '/register': {
-    ur: ['رشتہ رجسٹر کریں', 'بندھن پر اپنا رشتہ رجسٹر کریں۔'],
-    en: ['Register a Rishta', 'Register your rishta on Bandhan.'],
+    ur: ['رشتہ رجسٹر کریں', 'چکوال یا بیرونِ ملک سے بندھن پر اپنا رشتہ رجسٹر کریں۔ آپ کی ذاتی معلومات محفوظ رہتی ہیں۔'],
+    en: ['Register a Rishta', 'Register your rishta on Bandhan from Chakwal or abroad. Your personal details stay private.'],
   },
   '/matchmaker-register': {
     ur: ['میچ میکر رجسٹریشن', 'بندھن کے ساتھ میچ میکر کے طور پر کام کرنے کے لیے رجسٹر کریں۔'],

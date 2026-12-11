@@ -71,8 +71,60 @@ export default function Home() {
         </div>
       </section>
 
+      <AreaInfo />
       <Subscribe />
     </div>
+  );
+}
+
+// Text for Google and AI search: the areas Bandhan serves, overseas Pakistanis,
+// and common questions. The same questions are in index.html for Google (FAQPage).
+const AREA = {
+  ur: {
+    areaTitle: 'ضلع چکوال کے رشتے: چکوال، کلر کہار اور چوآ سیدن شاہ',
+    areaText: 'بندھن میرج کنسلٹنٹ 2016 سے ضلع چکوال میں رشتے کروا رہا ہے۔ ہمارے 90 میچ میکرز ضلع کی تینوں تحصیلوں چکوال، کلر کہار اور چوآ سیدن شاہ کے شہروں اور گاؤں میں کام کرتے ہیں، جہاں تقریباً گیارہ لاکھ تیس ہزار لوگ رہتے ہیں۔ یہاں آپ اپنے علاقے، ذات، تعلیم اور عمر کے مطابق مناسب رشتہ تلاش کر سکتے ہیں۔',
+    overseasTitle: 'بیرونِ ملک پاکستانیوں کے رشتے',
+    overseasText: 'برطانیہ، امریکہ، کینیڈا، آسٹریلیا اور عرب ممالک میں رہنے والے چکوال کے خاندان بھی بندھن پر اپنا رشتہ رجسٹر کر سکتے ہیں اور گھر بیٹھے پاکستان میں رشتہ تلاش کر سکتے ہیں۔',
+    faqTitle: 'اکثر پوچھے جانے والے سوال',
+    faq: [
+      ['چکوال میں رشتہ کیسے تلاش کریں؟', 'بندھن کی ویب سائٹ پر "رشتے تلاش کریں" میں عمر، تعلیم، ذات اور علاقہ چن کر رشتے دیکھیں، یا ہمارے واٹس ایپ نمبر \u20660331 1060946\u2069 یا \u20660316 5575450\u2069 پر رابطہ کریں۔'],
+      ['اپنا رشتہ کیسے رجسٹر کریں؟', 'ویب سائٹ پر "رشتہ رجسٹر کریں" کا فارم بھریں، یا کسی میچ میکر کے ذریعے رجسٹر کروائیں۔ ہر رشتہ جانچ کر منظور کیا جاتا ہے۔'],
+      ['کیا میری معلومات محفوظ رہیں گی؟', 'جی ہاں۔ فون نمبر، پتہ، والدین کے نام اور گاؤں کا نام دوسرے ممبرز کو نہیں دکھایا جاتا، اور دوسرے ممبرز کو تصویر صرف دھندلی نظر آتی ہے۔'],
+      ['کیا بیرونِ ملک رہنے والے رشتہ رجسٹر کر سکتے ہیں؟', 'جی ہاں، دنیا میں کہیں بھی رہنے والے پاکستانی بندھن پر رشتہ رجسٹر اور تلاش کر سکتے ہیں۔'],
+    ],
+  },
+  en: {
+    areaTitle: 'Rishtas in Chakwal District: Chakwal, Kallar Kahar and Choa Saidan Shah',
+    areaText: 'Bandhan Marriage Consultant has been arranging rishtas in Chakwal district since 2016. Our 90 matchmakers work in the towns and villages of all three tehsils, Chakwal, Kallar Kahar and Choa Saidan Shah, home to about 1.13 million people. Search for a suitable match by area, caste, education and age.',
+    overseasTitle: 'Rishtas for Overseas Pakistanis',
+    overseasText: 'Families from Chakwal living in the UK, USA, Canada, Australia and the Arab countries can also register on Bandhan and look for a rishta in Pakistan from home.',
+    faqTitle: 'Frequently Asked Questions',
+    faq: [
+      ['How do I find a rishta in Chakwal?', 'Use "Search Rishtas" on the Bandhan website and choose age, education, caste and area, or contact us on WhatsApp at 0331 1060946 or 0316 5575450.'],
+      ['How do I register a rishta?', 'Fill in the "Register a Rishta" form on the website, or register through one of our matchmakers. Every rishta is checked before it is approved.'],
+      ['Is my information kept private?', 'Yes. Phone numbers, addresses, parents\' names and village names are not shown to other members, and other members see photos only blurred.'],
+      ['Can overseas Pakistanis register?', 'Yes, Pakistanis living anywhere in the world can register and search for a rishta on Bandhan.'],
+    ],
+  },
+};
+
+function AreaInfo() {
+  const { lang } = useLang();
+  const c = AREA[lang] || AREA.en;
+  return (
+    <section className="area-info policy-page">
+      <h2>{c.areaTitle}</h2>
+      <p>{c.areaText}</p>
+      <h2>{c.overseasTitle}</h2>
+      <p>{c.overseasText}</p>
+      <h2>{c.faqTitle}</h2>
+      {c.faq.map(([q, a]) => (
+        <div key={q} className="faq-item">
+          <h3>{q}</h3>
+          <p>{a}</p>
+        </div>
+      ))}
+    </section>
   );
 }
 
